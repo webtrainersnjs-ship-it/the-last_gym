@@ -505,40 +505,12 @@ main {
   letter-spacing: -.06em
 }
 
-.gains {
-  background: #f3f8f7;
-  color: #102d37
-}
-
-.gains ol {
-  list-style: none;
-  counter-reset: item;
-  padding: 0;
-  margin: clamp(24px, 5vh, 50px) 0 0
-}
-
-.gains li {
-  position: relative;
-  counter-increment: item;
-  padding: 17px 0 17px 44px;
-  border-top: 1px solid #a8c9ca
-}
-
-.gains li:before {
-  content: counter(item, decimal-leading-zero);
-  position: absolute;
-  left: 0;
-  top: 17px;
-  font: bold 21px Arial;
-  color: #087d81
-}
-
 .chapter-inner h3 {
   font-size: clamp(17px, calc(2.8 * var(--lp-vw)), 25px);
   margin-bottom: 6px
 }
 
-.gains li p, .note {
+.note {
   font-size: clamp(14px, calc(1.8 * var(--lp-vw)), 17px);
   line-height: 1.75
 }
@@ -610,10 +582,6 @@ main {
 
   .chapter-inner {
     width: 88%
-  }
-
-  .gains li {
-    padding-left: 34px
   }
 }
 
@@ -710,21 +678,8 @@ main {
 }
 
 @container lp (max-width:719px) {
-  .gains, .closing {
+  .closing {
     padding-block: clamp(46px, calc(13 * var(--lp-vw)), 72px)
-  }
-
-  .gains li {
-    padding-block: 25px
-  }
-
-  .gains li::before {
-    top: 25px
-  }
-
-  .gains li p {
-    font-size: 16px;
-    line-height: 1.8
   }
 
   .chapter-inner h3 {
@@ -758,41 +713,6 @@ main {
 
 .showcase>.cta {
   width: min(94%, 510px)
-}
-
-.gains {
-  padding: 26px 0
-}
-
-.gains .chapter-inner h2 {
-  font-size: clamp(23px, calc(3 * var(--lp-vw)), 36px)
-}
-
-.gains .chapter-inner h2 br {
-  display: none
-}
-
-.gains ol {
-  margin: 14px 0 0
-}
-
-.gains li {
-  padding: 12px 0 12px 37px
-}
-
-.gains li::before {
-  top: 12px;
-  font-size: 17px
-}
-
-.gains .chapter-inner h3 {
-  font-size: clamp(15px, calc(2 * var(--lp-vw)), 20px);
-  margin: 0
-}
-
-.gains .release {
-  margin-top: 15px;
-  font-size: 14px
 }
 
 @container lp (max-width:719px) {
@@ -1226,18 +1146,97 @@ main {
   }
 }
 
-/* .gains sits inside .showcase, directly above the LINE CTA block (bonus + button). */
-.showcase>.gains {
-  width: 100%;
-  margin-bottom: 16px
+/* Gains: what the diagnosis tool shows. */
+.chapter.gains {
+  padding: clamp(36px, calc(9 * var(--lp-vw)), 56px) 0 clamp(32px, calc(8 * var(--lp-vw)), 48px);
+  background: #f3f8f7;
+  color: #102d37
 }
 
-.showcase>.gains .chapter-inner h2 {
-  padding-left: 0
+.gains .chapter-inner h2 {
+  padding-left: 12px;
+  color: #102d37;
+  font-size: clamp(21px, calc(5.6 * var(--lp-vw)), 34px);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -.045em
+}
+
+.gains .chapter-inner h2 br {
+  display: none
+}
+
+.gains h2 em {
+  color: #087d81;
+  font-style: normal
+}
+
+.gains h2 em::after {
+  display: none
+}
+
+.gains ol {
+  list-style: none;
+  counter-reset: item;
+  margin: 20px 0 0;
+  padding: 0
+}
+
+.gains li {
+  counter-increment: item;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0
+}
+
+.gains li+li {
+  border-top: 1px solid #cfe0e2
+}
+
+.gains li::before {
+  content: counter(item);
+  flex: none;
+  width: 1.1em;
+  text-align: center;
+  font: italic 900 30px/1 Arial;
+  color: #087d81
+}
+
+.gains .chapter-inner h3 {
+  margin: 0;
+  font-size: clamp(16px, calc(4 * var(--lp-vw)), 19px);
+  font-weight: 750;
+  line-height: 1.4
+}
+
+.gains .release {
+  margin-top: 18px;
+  color: #087d81;
+  font-size: clamp(14px, calc(3.6 * var(--lp-vw)), 17px);
+  font-weight: 800
 }
 
 @container lp (min-width:720px) {
-  .showcase>.gains {
-    margin-bottom: 0
+  .gains ol {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 28px
+  }
+
+  .gains li {
+    flex-direction: column;
+    gap: 10px;
+    padding: 6px 16px;
+    text-align: center
+  }
+
+  .gains li+li {
+    border-top: 0;
+    border-left: 1px solid #cfe0e2
+  }
+
+  .gains .release {
+    margin-top: 28px
   }
 }
