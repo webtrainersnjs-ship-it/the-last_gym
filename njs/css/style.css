@@ -1225,3 +1225,19 @@ main {
     text-align: left
   }
 }
+
+/* .gains sits inside .showcase, directly above the LINE CTA block (bonus + button). */
+.showcase>.gains {
+  width: 100%;
+  margin-bottom: 16px
+}
+
+.showcase>.gains .chapter-inner h2 {
+  padding-left: 0
+}
+
+@container lp (min-width:720px) {
+  .showcase>.gains {
+    margin-bottom: 0
+  }
+}
