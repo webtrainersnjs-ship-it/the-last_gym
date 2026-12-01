@@ -159,6 +159,64 @@ h2 em:after {
   filter: drop-shadow(0 .8cqw .55cqw #13353f55)
 }
 
+/*
+ * Device mockups are laid out in HTML on a 941x425 design canvas that is
+ * scaled to fit .devices (same size as the former SVG viewBox).
+ * The former SVG <foreignObject> approach broke in WebKit/Safari: positioned
+ * and animated HTML inside foreignObject is drawn without the SVG transform,
+ * so the screen contents were rendered outside the laptop / phone frames.
+ */
+.devices {
+  aspect-ratio: 941 / 425;
+  container-type: size
+}
+
+.devices-canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 941px;
+  height: 425px;
+  /* laptop and phone side by side, bottom edges aligned, pair centred */
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: flex-end;
+  justify-content: center;
+  /* --fit (canvas -> .devices scale) is set by js/script.js; the fallback is used only without JS */
+  transform: translate(-50%, -50%) scale(var(--fit, min(tan(atan2(100cqw, 941px)), tan(atan2(100cqh, 425px)))))
+}
+
+.device {
+  position: relative;
+  flex: none
+}
+
+.device .frame {
+  position: relative;
+  display: block
+}
+
+/* each screen is placed relative to its own frame image (screen opening of the artwork) */
+.device .screen {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0
+}
+
+.pc .screen {
+  width: 482px;
+  height: 316px;
+  transform: matrix(.989, -.037, -.136, .954, 176, 32)
+}
+
+.handset .screen {
+  width: 179px;
+  height: 348px;
+  transform: matrix(.986, -.026, -.132, .984, 65, 16)
+}
+
 .cta {
   position: absolute;
   left: 3%;
@@ -1239,4 +1297,10 @@ main {
   .gains .release {
     margin-top: 28px
   }
+}
+
+/* .gains sits inside .showcase, directly above the LINE CTA button. */
+.showcase>.gains {
+  width: 100%;
+  margin-top: 16px
 }
