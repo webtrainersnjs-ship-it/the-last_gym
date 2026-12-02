@@ -1357,3 +1357,42 @@ main {
     margin-bottom: 0
   }
 }
+
+/* Footer */
+.site-footer {
+  padding: 28px 16px 32px;
+  background: #102832;
+  color: #c3d8db;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.7
+}
+
+.footer-links a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px
+}
+
+.footer-links a:hover {
+  color: #79ede6
+}
+
+.footer-operator {
+  display: flex;
+  justify-content: center;
+  gap: 1em;
+  margin-top: 12px
+}
+
+.footer-copy {
+  max-width: 480px;
+  margin: 16px auto 0;
+  padding-top: 16px;
+  border-top: 1px solid #ffffff1f;
+  font-size: 11px
+}
+
+.footer-copy small {
+  font-size: inherit
+}
