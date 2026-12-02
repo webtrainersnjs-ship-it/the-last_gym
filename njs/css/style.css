@@ -183,38 +183,84 @@ h2 em:after {
   align-content: center;
   align-items: flex-end;
   justify-content: center;
+  gap: 24px;
   /* --fit (canvas -> .devices scale) is set by js/script.js; the fallback is used only without JS */
   transform: translate(-50%, -50%) scale(var(--fit, min(tan(atan2(100cqw, 941px)), tan(atan2(100cqh, 425px)))))
 }
 
+/*
+ * Each mockup is sized and positioned from measurements of its own image
+ * (unitless image pixels), so the frame keeps its aspect ratio and the
+ * screen always sits in the frame's screen opening.
+ *   --img-*  : whole image size
+ *   --art-*  : visible artwork inside the image (the image has transparent margins)
+ *   --scr-*  : screen opening inside the image
+ *   --ui-w   : design width of the screen contents (.report / .mobile)
+ *   --height : rendered artwork height on the 941x425 canvas
+ * The .device box is the visible artwork, so alignment and gap are visual.
+ * If an image is replaced, update its measurements here.
+ */
+.pc {
+  --img-w: 1448;
+  --img-h: 1086;
+  --art-x: 10;
+  --art-y: 62;
+  --art-w: 1428;
+  --art-h: 964;
+  --scr-x: 141;
+  --scr-y: 116;
+  --scr-w: 1167;
+  --scr-h: 655;
+  --ui-w: 560;
+  --height: 400
+}
+
+.handset {
+  --img-w: 941;
+  --img-h: 1672;
+  --art-x: 77;
+  --art-y: 47;
+  --art-w: 786;
+  --art-h: 1585;
+  --scr-x: 121;
+  --scr-y: 87;
+  --scr-w: 698;
+  --scr-h: 1507;
+  --ui-w: 179;
+  --height: 290
+}
+
 .device {
   position: relative;
-  flex: none
+  flex: none;
+  width: calc(var(--height) * var(--art-w) / var(--art-h) * 1px);
+  height: calc(var(--height) * 1px)
 }
 
 .device .frame {
-  position: relative;
-  display: block
+  position: absolute;
+  left: calc(var(--art-x) / var(--art-w) * -100%);
+  top: calc(var(--art-y) / var(--art-h) * -100%);
+  width: calc(var(--img-w) / var(--art-w) * 100%);
+  height: calc(var(--img-h) / var(--art-h) * 100%);
+  max-width: none
 }
 
-/* each screen is placed relative to its own frame image (screen opening of the artwork) */
 .device .screen {
   position: absolute;
-  left: 0;
-  top: 0;
-  transform-origin: 0 0
+  left: calc((var(--scr-x) - var(--art-x)) / var(--art-w) * 100%);
+  top: calc((var(--scr-y) - var(--art-y)) / var(--art-h) * 100%);
+  width: calc(var(--scr-w) / var(--art-w) * 100%);
+  height: calc(var(--scr-h) / var(--art-h) * 100%);
+  overflow: hidden
 }
 
-.pc .screen {
-  width: 482px;
-  height: 316px;
-  transform: matrix(.989, -.037, -.136, .954, 176, 32)
-}
-
-.handset .screen {
-  width: 179px;
-  height: 348px;
-  transform: matrix(.986, -.026, -.132, .984, 65, 16)
+/* screen contents are laid out at --ui-w and scaled to the screen opening */
+.device .screen>div {
+  width: calc(var(--ui-w) * 1px);
+  height: calc(var(--ui-w) * var(--scr-h) / var(--scr-w) * 1px);
+  transform-origin: 0 0;
+  transform: scale(calc(var(--height) * var(--scr-w) / var(--art-h) / var(--ui-w)))
 }
 
 .cta {
