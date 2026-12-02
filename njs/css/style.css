@@ -1345,8 +1345,15 @@ main {
   }
 }
 
-/* .gains sits inside .showcase, directly above the LINE CTA button. */
+/* .gains sits inside .showcase, directly above the LINE CTA block (benefit section + button). */
 .showcase>.gains {
   width: 100%;
-  margin-top: 16px
+  margin-bottom: 16px
+}
+
+/* on wide layouts .bonus already has its own top margin */
+@container lp (min-width:720px) {
+  .showcase>.gains {
+    margin-bottom: 0
+  }
 }
