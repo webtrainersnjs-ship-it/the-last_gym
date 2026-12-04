@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>2分でわかる 集客導線 簡易診断｜その広告CPA、本当に適正ですか？｜株式会社NJS</title>
+<meta name="description" content="フィットネス事業者向け。10問・約2分で、広告・LP・予約導線の見直しポイントが分かる簡易診断。">
+<style>
+:root{
+  --surface-0:#F4F3EF; --surface-1:#FCFCFB; --card:#FFFFFF;
+  --line:#E3E1DA; --line-2:#CFCCC3;
+  --text:#0B0B0B; --text-2:#52514E; --muted:#7A7873;
+  --navy:#0D366B; --blue:#2A78D6; --blue-ink:#1F63B8; --blue-bg:#EEF4FB; --blue-line:#C9DBF1;
+  --ok:#2E7D5B; --ok-bg:#EAF3EE;
+  --warn:#EDA100; --warn-ink:#8A5D00; --warn-bg:#FFF6E5;
+  --danger:#C4432F; --danger-ink:#A8331F; --danger-bg:#FBEDEA;
+  --unk:#8A8880; --unk-ink:#55534F; --unk-bg:#EFEEEA;
+  --radius:10px;
+  --font:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","YuGothic","Meiryo",sans-serif;
+  --w:1080px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--surface-1);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.75;letter-spacing:.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4,p,ul,ol,dl,dd,dt,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+button{font:inherit;color:inherit}
+svg{display:block}
+a{color:var(--blue-ink)}
+.num{font-variant-numeric:tabular-nums;letter-spacing:0}
+.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.wrap{width:100%;max-width:var(--w);margin:0 auto;padding:0 40px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 24px;border-radius:8px;border:1px solid transparent;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s;-webkit-tap-highlight-color:transparent}
+.btn svg{width:18px;height:18px;flex:none;transition:transform .25s var(--ease)}
+.btn:hover svg.arrow{transform:translateX(3px)}
+.btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:var(--blue-ink)}
+.btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{background:#0A2B57}
+.btn-ghost{background:#fff;color:var(--text);border-color:var(--line-2)}.btn-ghost:hover{border-color:var(--navy);color:var(--navy)}
+.btn-text{background:none;border:0;color:var(--text-2);min-height:44px;padding:8px 6px;font-weight:700;font-size:14px}
+.btn-text:hover{color:var(--navy)}
+.btn-text[disabled]{opacity:.35;cursor:default}
+.btn[disabled]{opacity:.4;cursor:default}
+
+/* topbar */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(252,252,251,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:16px;height:60px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);min-width:0;flex:1 1 auto}
+.brand-mark{flex:none;width:34px;height:34px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:12px}
+.brand-txt{display:flex;flex-direction:column;line-height:1.3;min-width:0}
+.brand-txt b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-txt span{font-size:11px;color:var(--muted);letter-spacing:.08em;white-space:nowrap}
+.tb-badge{flex:none;font-size:12px;font-weight:700;color:var(--navy);background:var(--blue-bg);border:1px solid var(--blue-line);border-radius:6px;padding:4px 10px;white-space:nowrap}
+
+/* FV */
+.fv{position:relative;background:#fff;border-bottom:1px solid var(--line);overflow:hidden}
+.fv::before{content:"";position:absolute;right:0;top:0;bottom:0;width:40%;background:var(--surface-0)}
+.fv-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding-top:52px;padding-bottom:56px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--blue)}
+.fv h1{margin-top:12px;font-size:clamp(32px,4.6vw,50px);line-height:1.3;font-weight:800}
+.fv h1 em{font-style:normal;color:var(--navy)}
+.fv-sub{margin-top:14px;font-size:17px;color:var(--text-2)}
+.fv-sub b{color:var(--navy)}
+.fv-facts{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.fv-facts li{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--navy);background:var(--blue-bg);border:1px solid var(--blue-line);border-radius:6px;padding:5px 10px}
+.fv-facts svg{width:15px;height:15px}
+.fv-cta{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
+.fv-cta .full-link{font-size:13px;color:var(--text-2)}
+.fv-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px;box-shadow:0 2px 4px rgba(11,11,11,.04),0 24px 60px rgba(13,54,107,.12)}
+.fv-card h2{font-size:14px;padding-bottom:10px;border-bottom:2px solid var(--navy)}
+.fv-steps{margin-top:12px;display:grid;gap:10px}
+.fv-steps li{display:grid;grid-template-columns:26px 1fr;gap:12px;font-size:14px;line-height:1.6}
+.fv-steps i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800;margin-top:1px}
+.fv-steps small{display:block;font-size:12px;color:var(--muted)}
+.fv-stages{margin-top:14px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.fv-stages span{font-size:11px;font-weight:700;text-align:center;padding:6px 2px;border-radius:4px;background:var(--surface-0);color:var(--text-2);border-top:3px solid var(--line-2)}
+
+/* sections */
+.sec{padding:56px 0 0}
+.sec-no{font-size:13px;font-weight:700;color:var(--navy)}
+.sec-no span{margin-right:6px}
+.sec h2.h{margin-top:4px;padding-bottom:12px;border-bottom:2px solid var(--navy);font-size:clamp(22px,2.8vw,28px);line-height:1.45;font-weight:800}
+.sec h2.h small{display:block;margin-top:2px;font-size:14px;font-weight:500;color:var(--text-2)}
+.sec-foot{margin-top:48px;padding:14px 0 20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;font-size:12px;color:var(--muted)}
+.sec-foot b{color:var(--navy);margin-left:8px}
+
+/* quiz */
+.quiz{margin-top:22px;max-width:760px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.quiz-top{display:flex;align-items:center;gap:16px;padding:14px 22px;background:var(--surface-0);border-bottom:1px solid var(--line)}
+.qcount{font-size:14px;font-weight:700;color:var(--text-2);white-space:nowrap}
+.qcount b{font-size:20px;color:var(--navy)}
+.dots{flex:1;display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.dots i{height:6px;border-radius:2px;background:var(--line);transition:background-color .25s}
+.dots i.done{background:var(--navy)}
+.dots i.cur{background:var(--blue)}
+.qleft{font-size:12px;color:var(--muted);white-space:nowrap}
+.qbody{padding:26px 22px 8px;min-height:250px}
+.qbody.enter{animation:qin .35s var(--ease)}
+@keyframes qin{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.qmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.stage-tag{font-size:12px;font-weight:700;color:var(--navy);background:var(--blue-bg);border:1px solid var(--blue-line);padding:1px 8px;border-radius:4px}
+.prio{font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px}
+.prio.high{background:var(--danger-bg);color:var(--danger-ink)}
+.prio.mid{background:var(--unk-bg);color:var(--unk-ink)}
+.qtext{margin-top:12px;font-size:clamp(18px,2.4vw,22px);line-height:1.6;font-weight:800}
+.answers{margin-top:20px;display:grid;gap:10px}
+.ans{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:12px 16px;border:1px solid var(--line-2);border-radius:10px;background:#fff;text-align:left;font-size:16px;font-weight:700;color:var(--text);cursor:pointer;transition:border-color .15s,background-color .15s,transform .1s;-webkit-tap-highlight-color:transparent}
+.ans:hover{border-color:var(--navy)}
+.ans:active{transform:scale(.99)}
+.ans .mk{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;transition:all .2s}
+.ans .mk svg{width:14px;height:14px;color:#fff;opacity:0}
+.ans small{margin-left:auto;font-size:12px;font-weight:500;color:var(--muted)}
+.ans[aria-pressed="true"] .mk svg{opacity:1}
+.ans-yes[aria-pressed="true"]{border-color:var(--ok);background:var(--ok-bg);color:var(--ok);box-shadow:0 0 0 1px var(--ok) inset}
+.ans-yes[aria-pressed="true"] .mk{background:var(--ok);border-color:var(--ok)}
+.q-high .ans-no[aria-pressed="true"]{border-color:var(--danger);background:var(--danger-bg);color:var(--danger-ink);box-shadow:0 0 0 1px var(--danger) inset}
+.q-high .ans-no[aria-pressed="true"] .mk{background:var(--danger);border-color:var(--danger)}
+.q-mid .ans-no[aria-pressed="true"]{border-color:var(--warn);background:var(--warn-bg);color:var(--warn-ink);box-shadow:0 0 0 1px var(--warn) inset}
+.q-mid .ans-no[aria-pressed="true"] .mk{background:var(--warn);border-color:var(--warn)}
+.ans-unk[aria-pressed="true"]{border-color:var(--unk);background:var(--unk-bg);color:var(--unk-ink);box-shadow:0 0 0 1px var(--unk) inset}
+.ans-unk[aria-pressed="true"] .mk{background:var(--unk);border-color:var(--unk)}
+.quiz-nav{display:flex;justify-content:space-between;align-items:center;padding:10px 14px 14px}
+.quiz-done{padding:34px 22px;text-align:center}
+.quiz-done .ok{width:52px;height:52px;margin:0 auto;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center}
+.quiz-done .ok svg{width:26px;height:26px}
+.quiz-done h3{margin-top:12px;font-size:20px}
+.quiz-done p{margin-top:4px;font-size:14px;color:var(--text-2)}
+.quiz-done .row{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.quiz-note{margin-top:10px;font-size:12px;color:var(--muted)}
+
+/* result */
+.res-summary{margin-top:22px;display:grid;grid-template-columns:auto 1fr;border-radius:var(--radius);overflow:hidden;border:1px solid var(--navy)}
+.res-label{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:18px 22px;background:var(--navy);color:#fff;min-width:160px}
+.res-label small{font-size:11px;letter-spacing:.12em;color:#A9C4E8;font-weight:700}
+.res-badge{align-self:flex-start;font-size:12px;font-weight:700;padding:3px 10px;border-radius:4px;background:#fff;color:var(--navy)}
+.res-text{padding:18px 22px;background:#fff}
+.res-text h3{font-size:clamp(19px,2.4vw,23px);line-height:1.5}
+.res-text p{margin-top:6px;font-size:14px;color:var(--text-2)}
+.kpis{margin-top:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpi{padding:12px 16px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:var(--radius)}
+.kpi small{display:block;font-size:12px;color:var(--text-2);font-weight:700}
+.kpi b{display:block;font-size:30px;line-height:1.3;font-weight:800}
+.kpi b span{font-size:13px;margin-left:2px}
+.kpi.k-priority{border-top-color:var(--danger)}.kpi.k-priority b{color:var(--danger-ink)}
+.kpi.k-review{border-top-color:var(--warn)}.kpi.k-review b{color:var(--warn-ink)}
+.kpi.k-unknown{border-top-color:var(--unk)}.kpi.k-unknown b{color:var(--unk-ink)}
+.kpi.k-ok{border-top-color:var(--ok)}.kpi.k-ok b{color:var(--ok)}
+.block{margin-top:12px;padding:18px 20px;background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+.block h4{font-size:15px;padding-bottom:10px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.block h4 small{font-size:12px;color:var(--muted);font-weight:500}
+.funnel{margin-top:14px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.fn{position:relative;padding:12px 8px;border:1px solid var(--line);border-top:4px solid var(--line-2);border-radius:8px;text-align:center;background:#fff}
+.fn:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;width:7px;height:7px;margin-top:-3px;border-top:2px solid var(--line-2);border-right:2px solid var(--line-2);transform:rotate(45deg)}
+.fn b{display:block;font-size:14px}
+.fn .st{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:4px;background:var(--unk-bg);color:var(--unk-ink);white-space:nowrap}
+.fn.s-ok{border-top-color:var(--ok)}.fn.s-ok .st{background:var(--ok-bg);color:var(--ok)}
+.fn.s-priority{border-color:var(--danger);border-top-color:var(--danger);background:#FDF6F4}.fn.s-priority .st{background:var(--danger-bg);color:var(--danger-ink)}
+.fn.s-review{border-top-color:var(--warn);background:#FFFBF2}.fn.s-review .st{background:var(--warn-bg);color:var(--warn-ink)}
+.fn.s-unknown{border-top-color:var(--unk)}
+.fn.s-pending .st{background:transparent;border:1px dashed var(--line-2);color:var(--muted)}
+.top3{margin-top:12px;display:grid;gap:10px}
+.t3{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:8px}
+.t3 .rk{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;background:var(--navy)}
+.t3.s-priority .rk{background:var(--danger)}.t3.s-review .rk{background:var(--warn)}.t3.s-unknown .rk{background:var(--unk)}
+.t3 .hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.t3 .lb{font-size:11px;font-weight:700;padding:1px 7px;border-radius:4px}
+.t3.s-priority .lb{background:var(--danger-bg);color:var(--danger-ink)}
+.t3.s-review .lb{background:var(--warn-bg);color:var(--warn-ink)}
+.t3.s-unknown .lb{background:var(--unk-bg);color:var(--unk-ink)}
+.t3 p{margin-top:3px;font-size:14px;font-weight:700;line-height:1.65}
+.t3 .hint{margin-top:2px;font-size:13px;font-weight:400;color:var(--text-2)}
+.t3 .hint::before{content:"確認ポイント：";font-weight:700;color:var(--text)}
+.t3-none{margin-top:12px;padding:14px;border-radius:8px;background:var(--ok-bg);color:var(--ok);font-size:14px}
+.next{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.next-card{padding:18px 20px;border-radius:var(--radius);border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;gap:10px}
+.next-card h4{font-size:15px}
+.next-card p{font-size:13px;color:var(--text-2);flex:1}
+.next-card.dark{background:var(--text);border-color:var(--text);color:#fff}
+.next-card.dark p{color:#BEBEBE}
+.next-card .btn{width:100%}
+.next-card .note-s{font-size:11px;color:#9A9A9A}
+.cta-pending{display:block;text-align:center;padding:12px;border-radius:8px;border:1px dashed #555;color:#E6E6E6;font-weight:700;font-size:14px}
+.cta-pending small{display:block;font-size:11px;font-weight:500;color:#9A9A9A}
+.edit{margin-top:12px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden}
+.edit summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 18px;cursor:pointer;font-weight:700;font-size:14px;min-height:50px}
+.edit summary::-webkit-details-marker{display:none}
+.edit summary .chev{margin-left:auto;width:18px;height:18px;color:var(--muted);transition:transform .25s}
+.edit[open] summary .chev{transform:rotate(180deg)}
+.edit ol{border-top:1px solid var(--line)}
+.edit li{display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center;padding:10px 18px;border-top:1px solid var(--line);font-size:13px}
+.edit li:first-child{border-top:0}
+.edit li .q{line-height:1.6}
+.edit li .q code{font-family:inherit;font-weight:800;color:var(--navy);margin-right:6px}
+.seg{display:flex;border:1px solid var(--line-2);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-left:1px solid var(--line-2);background:#fff;font-size:12px;font-weight:700;padding:8px 10px;min-height:40px;cursor:pointer;color:var(--text-2);white-space:nowrap}
+.seg button:first-child{border-left:0}
+.seg .s-yes[aria-pressed="true"]{background:var(--ok);color:#fff}
+.seg .s-no[aria-pressed="true"]{background:var(--danger);color:#fff}
+.q-mid .seg .s-no[aria-pressed="true"]{background:var(--warn);color:#111}
+.seg .s-unk[aria-pressed="true"]{background:var(--unk);color:#fff}
+.res-actions{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.save-help{margin-top:12px;padding:16px;border:1px solid var(--blue-line);border-radius:var(--radius);background:var(--blue-bg);font-size:14px;line-height:1.7}
+.save-help[hidden]{display:none}
+.save-help p{color:var(--text)}
+.save-help p b{color:var(--navy)}
+.save-help small{display:block;margin-top:4px;font-size:12px;color:var(--text-2)}
+.save-help .result-img{display:block;width:100%;height:auto;margin-top:12px;border:1px solid var(--line-2);border-radius:6px;background:#fff;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+.save-help .btn{margin-top:12px;width:100%}
+.disclaimer{margin-top:12px;font-size:12px;color:var(--muted);line-height:1.8}
+.res-empty{margin-top:22px;padding:28px 20px;text-align:center;color:var(--text-2);border:1px dashed var(--line-2);border-radius:var(--radius);background:var(--surface-0);font-size:14px}
+
+/* footer */
+.foot{margin-top:56px;background:var(--text);color:#BEBEBE;font-size:12px;line-height:1.8}
+.foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;padding:26px 40px 30px;max-width:var(--w);margin:0 auto}
+.foot b{color:#fff}
+
+/* responsive */
+@media (max-width:900px){
+  .fv::before{display:none}
+  .fv-grid{grid-template-columns:1fr;gap:28px}
+  .fv-card{display:none}
+  .next{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{font-size:15px}
+  .wrap{padding:0 16px}
+  .brand-txt span{display:none}
+  .fv-grid{padding-top:32px;padding-bottom:36px}
+  .kicker{font-size:11px}
+  .fv-sub{font-size:15px}
+  .fv-cta .btn{width:100%}
+  .sec{padding-top:40px}
+  .quiz{margin-left:-4px;margin-right:-4px}
+  .quiz-top{padding:12px 14px;gap:10px}
+  .qleft{display:none}
+  .qbody{padding:20px 16px 4px;min-height:280px}
+  .ans{font-size:15px;min-height:56px}
+  .ans small{display:none}
+  .quiz-nav{padding:8px 8px 12px}
+  .res-summary{grid-template-columns:1fr}
+  .res-label{flex-direction:row;align-items:center;justify-content:space-between;padding:12px 16px;min-width:0}
+  .res-text{padding:14px 16px}
+  .kpis{grid-template-columns:repeat(2,1fr);gap:8px}
+  .kpi b{font-size:26px}
+  .block{padding:14px}
+  .funnel{grid-template-columns:repeat(2,1fr);gap:8px}
+  .fn::after{display:none!important}
+  .funnel .fn:last-child{grid-column:1/-1}
+  .edit li{grid-template-columns:1fr;padding:12px 14px}
+  .seg{width:100%}
+  .seg button{flex:1;min-height:44px}
+  .res-actions .btn{flex:1 1 auto}
+  .sec-foot{flex-direction:column;gap:2px}
+  .foot-in{padding:22px 16px 26px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+@media print{
+  @page{size:A4;margin:14mm 12mm}
+  body{background:#fff;font-size:10.5pt}
+  .topbar,.fv,#quiz,.res-actions,.save-help,.edit summary .chev,.next .btn,.sec-foot{display:none!important}
+  .edit ol{display:block!important}
+  .print-only{display:block!important}
+  .next-card.dark{background:#fff;color:#000;border-color:#999}
+  .next-card.dark p{color:#333}
+  .kpi,.fn,.t3,.next-card,.edit li,.res-summary{break-inside:avoid}
+  .foot{background:#fff;color:#333;border-top:1px solid #ccc}.foot b{color:#000}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+.print-only{display:none}
+.print-url{font-size:11px;color:#333;margin-top:4px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+  <symbol id="i-q" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 12h10"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+</defs></svg>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="ページ先頭へ"><img src="logo_white.png" width="100" height="auto" alt=""><span class="brand-txt"><b>集客導線 簡易診断</b><span>WEBTRAINERS ／ 株式会社NJS</span></span></a>
+    <span class="tb-badge" id="tbBadge">全10問・約2分</span>
+  </div>
+</header>
+
+<main id="top">
+<section class="fv" aria-labelledby="h1">
+  <div class="wrap fv-grid">
+    <div>
+      <p class="kicker">FITNESS WEB AD QUICK CHECK</p>
+      <h1 id="h1">その広告CPA、<br><em>本当に適正</em>ですか？</h1>
+      <p class="fv-sub"><b>10問・約2分</b>で、広告・LP・予約導線のどこから見直すべきかが分かる簡易診断です。</p>
+      <ul class="fv-facts">
+        <li><svg aria-hidden="true"><use href="#i-clock"/></svg>約2分</li>
+        <li><svg aria-hidden="true"><use href="#i-list"/></svg>全10問・タップで回答</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>結果はその場で表示</li>
+        <li><svg aria-hidden="true"><use href="#i-lock"/></svg>回答は外部に送信されません</li>
+      </ul>
+      <div class="fv-cta">
+        <a class="btn btn-blue" href="#quizCard" id="startBtn">簡易診断をはじめる<svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <span class="full-link js-full-wrap">しっかり確認したい方は <a class="js-full" href="https://n-j-s.co.jp/fitness/ad-check/" target="_blank">フル版（最大23問）</a></span>
+      </div>
+    </div>
+    <aside class="fv-card" aria-label="診断の流れ">
+      <h2>診断の流れ</h2>
+      <ol class="fv-steps">
+        <li><i>1</i><span>10個の項目に「できている／できていない／分からない」で回答<small>Google広告・Meta広告どちらでも回答できます</small></span></li>
+        <li><i>2</i><span>集客導線の5段階ごとに、状態を色で表示<small>計測・広告・LP・予約導線・来店／入会</small></span></li>
+        <li><i>3</i><span>優先して確認したいポイントを3つまで表示</span></li>
+      </ol>
+      <div class="fv-stages" aria-hidden="true"><span>計測</span><span>広告</span><span>LP</span><span>予約導線</span><span>来店・入会</span></div>
+    </aside>
+  </div>
+</section>
+
+<section class="sec" id="quiz" aria-labelledby="h-quiz">
+  <div class="wrap">
+    <p class="sec-no"><span>01</span>簡易診断</p>
+    <h2 class="h" id="h-quiz">現在の状況に近いものを選んでください<small>正確に把握できていない場合は「分からない」を選んでください</small></h2>
+    <div class="quiz" id="quizCard">
+      <div id="quizMain">
+        <div class="quiz-top">
+          <span class="qcount" aria-live="polite">Q<b class="num" id="qNo">1</b> / <span class="num" id="qTotal">10</span></span>
+          <div class="dots" id="dots" aria-hidden="true"></div>
+          <span class="qleft" id="qLeft"></span>
+        </div>
+        <div class="qbody" id="qBody">
+          <div class="qmeta"><span class="stage-tag" id="qStage"></span><span class="prio" id="qPrio"></span></div>
+          <h3 class="qtext" id="qText"></h3>
+          <div class="answers" role="group" aria-labelledby="qText" id="answers">
+            <button type="button" class="ans ans-yes" data-v="yes" aria-pressed="false"><span class="mk" aria-hidden="true"><svg><use href="#i-check"/></svg></span>できている</button>
+            <button type="button" class="ans ans-no" data-v="no" aria-pressed="false"><span class="mk" aria-hidden="true"><svg><use href="#i-x"/></svg></span>できていない</button>
+            <button type="button" class="ans ans-unk" data-v="unknown" aria-pressed="false"><span class="mk" aria-hidden="true"><svg><use href="#i-q"/></svg></span>分からない<small>把握できていない場合</small></button>
+          </div>
+        </div>
+        <div class="quiz-nav">
+          <button type="button" class="btn-text" id="prevBtn">← 前の質問</button>
+          <button type="button" class="btn-text" id="nextBtn">次へ →</button>
+        </div>
+      </div>
+      <div class="quiz-done" id="quizDone" hidden>
+        <div class="ok" aria-hidden="true"><svg><use href="#i-check"/></svg></div>
+        <h3>診断が完了しました</h3>
+        <p>結果は下に表示しています。回答は結果画面からも変更できます。</p>
+        <div class="row">
+          <a class="btn btn-navy" href="#result">結果を見る<svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <button type="button" class="btn btn-ghost" id="reviewBtn">1問目から見直す</button>
+        </div>
+      </div>
+    </div>
+    <p class="quiz-note">※回答はこのブラウザ内でのみ処理され、外部に送信されません。</p>
+    <div class="sec-foot"><span>集客導線 簡易診断</span><span>株式会社NJS<b>01</b></span></div>
+  </div>
+</section>
+
+<section class="sec" id="result" aria-labelledby="h-result">
+  <div class="wrap">
+    <div class="print-only"><p class="sec-no" id="printMeta"></p></div>
+    <p class="sec-no"><span>02</span>診断結果</p>
+    <h2 class="h" id="h-result" tabindex="-1">診断結果<small>回答に応じて表示されます</small></h2>
+    <div class="res-empty" id="resEmpty">10問すべてに回答すると、ここに結果が表示されます。</div>
+    <div id="resBody" hidden>
+      <div class="res-summary">
+        <div class="res-label"><small>SUMMARY</small><span class="res-badge" id="resBadge">簡易診断</span></div>
+        <div class="res-text"><h3 id="resHead" aria-live="polite"></h3><p id="resLead"></p></div>
+      </div>
+      <div class="kpis">
+        <div class="kpi k-priority"><small>優先改善候補</small><b class="num"><span class="js-k" data-k="priority" style="font-size:inherit;margin:0">0</span><span>件</span></b></div>
+        <div class="kpi k-review"><small>要確認</small><b class="num"><span class="js-k" data-k="review" style="font-size:inherit;margin:0">0</span><span>件</span></b></div>
+        <div class="kpi k-unknown"><small>未確認</small><b class="num"><span class="js-k" data-k="unknown" style="font-size:inherit;margin:0">0</span><span>件</span></b></div>
+        <div class="kpi k-ok"><small>確認済み</small><b class="num"><span class="js-k" data-k="ok" style="font-size:inherit;margin:0">0</span><span>件</span></b></div>
+      </div>
+      <div class="block">
+        <h4>集客導線の状態<small>各段階2問の回答から判定</small></h4>
+        <div class="funnel" id="funnel"></div>
+      </div>
+      <div class="block">
+        <h4>優先して確認するポイント<small>上位3件</small></h4>
+        <div id="top3"></div>
+      </div>
+      <div class="next">
+        <div class="next-card">
+          <h4>もっと詳しくチェックする</h4>
+          <p>フル版では、Google広告・Meta広告ごとの項目を含む最大23問で、カテゴリー別の状態やCPA改善シミュレーションまで確認できます（約10分）。</p>
+          <div class="js-full-slot"></div>
+        </div>
+        <div class="next-card dark">
+          <h4>実際の広告データで原因を確認する</h4>
+          <p>この診断は確認項目をもとにした簡易チェックです。実際の広告データを確認することで、CPA高騰の原因や改善の優先順位を、より具体的に検討できます。</p>
+          <div id="ctaSlot"></div>
+        </div>
+      </div>
+      <details class="edit" id="editBox">
+        <summary>回答を確認・変更する<svg class="chev" aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <ol id="editList"></ol>
+      </details>
+      <p class="disclaimer">※この診断は、チェック項目への回答をもとにした簡易診断です。実際の広告データを確認したものではないため、問題の有無や原因を確定するものではありません。</p>
+      <div class="res-actions">
+        <button type="button" class="btn btn-ghost" id="printBtn">結果を印刷・PDF保存</button>
+        <button type="button" class="btn btn-ghost" id="resetBtn">最初からやり直す</button>
+      </div>
+      <div class="save-help" id="saveHelp" hidden aria-live="polite">
+        <p id="saveHelpMsg"><b>画像を長押し</b>して「写真に保存」（Androidは「画像をダウンロード」）を選ぶと保存できます。</p>
+        <small>※画像はこのブラウザ内で作成しています。外部への送信はありません。</small>
+        <img class="result-img" id="saveHelpImg" alt="診断結果の画像">
+        <button type="button" class="btn btn-ghost" id="saveHelpClose">閉じる</button>
+      </div>
+    </div>
+    <div class="sec-foot"><span>集客導線 簡易診断</span><span>株式会社NJS<b>02</b></span></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div><b>株式会社NJS（WEBトレーナーズ）</b><br>東京都中央区入船2丁目2-3 サンエムビル2F</div>
+    <div style="max-width:560px">本診断の回答内容はお使いのブラウザ内でのみ処理され、外部へ送信されることはありません（再訪時に復元するため、このブラウザ内に一時保存されます。「最初からやり直す」で消去できます）。</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+
+/* =========================================================
+   設定（編集箇所）
+   ========================================================= */
+var CONFIG = {
+  // 相談予約ページ（TimeRex）
+  consultationUrl: 'https://timerex.net/s/web.trainers.njs_d918/efd7d241',
+  consultationLabel: 'NJSに広告運用の見直しを相談する',
+  consultationNote: 'TimeRexの予約ページが開きます（オンライン・60分）',
+  // フル版チェックシートのURL。空欄にするとフル版への案内を表示しません。
+  fullVersionUrl: 'https://n-j-s.co.jp/fitness/ad-check/',
+  saveToBrowser: true,
+  storageKey: 'njs-ad-check-lite-v1'
+};
+
+/* =========================================================
+   質問データ（10問・各段階2問）
+   ========================================================= */
+var STAGES = [
+  {id:'measure', name:'計測'},
+  {id:'ad',      name:'広告'},
+  {id:'lp',      name:'LP'},
+  {id:'booking', name:'予約導線'},
+  {id:'visit',   name:'来店・入会'}
+];
+var QUESTIONS = [
+  {id:'L01',stage:'measure',priority:'high',
+   question:'広告管理画面のCV数と、実際の予約件数を定期的に照合している。',
+   explanation:'広告管理画面のCPAと、実際の予約ベースのCPAのずれに気づけていない可能性があります。',
+   improvementHint:'媒体上で何をCVとしているか整理し、同じ期間の実際の予約完了件数と比較してください。'},
+  {id:'L02',stage:'measure',priority:'high',
+   question:'LINE友だち追加・フォーム到達・予約完了など、計測しているCVの種類を区別している。',
+   explanation:'性質の異なる成果を、同じCVとしてまとめて見ている可能性があります。',
+   improvementHint:'媒体ごとに設定しているCVを一覧にし、「最適化に使うCV」と「参考として見るCV」を分けてください。'},
+  {id:'L03',stage:'ad',priority:'mid',
+   question:'CPAが悪化したとき、CPM・CTR・CPC・CVRに分けて原因を確認している。',
+   explanation:'CPA悪化の原因が、配信単価・反応率・LP以降のどこにあるのか切り分けられていない可能性があります。',
+   improvementHint:'どの指標が前週・前月から動いたかを確認し、広告側とLP以降のどちらの問題かを切り分けてください。'},
+  {id:'L04',stage:'ad',priority:'mid',
+   question:'キャンペーン・キーワード・クリエイティブ別の成果を見て、予算配分を定期的に見直している。',
+   explanation:'成果に差がある配信に、同じ考え方で予算が使われ続けている可能性があります。',
+   improvementHint:'配信単位ごとに費用と実予約への貢献を並べ、配分を見直す余地がないか確認してください。'},
+  {id:'L05',stage:'lp',priority:'high',
+   question:'スマートフォンで予約ボタンが見つけやすく、操作しやすい。',
+   explanation:'スマートフォンのユーザーが、予約ボタンにたどり着く前に離脱している可能性があります。',
+   improvementHint:'実際のスマートフォンでLPを開き、追従ボタンの有無、ボタンの大きさ・位置、タップ後の遷移先を確認してください。'},
+  {id:'L06',stage:'lp',priority:'mid',
+   question:'広告の訴求内容とLPのファーストビューに一貫性がある。',
+   explanation:'広告で興味を持ったユーザーが、LPを開いた時点で期待とのずれを感じている可能性があります。',
+   improvementHint:'広告ごとの訴求（価格・キャンペーン・悩みなど）が、LPのファーストビューで同じ言葉・ビジュアルで受け止められているか確認してください。'},
+  {id:'L07',stage:'booking',priority:'high',
+   question:'LINE登録や予約フォーム到達から、予約完了まで進んだ割合を確認できる。',
+   explanation:'予約の直前でどの程度離脱しているか、把握できていない可能性があります。',
+   improvementHint:'LINE登録数・フォーム到達数と予約完了数を同じ期間で並べ、途中の移行率を確認してください。'},
+  {id:'L08',stage:'booking',priority:'high',
+   question:'広告から来た人が、実際に予約できる枠を確保している。',
+   explanation:'予約意欲が高まっても、希望日時の枠がなく予約に至っていない可能性があります。',
+   improvementHint:'広告経由のユーザーが選びやすい曜日・時間帯の空き枠を確認し、配信の強弱と予約枠の状況が合っているか見てください。'},
+  {id:'L09',stage:'visit',priority:'mid',
+   question:'体験予約だけでなく、来店数・入会数まで広告の成果として確認している。',
+   explanation:'体験予約の獲得単価だけで広告を評価しており、来店・入会までの効率が見えていない可能性があります。',
+   improvementHint:'予約・来店・入会の件数を月単位で記録し、広告費÷来店数、広告費÷入会数もあわせて確認してください。'},
+  {id:'L10',stage:'visit',priority:'mid',
+   question:'入会率や利益を踏まえて、許容できる獲得単価を決めている。',
+   explanation:'許容できる獲得単価の基準があいまいなまま、CPAの高い・低いを判断している可能性があります。',
+   improvementHint:'入会率・継続期間・粗利から1件の入会に使える上限額を試算し、そこから体験予約の許容CPAを逆算してください。'}
+];
+var STATUS = {priority:'優先改善候補', review:'要確認', unknown:'未確認', pending:'未回答', ok:'確認済み'};
+var ANSWER_LABEL = {yes:'できている', no:'できていない', unknown:'分からない'};
+var SEC_PER_Q = 12;
+
+/* ---------- state ---------- */
+var state = {answers:{}, step:0, done:false};
+var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function save(){ if(!CONFIG.saveToBrowser) return; try{ localStorage.setItem(CONFIG.storageKey, JSON.stringify(state)); }catch(e){} }
+function load(){
+  if(!CONFIG.saveToBrowser) return;
+  try{
+    var d = JSON.parse(localStorage.getItem(CONFIG.storageKey)||'null');
+    if(!d || typeof d!=='object') return;
+    QUESTIONS.forEach(function(q){ var a = d.answers && d.answers[q.id]; if(['yes','no','unknown'].indexOf(a)>-1) state.answers[q.id]=a; });
+    state.step = Math.max(0, Math.min(QUESTIONS.length-1, parseInt(d.step,10)||0));
+    state.done = !!d.done && allAnswered();
+  }catch(e){}
+}
+function allAnswered(){ return QUESTIONS.every(function(q){return !!state.answers[q.id];}); }
+function answeredCount(){ return QUESTIONS.filter(function(q){return !!state.answers[q.id];}).length; }
+
+/* ---------- 判定（フル版と同じルール） ---------- */
+function itemStatus(q){
+  var a = state.answers[q.id];
+  if(a==='yes') return 'ok';
+  if(a==='no') return q.priority==='high' ? 'priority' : 'review';
+  if(a==='unknown') return 'unknown';
+  return 'pending';
+}
+function groupStatus(qs){
+  var s = qs.map(itemStatus);
+  if(s.indexOf('priority')>-1) return 'priority';
+  if(s.indexOf('review')>-1) return 'review';
+  if(s.indexOf('unknown')>-1) return 'unknown';
+  if(s.indexOf('pending')>-1) return 'pending';
+  return 'ok';
+}
+function rankKey(q){
+  var st = itemStatus(q);
+  if(st==='priority') return 0;
+  if(st==='unknown' && q.priority==='high') return 1;
+  if(st==='review') return 2;
+  if(st==='unknown') return 3;
+  return 9;
+}
+
+/* ---------- クイズ ---------- */
+var advanceTimer = null;
+function renderQuiz(animate){
+  var q = QUESTIONS[state.step];
+  var card = $('#quizCard');
+  $('#quizMain').hidden = state.done;
+  $('#quizDone').hidden = !state.done;
+  $('#qTotal').textContent = QUESTIONS.length;
+  var dots = $('#dots');
+  if(!dots.children.length) dots.innerHTML = QUESTIONS.map(function(){return '<i></i>';}).join('');
+  $$('i', dots).forEach(function(d,i){
+    d.className = (i===state.step && !state.done) ? 'cur' : (state.answers[QUESTIONS[i].id] ? 'done' : '');
+  });
+  var left = QUESTIONS.length - answeredCount();
+  $('#tbBadge').textContent = state.done ? '診断完了' : (answeredCount() ? '残り'+left+'問' : '全10問・約2分');
+  if(state.done) return;
+  $('#qNo').textContent = state.step+1;
+  $('#qLeft').textContent = left ? 'あと約'+Math.max(1, Math.round(left*SEC_PER_Q/60))+'分' : '';
+  $('#qStage').textContent = STAGES.filter(function(s){return s.id===q.stage;})[0].name;
+  var pr = $('#qPrio');
+  pr.textContent = '重要度 '+(q.priority==='high'?'高':'中');
+  pr.className = 'prio '+q.priority;
+  $('#qText').textContent = q.question;
+  var body = $('#qBody');
+  body.className = 'qbody q-'+q.priority;
+  if(animate && !reduceMotion){ void body.offsetWidth; body.classList.add('enter'); }
+  var a = state.answers[q.id];
+  $$('.ans').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-v')===a ? 'true' : 'false'); });
+  $('#prevBtn').disabled = state.step===0;
+  $('#nextBtn').disabled = !a;
+  $('#nextBtn').textContent = state.step===QUESTIONS.length-1 ? '結果を見る →' : '次へ →';
+}
+function goStep(i, focusFirst){
+  clearTimeout(advanceTimer);
+  state.step = Math.max(0, Math.min(QUESTIONS.length-1, i));
+  save(); renderQuiz(true);
+  if(focusFirst){ var b = $('.ans[aria-pressed="true"]') || $('.ans'); b.focus({preventScroll:true}); }
+}
+function finish(){
+  state.done = true; save();
+  renderQuiz(false); renderResult(true);
+  var h = $('#h-result');
+  h.focus({preventScroll:true});
+  $('#result').scrollIntoView({behavior: reduceMotion?'auto':'smooth', block:'start'});
+}
+function next(){
+  // 次の未回答へ。なければ結果へ
+  if(allAnswered() && (state.step===QUESTIONS.length-1 || state.done)){ finish(); return; }
+  for(var i=state.step+1;i<QUESTIONS.length;i++){ if(!state.answers[QUESTIONS[i].id]){ goStep(i,true); return; } }
+  if(allAnswered()){ finish(); return; }
+  goStep(state.step+1, true);
+}
+function bindQuiz(){
+  $('#answers').addEventListener('click', function(e){
+    var b = e.target.closest('.ans'); if(!b) return;
+    var q = QUESTIONS[state.step];
+    state.answers[q.id] = b.getAttribute('data-v');
+    save(); renderQuiz(false); renderResult(false);
+    clearTimeout(advanceTimer);
+    advanceTimer = setTimeout(next, reduceMotion ? 0 : 320);
+  });
+  $('#prevBtn').addEventListener('click', function(){ goStep(state.step-1, true); });
+  $('#nextBtn').addEventListener('click', function(){ next(); });
+  $('#reviewBtn').addEventListener('click', function(){
+    state.done = false; goStep(0, true);
+    $('#quiz').scrollIntoView({behavior: reduceMotion?'auto':'smooth', block:'start'});
+  });
+  $('#startBtn').addEventListener('click', function(){
+    setTimeout(function(){ var b = state.done ? $('#quizDone .btn') : ($('.ans[aria-pressed="true"]') || $('.ans')); if(b) b.focus({preventScroll:true}); }, reduceMotion?0:400);
+  });
+}
+
+/* ---------- 結果 ---------- */
+var lastK = {};
+function countTo(el, to){
+  var k = el.getAttribute('data-k'), from = lastK[k]||0; lastK[k]=to;
+  if(reduceMotion || from===to){ el.textContent = to; return; }
+  var t0=null;
+  requestAnimationFrame(function step(ts){ if(!t0) t0=ts; var p=Math.min(1,(ts-t0)/600), e=1-Math.pow(1-p,3);
+    el.textContent = Math.round(from+(to-from)*e); if(p<1) requestAnimationFrame(step); else el.textContent=to; });
+}
+function stageName(id){ return STAGES.filter(function(x){return x.id===id;})[0].name; }
+function topText(q){
+  return itemStatus(q)==='unknown' ? '現状を確認できていない項目です。（'+q.question.replace(/。$/,'')+'）' : q.explanation;
+}
+function computeResult(){
+  var c = {priority:0, review:0, unknown:0, ok:0};
+  QUESTIONS.forEach(function(q){ c[itemStatus(q)]++; });
+  var head, lead;
+  if(c.priority>0){ head='優先して確認したい項目が '+c.priority+'件 あります。'; lead='重要度の高い項目で「できていない」と回答したものです。CPAの見え方や予約数に影響しやすいポイントのため、まずはこれらの現状確認から始めることをおすすめします。'; }
+  else if(c.review>0){ head='継続的に見直したい項目が '+c.review+'件 あります。'; lead='重要度の高い項目では大きな見直し候補は見つかりませんでした。「要確認」の項目を定期的に確認することで、改善の余地が見つかる可能性があります。'; }
+  else if(c.unknown>0){ head='現状を確認できていない項目が '+c.unknown+'件 あります。'; lead='「分からない」と回答した項目は、問題があると決まったわけではありません。まずは現状の数値や設定を確認するところから始めてみてください。'; }
+  else { head='チェック項目上は、大きな見直し候補は見つかりませんでした。'; lead='基本的な確認はできている状態です。さらに改善の余地を探す段階では、フル版のチェックや、実際の広告データをもとにした分析が有効です。'; }
+  var stages = STAGES.map(function(st){
+    return {name:st.name, s:groupStatus(QUESTIONS.filter(function(q){return q.stage===st.id;}))};
+  });
+  var ranked = QUESTIONS.filter(function(q){return rankKey(q)<9;})
+    .map(function(q){return {q:q,k:rankKey(q),i:QUESTIONS.indexOf(q)};})
+    .sort(function(a,b){return a.k-b.k || a.i-b.i;}).slice(0,3).map(function(o){return o.q;});
+  return {c:c, head:head, lead:lead, stages:stages, ranked:ranked};
+}
+function renderResult(){
+  var show = allAnswered();
+  $('#resEmpty').hidden = show;
+  $('#resBody').hidden = !show;
+  hideSaveHelp(); // 回答が変わったら、前に作った画像は閉じる
+  if(!show) return;
+  var r = computeResult(), c = r.c;
+  $('#resHead').textContent = r.head;
+  $('#resLead').textContent = r.lead;
+  $$('.js-k').forEach(function(el){ countTo(el, c[el.getAttribute('data-k')]); });
+  $('#funnel').innerHTML = r.stages.map(function(st){
+    return '<div class="fn s-'+st.s+'" role="group" aria-label="'+st.name+'：'+STATUS[st.s]+'"><b>'+st.name+'</b><span class="st">'+STATUS[st.s]+'</span></div>';
+  }).join('');
+  var ranked = r.ranked;
+  $('#top3').innerHTML = ranked.length ? '<ol class="top3">'+ranked.map(function(q,i){
+    var s = itemStatus(q);
+    return '<li class="t3 s-'+s+'"><span class="rk" aria-hidden="true">'+(i+1)+'</span><div><div class="hd"><span class="lb">'+STATUS[s]+'</span><span>'+q.id+'・'+stageName(q.stage)+'</span></div><p>'+esc(topText(q))+'</p><p class="hint">'+esc(q.improvementHint)+'</p></div></li>';
+  }).join('')+'</ol>' : '<p class="t3-none">回答した項目では、優先して確認するポイントは見つかりませんでした。</p>';
+  // 回答の変更
+  var open = $('#editBox').open;
+  $('#editList').innerHTML = QUESTIONS.map(function(q){
+    var a = state.answers[q.id];
+    function sb(v,cls){ return '<button type="button" class="'+cls+'" data-q="'+q.id+'" data-v="'+v+'" aria-pressed="'+(a===v?'true':'false')+'">'+ANSWER_LABEL[v]+'</button>'; }
+    return '<li class="q-'+q.priority+'"><span class="q"><code>'+q.id+'</code>'+esc(q.question)+'</span><span class="seg" role="group" aria-label="'+q.id+'の回答">'+sb('yes','s-yes')+sb('no','s-no')+sb('unknown','s-unk')+'</span></li>';
+  }).join('');
+  $('#editBox').open = open;
+  $('#printMeta').textContent = '集客導線 簡易診断　出力日：'+todayJa();
+}
+function todayJa(){ var d = new Date(); return d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日'; }
+function bindResult(){
+  $('#editList').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-q]'); if(!b) return;
+    state.answers[b.getAttribute('data-q')] = b.getAttribute('data-v');
+    save(); renderResult(); renderQuiz(false);
+    var nb = $('#editList button[data-q="'+b.getAttribute('data-q')+'"][data-v="'+b.getAttribute('data-v')+'"]');
+    if(nb) nb.focus({preventScroll:true});
+  });
+  var armed = false, armTimer;
+  $('#resetBtn').addEventListener('click', function(){
+    var btn = this;
+    if(!armed){ armed = true; btn.textContent = 'もう一度押すとリセットします'; clearTimeout(armTimer);
+      armTimer = setTimeout(function(){ armed=false; btn.textContent='最初からやり直す'; }, 4000); return; }
+    armed = false; clearTimeout(armTimer); btn.textContent = '最初からやり直す';
+    state = {answers:{}, step:0, done:false}; lastK = {};
+    try{ localStorage.removeItem(CONFIG.storageKey); }catch(e){}
+    renderQuiz(false); renderResult();
+    $('#quiz').scrollIntoView({behavior: reduceMotion?'auto':'smooth', block:'start'});
+    setTimeout(function(){ $('.ans').focus({preventScroll:true}); }, reduceMotion?0:400);
+  });
+  $('#printBtn').textContent = SAVE_AS_IMAGE ? '結果を画像で保存' : '結果を印刷・PDF保存';
+  $('#printBtn').addEventListener('click', handleSave);
+  $('#saveHelpClose').addEventListener('click', function(){ hideSaveHelp(); $('#printBtn').focus({preventScroll:true}); });
+  window.addEventListener('beforeprint', function(){ $('#editBox').setAttribute('data-was', $('#editBox').open?'1':''); $('#editBox').open = true; });
+  window.addEventListener('afterprint', function(){ $('#editBox').open = !!$('#editBox').getAttribute('data-was'); });
+}
+
+/* =========================================================
+   結果の保存
+   PC：ブラウザの印刷機能（PDF保存）
+   スマホ：結果を1枚の画像（PNG）にして共有シートを開く
+     （LINEなどアプリ内ブラウザや、共有シートが使えない場合は画面に画像を表示）
+   ※画像はブラウザ内で作成し、外部へは送信しません
+   ========================================================= */
+var UA = navigator.userAgent || '';
+var IS_MOBILE = /iPhone|iPad|iPod|Android|Mobile/i.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+var IS_IN_APP = /\bLine\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(UA);
+var SAVE_AS_IMAGE = IS_MOBILE || IS_IN_APP;
+
+function handleSave(){
+  if(!SAVE_AS_IMAGE){ window.print(); return; }
+  var out = null;
+  try{ out = buildResultImage(); }catch(e){ out = null; }
+  if(!out){ showSaveError(); return; }
+  if(!IS_IN_APP && navigator.share && navigator.canShare){
+    var file = null;
+    try{ file = new File([out.blob], out.name, {type:'image/png'}); }catch(e){}
+    if(file && navigator.canShare({files:[file]})){
+      navigator.share({files:[file]}).catch(function(err){
+        if(err && err.name==='AbortError') return; // 共有シートを閉じただけ
+        showSaveImage(out);
+      });
+      return;
+    }
+  }
+  showSaveImage(out);
+}
+function showSaveImage(out){
+  var box = $('#saveHelp'), img = $('#saveHelpImg');
+  $('#saveHelpMsg').innerHTML = '<b>画像を長押し</b>して「写真に保存」（Androidは「画像をダウンロード」）を選ぶと保存できます。';
+  img.src = out.url; img.hidden = false;
+  box.hidden = false;
+  box.scrollIntoView({behavior: reduceMotion?'auto':'smooth', block:'start'});
+}
+function showSaveError(){
+  var box = $('#saveHelp');
+  $('#saveHelpMsg').textContent = '画像を作成できませんでした。お手数ですが、この画面のスクリーンショットで保存してください。';
+  $('#saveHelpImg').hidden = true; $('#saveHelpImg').removeAttribute('src');
+  box.hidden = false;
+}
+function hideSaveHelp(){
+  var box = $('#saveHelp'); if(!box) return;
+  box.hidden = true;
+  $('#saveHelpImg').removeAttribute('src');
+}
+
+/* ---------- 結果画像の作成（canvas） ---------- */
+var IMG_W = 640, IMG_SCALE = 2, IMG_P = 32;
+var IMG_FONT = '"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","YuGothic","Meiryo",sans-serif';
+var IC = {navy:'#0D366B', text:'#0B0B0B', text2:'#52514E', muted:'#7A7873', line:'#E3E1DA', line2:'#CFCCC3', bg:'#FCFCFB', surface:'#F4F3EF', blueBg:'#EEF4FB', blueLine:'#C9DBF1', subtle:'#A9C4E8'};
+var SC = {
+  priority:{fg:'#A8331F', bg:'#FBEDEA', bd:'#C4432F', box:'#FDF6F4'},
+  review:  {fg:'#8A5D00', bg:'#FFF6E5', bd:'#EDA100', box:'#FFFBF2'},
+  unknown: {fg:'#55534F', bg:'#EFEEEA', bd:'#8A8880', box:'#FFFFFF'},
+  ok:      {fg:'#2E7D5B', bg:'#EAF3EE', bd:'#2E7D5B', box:'#FFFFFF'},
+  pending: {fg:'#7A7873', bg:'#FFFFFF', bd:'#CFCCC3', box:'#FFFFFF'}
+};
+function fnt(weight, size){ return weight+' '+size+'px '+IMG_FONT; }
+function rrect(ctx, x, y, w, h, r){
+  ctx.beginPath(); ctx.moveTo(x+r, y);
+  ctx.arcTo(x+w, y, x+w, y+h, r); ctx.arcTo(x+w, y+h, x, y+h, r);
+  ctx.arcTo(x, y+h, x, y, r); ctx.arcTo(x, y, x+w, y, r); ctx.closePath();
+}
+function box(ctx, x, y, w, h, r, fill, stroke){
+  rrect(ctx, x, y, w, h, r);
+  if(fill){ ctx.fillStyle = fill; ctx.fill(); }
+  if(stroke){ ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); }
+}
+// 日本語の折り返し（英数字のかたまりは途中で切らない／句読点は行頭に来ないようにする）
+var NO_HEAD = '、。，．・：；？！）」』】〕ー…ぁぃぅぇぉっゃゅょァィゥェォッャュョ%';
+var NO_TAIL = '（「『【〔';
+function wrap(ctx, text, maxW){
+  var toks = String(text).match(/[A-Za-z0-9][A-Za-z0-9.,%\/:_\-+=?&#~@]*|[\s\S]/g) || [];
+  var lines = [], cur = '';
+  function fits(s){ return ctx.measureText(s).width <= maxW; }
+  function br(){
+    var carry = '';
+    while(cur.length>1 && NO_TAIL.indexOf(cur.charAt(cur.length-1))>-1){ carry = cur.charAt(cur.length-1)+carry; cur = cur.slice(0,-1); }
+    lines.push(cur); cur = carry;
+  }
+  toks.forEach(function(t){
+    if(t==='\n'){ lines.push(cur); cur=''; return; }
+    if(fits(cur+t)){ cur += t; return; }
+    if(cur && t.length===1 && NO_HEAD.indexOf(t)>-1){ cur += t; return; } // ぶら下げ
+    if(!fits(t)){ // URLなど1行に収まらない英数字は文字単位で分割
+      for(var j=0;j<t.length;j++){ if(cur && !fits(cur+t.charAt(j))) br(); cur += t.charAt(j); }
+      return;
+    }
+    if(cur) br();
+    cur += (t===' ' && !cur) ? '' : t;
+  });
+  if(cur) lines.push(cur);
+  return lines;
+}
+function drawLines(ctx, lines, x, y, lh, color, align){
+  ctx.fillStyle = color; ctx.textAlign = align || 'left';
+  lines.forEach(function(l,i){ ctx.fillText(l, x, y + i*lh); });
+  ctx.textAlign = 'left';
+  return y + lines.length*lh;
+}
+function chip(ctx, text, x, y, st, size, align){
+  ctx.font = fnt(700, size);
+  var w = ctx.measureText(text).width + size*1.2, h = size*1.75;
+  var bx = align==='right' ? x - w : (align==='center' ? x - w/2 : x);
+  box(ctx, bx, y, w, h, 4, SC[st].bg, st==='pending' ? SC[st].bd : null);
+  ctx.fillStyle = SC[st].fg; ctx.textAlign = 'center';
+  ctx.fillText(text, bx + w/2, y + (h - size)/2 - 1);
+  ctx.textAlign = 'left';
+  return {w:w, h:h};
+}
+function sectionTitle(ctx, title, note, y){
+  var x = IMG_P, cw = IMG_W - IMG_P*2;
+  ctx.font = fnt(800, 16); ctx.fillStyle = IC.text; ctx.fillText(title, x, y);
+  if(note){ var tw = ctx.measureText(title).width; ctx.font = fnt(500, 11); ctx.fillStyle = IC.muted; ctx.fillText(note, x + tw + 10, y + 4); }
+  ctx.fillStyle = IC.navy; ctx.fillRect(x, y + 26, cw, 2);
+  return y + 40;
+}
+
+// レイアウトして描画し、最後のy座標（＝画像の高さ）を返す
+function paintResult(ctx, logo){
+  var r = computeResult(), c = r.c;
+  var W = IMG_W, P = IMG_P, cw = W - P*2, y = 0, lines, h;
+  ctx.textBaseline = 'top';
+  ctx.fillStyle = IC.bg; ctx.fillRect(0, 0, W, 100000);
+
+  // ヘッダー
+  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, 92);
+  ctx.fillStyle = IC.navy; ctx.fillRect(0, 89, W, 3);
+  var tx = P;
+  if(logo){
+    var lh = 56, lw = Math.round(lh * logo.naturalWidth / logo.naturalHeight);
+    ctx.drawImage(logo, P - 6, 16, lw, lh);
+    tx = P - 6 + lw + 14;
+    ctx.fillStyle = IC.line; ctx.fillRect(tx - 8, 26, 1, 38);
+  }
+  ctx.font = fnt(800, 20); ctx.fillStyle = IC.text; ctx.fillText('集客導線 簡易診断　結果', tx, 24);
+  ctx.font = fnt(500, 11); ctx.fillStyle = IC.muted; ctx.fillText('WEBTRAINERS ／ 株式会社NJS　　出力日：'+todayJa(), tx, 54);
+  y = 92 + 24;
+
+  // サマリー
+  ctx.font = fnt(800, 19); var hl = wrap(ctx, r.head, cw - 40);
+  ctx.font = fnt(400, 13); var ll = wrap(ctx, r.lead, cw - 40);
+  h = 20 + 22 + hl.length*30 + 6 + ll.length*22 + 18;
+  box(ctx, P, y, cw, h, 10, '#FFFFFF', IC.navy);
+  ctx.fillStyle = IC.navy; rrect(ctx, P, y, cw, 6, 3); ctx.fill(); ctx.fillRect(P, y+3, cw, 3);
+  ctx.font = fnt(700, 10); ctx.fillStyle = IC.navy; ctx.fillText('SUMMARY', P + 20, y + 18);
+  ctx.font = fnt(800, 19); var yy = drawLines(ctx, hl, P + 20, y + 38, 30, IC.text);
+  ctx.font = fnt(400, 13); drawLines(ctx, ll, P + 20, yy + 6, 22, IC.text2);
+  y += h + 12;
+
+  // 件数
+  var ks = [['priority','優先改善候補'],['review','要確認'],['unknown','未確認'],['ok','確認済み']];
+  var kg = 10, kw = (cw - kg*3)/4, kh = 74;
+  ks.forEach(function(k, i){
+    var x = P + i*(kw + kg), st = SC[k[0]];
+    box(ctx, x, y, kw, kh, 8, '#FFFFFF', IC.line);
+    ctx.fillStyle = st.bd; rrect(ctx, x, y, kw, 5, 3); ctx.fill(); ctx.fillRect(x, y+2, kw, 3);
+    ctx.font = fnt(700, 12); ctx.fillStyle = IC.text2; ctx.fillText(k[1], x + 14, y + 15);
+    ctx.font = fnt(800, 28); ctx.fillStyle = st.fg; var n = String(c[k[0]]); ctx.fillText(n, x + 14, y + 34);
+    var nw = ctx.measureText(n).width; ctx.font = fnt(700, 12); ctx.fillText('件', x + 14 + nw + 3, y + 49);
+  });
+  y += kh + 30;
+
+  // 集客導線の状態
+  y = sectionTitle(ctx, '集客導線の状態', '各段階2問の回答から判定', y);
+  var fg = 8, fw = (cw - fg*4)/5, fh = 72;
+  r.stages.forEach(function(st, i){
+    var x = P + i*(fw + fg), sc = SC[st.s];
+    box(ctx, x, y, fw, fh, 8, sc.box, st.s==='priority' ? sc.bd : IC.line);
+    ctx.fillStyle = sc.bd; rrect(ctx, x, y, fw, 5, 3); ctx.fill(); ctx.fillRect(x, y+2, fw, 3);
+    ctx.font = fnt(800, 14); ctx.fillStyle = IC.text; ctx.textAlign = 'center'; ctx.fillText(st.name, x + fw/2, y + 16); ctx.textAlign = 'left';
+    chip(ctx, STATUS[st.s], x + fw/2, y + 41, st.s, 11, 'center');
+  });
+  y += fh + 30;
+
+  // 優先して確認するポイント
+  y = sectionTitle(ctx, '優先して確認するポイント', '上位3件', y);
+  if(r.ranked.length){
+    r.ranked.forEach(function(q, i){
+      var s = itemStatus(q), ix = P + 50, iw = cw - 50 - 16;
+      ctx.font = fnt(700, 14); var el = wrap(ctx, topText(q), iw);
+      ctx.font = fnt(400, 12); var hlines = wrap(ctx, '確認ポイント：'+q.improvementHint, iw);
+      var ih = 14 + 22 + 6 + el.length*23 + 4 + hlines.length*20 + 14;
+      box(ctx, P, y, cw, ih, 8, '#FFFFFF', IC.line);
+      ctx.fillStyle = SC[s].bd; ctx.beginPath(); ctx.arc(P + 26, y + 27, 13, 0, Math.PI*2); ctx.fill();
+      ctx.font = fnt(800, 13); ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.fillText(String(i+1), P + 26, y + 20); ctx.textAlign = 'left';
+      var cp = chip(ctx, STATUS[s], ix, y + 14, s, 11);
+      ctx.font = fnt(500, 11); ctx.fillStyle = IC.muted; ctx.fillText(q.id+'・'+stageName(q.stage), ix + cp.w + 8, y + 18);
+      ctx.font = fnt(700, 14); var ty = drawLines(ctx, el, ix, y + 42, 23, IC.text);
+      ctx.font = fnt(400, 12);
+      hlines.forEach(function(l, k){
+        var ly = ty + 4 + k*20;
+        if(k===0){ ctx.font = fnt(700, 12); ctx.fillStyle = IC.text; ctx.fillText('確認ポイント：', ix, ly);
+          var pw = ctx.measureText('確認ポイント：').width; ctx.font = fnt(400, 12); ctx.fillStyle = IC.text2; ctx.fillText(l.slice('確認ポイント：'.length), ix + pw, ly); }
+        else { ctx.fillStyle = IC.text2; ctx.fillText(l, ix, ly); }
+      });
+      y += ih + 8;
+    });
+  }else{
+    ctx.font = fnt(500, 13); lines = wrap(ctx, '回答した項目では、優先して確認するポイントは見つかりませんでした。', cw - 28);
+    h = lines.length*22 + 24; box(ctx, P, y, cw, h, 8, SC.ok.bg);
+    drawLines(ctx, lines, P + 14, y + 12, 22, SC.ok.fg); y += h + 8;
+  }
+  y += 22;
+
+  // 回答一覧
+  y = sectionTitle(ctx, '回答一覧', '全'+QUESTIONS.length+'問', y);
+  var qw = cw - 44 - 110;
+  var rows = QUESTIONS.map(function(q){ ctx.font = fnt(400, 12); return wrap(ctx, q.question, qw); });
+  h = rows.reduce(function(a, l){ return a + Math.max(l.length*19, 22) + 18; }, 0);
+  box(ctx, P, y, cw, h, 8, '#FFFFFF', IC.line);
+  var ry = y;
+  QUESTIONS.forEach(function(q, i){
+    var l = rows[i], rh = Math.max(l.length*19, 22) + 18, a = state.answers[q.id], s = itemStatus(q);
+    if(i){ ctx.fillStyle = IC.line; ctx.fillRect(P + 1, ry, cw - 2, 1); }
+    ctx.font = fnt(800, 12); ctx.fillStyle = IC.navy; ctx.fillText(q.id, P + 12, ry + 10);
+    ctx.font = fnt(400, 12); drawLines(ctx, l, P + 44, ry + 10, 19, IC.text);
+    chip(ctx, ANSWER_LABEL[a] || '未回答', P + cw - 12, ry + (rh - 19)/2, a ? s : 'pending', 11, 'right');
+    ry += rh;
+  });
+  y += h + 26;
+
+  // 次のステップ
+  var url = (CONFIG.consultationUrl||'').trim(), full = (CONFIG.fullVersionUrl||'').trim();
+  var nl = [];
+  if(/^https?:\/\/[^\s]+$/i.test(url)) nl.push(['相談予約（'+CONFIG.consultationLabel+'）', url]);
+  if(/^https?:\/\/[^\s]+$/i.test(full)) nl.push(['フル版でチェックする（最大23問）', full]);
+  if(nl.length){
+    ctx.font = fnt(400, 12);
+    var nlines = nl.map(function(n){ return wrap(ctx, n[1], cw - 40); });
+    h = 18 + 24 + nl.reduce(function(a, n, i){ return a + 20 + nlines[i].length*18 + 8; }, 0) + 10;
+    box(ctx, P, y, cw, h, 10, IC.text);
+    ctx.font = fnt(800, 15); ctx.fillStyle = '#FFFFFF'; ctx.fillText('次のステップ', P + 20, y + 18);
+    var ny = y + 18 + 28;
+    nl.forEach(function(n, i){
+      ctx.font = fnt(700, 12); ctx.fillStyle = '#E6E6E6'; ctx.fillText(n[0], P + 20, ny);
+      ctx.font = fnt(400, 12); ny = drawLines(ctx, nlines[i], P + 20, ny + 20, 18, '#9EC3F0') + 8;
+    });
+    y += h + 16;
+  }
+
+  // 注意書き
+  ctx.font = fnt(400, 11);
+  lines = wrap(ctx, '※この診断は、チェック項目への回答をもとにした簡易診断です。実際の広告データを確認したものではないため、問題の有無や原因を確定するものではありません。', cw);
+  y = drawLines(ctx, lines, P, y, 18, IC.muted) + 22;
+
+  // フッター
+  ctx.fillStyle = IC.text; ctx.fillRect(0, y, W, 66);
+  ctx.font = fnt(700, 12); ctx.fillStyle = '#FFFFFF'; ctx.fillText('株式会社NJS（WEBトレーナーズ）', P, y + 16);
+  ctx.font = fnt(400, 11); ctx.fillStyle = '#BEBEBE'; ctx.fillText('東京都中央区入船2丁目2-3 サンエムビル2F', P, y + 38);
+  return Math.ceil(y + 66);
+}
+function renderCanvas(logo){
+  // 1回目で高さを測り、2回目で実寸のcanvasに描画
+  var m = document.createElement('canvas'); m.width = 1; m.height = 1;
+  var H = paintResult(m.getContext('2d'), logo);
+  var cv = document.createElement('canvas');
+  cv.width = IMG_W * IMG_SCALE; cv.height = H * IMG_SCALE;
+  var ctx = cv.getContext('2d');
+  ctx.scale(IMG_SCALE, IMG_SCALE);
+  paintResult(ctx, logo);
+  return cv.toDataURL('image/png');
+}
+function buildResultImage(){
+  if(!allAnswered()) return null;
+  var logo = $('.brand img');
+  if(!(logo && logo.complete && logo.naturalWidth)) logo = null;
+  var url;
+  try{ url = renderCanvas(logo); }
+  catch(e){ if(!logo) throw e; url = renderCanvas(null); } // ロゴが読めない環境ではロゴなしで作成
+  if(!url || url.indexOf('data:image/png')!==0) return null;
+  var bin = atob(url.split(',')[1]), arr = new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++) arr[i] = bin.charCodeAt(i);
+  var d = new Date(), pad = function(n){ return (n<10?'0':'')+n; };
+  return {
+    url: url,
+    blob: new Blob([arr], {type:'image/png'}),
+    name: 'njs-ad-check-lite_'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'.png'
+  };
+}
+
+/* ---------- リンク ---------- */
+function renderLinks(){
+  var full = (CONFIG.fullVersionUrl||'').trim();
+  var valid = /^https?:\/\/[^\s]+$/i.test(full) || /^\.{0,2}\/[^\s]*$/.test(full);
+  $$('.js-full-wrap').forEach(function(w){ w.hidden = !valid; });
+  $$('.js-full').forEach(function(a){ a.href = full; });
+  $$('.js-full-slot').forEach(function(s){
+    s.innerHTML = valid ? '<a class="btn btn-ghost" href="'+esc(full)+'" target="_blank">フル版でチェックする（最大23問）<svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>' : '';
+    s.closest('.next-card').hidden = !valid;
+  });
+  if(!valid) $('.next').style.gridTemplateColumns = '1fr';
+  var url = (CONFIG.consultationUrl||'').trim(), slot = $('#ctaSlot');
+  if(/^https?:\/\/[^\s]+$/i.test(url)){
+    slot.innerHTML = '<a class="btn btn-blue" href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(CONFIG.consultationLabel)+'<svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>'+
+      (CONFIG.consultationNote ? '<p class="note-s" style="margin-top:8px">'+esc(CONFIG.consultationNote)+'</p>' : '')+
+      '<p class="print-only print-url">相談予約：'+esc(url)+'</p>';
+  }else{
+    slot.innerHTML = '<div class="cta-pending">'+esc(CONFIG.consultationLabel)+'<small>相談予約ページのURLは設定待ちです</small></div>';
+  }
+}
+
+/* ---------- init ---------- */
+load();
+renderLinks();
+bindQuiz();
+bindResult();
+renderQuiz(false);
+renderResult();
+window.NJS_LITE = {QUESTIONS:QUESTIONS, state:function(){return JSON.parse(JSON.stringify(state));}};
+})();
+</script>
+</body>
+</html>
