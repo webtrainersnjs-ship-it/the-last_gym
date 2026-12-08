@@ -527,7 +527,7 @@ button {
 
 .worries {
   --pin-distance: 300vh;
-  background-color: #e6f2ff;
+  background-color: #2b5caa;
   timeline-scope: --worries-img;
 }
 .worries__inner {
