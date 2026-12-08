@@ -2595,8 +2595,13 @@
   <!-- TimeRex 予約カレンダー 埋め込み -->
   <script id="timerex_embed" src="https://asset.timerex.net/js/embed.js"></script>
   <script>
-    if (typeof TimerexCalendar === 'function') { TimerexCalendar(); }
-    else { document.getElementById('timerex_embed').addEventListener('load', function () { TimerexCalendar(); }); }
+    // TimeRex公式のCallback機能（onBookingComplete）：日程調整（予約）が完了した時のみ呼ばれる
+    // 参考: https://help.timerex.net/ja/articles/9919349 ／ https://developers.timerex.net/widget/reference/
+    var timerexOptions = {
+      onBookingComplete: function () { window.location.href = 'thanks.html'; }
+    };
+    if (typeof TimerexCalendar === 'function') { TimerexCalendar(timerexOptions); }
+    else { document.getElementById('timerex_embed').addEventListener('load', function () { TimerexCalendar(timerexOptions); }); }
   </script>
 </body>
 

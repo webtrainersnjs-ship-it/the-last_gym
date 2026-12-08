@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K3HFWNSB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>ご予約ありがとうございます｜NJS 広告アカウント無料診断｜株式会社NJS</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* 配色・フォント・余白は index.html と共通 */
+    :root {
+      --navy: #0c2f53;
+      --navy-soft: #163a60;
+      --ink: #13263a;
+      --cyan: #15a6c7;
+      --cyan-deep: #0e87a6;
+      --cyan-bright: #2bc0de;
+      --turq: #21c0c8;
+      --paper: #ffffff;
+      --mist: #eef7fb;
+      --mist-2: #e3f1f7;
+      --cream: #faf6ee;
+      --line: #dfe7ee;
+      --line-strong: #c7d4df;
+      --muted: #5c6f80;
+      --max: 430px;
+      --gutter: 22px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%
+    }
+
+    body {
+      font-family: "Noto Sans JP", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--navy);
+      line-height: 1.8;
+      font-weight: 500;
+      letter-spacing: .01em;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .stage {
+      max-width: var(--max);
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--paper);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 80px rgba(0, 0, 0, .35);
+      display: flex;
+      flex-direction: column;
+    }
+
+    img {
+      display: block;
+      max-width: 100%
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    /* ===== ヘッダー ===== */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px var(--gutter);
+      background: rgba(255, 255, 255);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .logo .tag {
+      font-size: 14px;
+      color: var(--muted);
+      border-left: 1px solid var(--line-strong);
+      padding-left: 10px;
+      line-height: 1.3;
+      font-weight: 500
+    }
+
+    /* ===== セクション共通 ===== */
+    .sec {
+      padding: 58px var(--gutter)
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: "Oswald", sans-serif;
+      font-size: 14px;
+      letter-spacing: .2em;
+      color: var(--cyan-deep);
+      font-weight: 600;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 4px 16px;
+      margin-bottom: 16px
+    }
+
+    .h2 {
+      font-size: 25px;
+      font-weight: 900;
+      line-height: 1.45;
+      letter-spacing: .01em;
+      color: var(--ink)
+    }
+
+    .h2 em {
+      font-style: normal;
+      color: var(--cyan-deep)
+    }
+
+    /* ===== 完了メッセージ ===== */
+    .thanks-hero {
+      margin-top: 80px;
+      background: linear-gradient(180deg, var(--mist) 0%, #fff 100%);
+      text-align: center;
+      padding: 54px var(--gutter) 46px
+    }
+
+    .thanks-hero .check {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan) 0%, var(--cyan-deep) 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 8px var(--mist-2), 0 15px 22px -8px rgba(14, 135, 166, .55);
+      animation: pop .6s cubic-bezier(.32, .72, 0, 1) both
+    }
+
+    .thanks-hero .check svg {
+      width: 34px;
+      height: 34px
+    }
+
+    @keyframes pop {
+      0% {
+        opacity: 0;
+        transform: scale(.6)
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1)
+      }
+    }
+
+    .thanks-hero .lead {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 16px;
+      line-height: 1.9
+    }
+
+    .thanks-hero .lead b {
+      color: var(--navy);
+      font-weight: 700
+    }
+
+    /* ===== メール確認ボックス ===== */
+    .notice {
+      margin-top: 26px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 18px 16px;
+      text-align: left;
+      box-shadow: 0 14px 30px -18px rgba(16, 86, 122, .3)
+    }
+
+    .notice h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.5;
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .notice h3 svg {
+      width: 20px;
+      height: 20px;
+      color: var(--cyan-deep);
+      flex-shrink: 0
+    }
+
+    .notice p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.7
+    }
+
+    /* ===== 今後の流れ（タイムライン：index.html と共通） ===== */
+    .flow-sec {
+      background: #fff;
+      padding-top: 30px
+    }
+
+    .timeline {
+      margin-top: 26px;
+      position: relative;
+      padding-left: 14px
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 14px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: var(--line-strong)
+    }
+
+    .tl {
+      position: relative;
+      padding: 0 0 26px 40px
+    }
+
+    .tl:last-child {
+      padding-bottom: 0
+    }
+
+    .tl .dot {
+      position: absolute;
+      left: 5px;
+      top: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--cyan);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Oswald", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 0 0 4px var(--mist)
+    }
+
+    .tl.done .dot {
+      background: var(--navy)
+    }
+
+    .tl h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.5
+    }
+
+    .tl h3 .st {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--cyan-deep);
+      border-radius: 999px;
+      padding: 0 10px;
+      margin-left: 6px;
+      vertical-align: 2px;
+      line-height: 1.7
+    }
+
+    .tl p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.7
+    }
+
+    /* ===== トップへ戻る ===== */
+    .back {
+      background: linear-gradient(180deg, #fff 0%, var(--mist) 100%);
+      padding: 34px var(--gutter) 54px;
+      text-align: center;
+      margin-top: auto
+    }
+
+    .back-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 380px;
+      margin: 0 auto;
+      padding: 16px 26px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line-strong);
+      color: var(--cyan-deep);
+      font-weight: 700;
+      font-size: 16px;
+      box-shadow: 0 4px 0 0 #bcd2db;
+      transition: transform .12s ease, box-shadow .12s ease
+    }
+
+    .back-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 0 #bcd2db
+    }
+
+    .back-btn svg {
+      width: 16px;
+      height: 16px
+    }
+
+    /* ===== フッター ===== */
+    .footer {
+      background: #08233f;
+      color: rgba(255, 255, 255, .7);
+      padding: 34px var(--gutter) 40px;
+      text-align: center
+    }
+
+    .footer .fmark {
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      color: #fff;
+      letter-spacing: .05em
+    }
+
+    .footer .fname {
+      font-size: 14px;
+      margin-top: 8px;
+      color: #fff;
+      font-weight: 500
+    }
+
+    .footer .faddr {
+      font-size: 14px;
+      margin-top: 6px;
+      line-height: 1.7
+    }
+
+    .footer .copy {
+      margin-top: 18px;
+      font-size: 12px;
+      letter-spacing: .08em;
+      color: rgba(255, 255, 255, .45)
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .thanks-hero .check {
+        animation: none
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="stage">
+
+    <!-- ===== ヘッダー ===== -->
+    <header class="header">
+      <a href="index.html" class="logo">
+        <span class="mark"><img src="img/logo_white.png" width="100" height="55" alt="株式会社NJSのロゴ画像"></span>
+        <span class="tag">店舗集客に強い<br>WEB広告代理店</span>
+      </a>
+    </header>
+
+    <main>
+      <!-- ===== 完了メッセージ ===== -->
+      <section class="thanks-hero">
+        <div class="check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M5 12.5l4.5 4.5L19 7.5" />
+          </svg>
+        </div>
+        <span class="eyebrow">THANK YOU</span>
+        <h1 class="h2">無料診断の<em>ご予約が<br>完了しました</em></h1>
+        <p class="lead">この度は、NJSの広告アカウント無料診断に<br>お申し込みいただき、誠にありがとうございます。<br><b>当日はどうぞよろしくお願いいたします。</b></p>
+
+        <div class="notice">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="M3.5 6.5l8.5 6.5 8.5-6.5" />
+            </svg>
+            予約確認メールをご確認ください
+          </h3>
+          <p>ご入力いただいたメールアドレス宛に、ご予約内容の確認メールをお送りしています。メールが見当たらない場合は、迷惑メールフォルダもあわせてご確認ください。</p>
+        </div>
+      </section>
+
+      <!-- ===== 今後の流れ ===== -->
+      <section class="sec flow-sec">
+        <span class="eyebrow">FLOW</span>
+        <h2 class="h2">今後の流れ</h2>
+        <div class="timeline">
+          <div class="tl done"><span class="dot">1</span>
+            <h3>無料診断を予約<span class="st">完了</span></h3>
+            <p>お申し込みいただきありがとうございます。</p>
+          </div>
+          <div class="tl"><span class="dot">2</span>
+            <h3>広告アカウントの閲覧権限を共有</h3>
+            <p>対象媒体・現在の運用状況を事前に確認します。</p>
+          </div>
+          <div class="tl"><span class="dot">3</span>
+            <h3>当日のヒアリング・アカウント診断</h3>
+            <p>事業、商圏、目標、現在の課題を確認しながら診断します。</p>
+          </div>
+          <div class="tl"><span class="dot">4</span>
+            <h3>改善提案資料をご案内</h3>
+            <p>初回MTG後、最大3営業日を目安に改善案と優先順位を提示します。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== トップへ戻る ===== -->
+    <div class="back">
+      <a href="index.html" class="back-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+          <path d="M19 12H5M11 6l-6 6 6 6" />
+        </svg>
+        トップページへ戻る
+      </a>
+    </div>
+
+    <!-- ===== フッター ===== -->
+    <footer class="footer">
+      <div class="fmark">NJS</div>
+      <p class="fname">株式会社NJS</p>
+      <p class="faddr">東京都中央区入船2-2-3 サンエムビル2F</p>
+      <p class="copy">&copy; 2026 株式会社NJS. All Rights Reserved.</p>
+    </footer>
+
+  </div><!-- /.stage -->
+</body>
+
+</html>
