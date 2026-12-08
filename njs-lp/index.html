@@ -1,0 +1,2603 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K3HFWNSB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- GTM: GTM-XXXXXXX -->
+  <title>NJS 広告アカウント無料診断｜集客導線のボトルネックを無料で特定｜株式会社NJS</title>
+  <meta name="description"
+    content="美容・整体・ジム・歯科・弁護士事務所など店舗ビジネスの集客に強いWEB広告代理店。広告アカウント・バナー・LP・計測環境・予約導線まで一気通貫で無料診断し、改善の優先順位まで具体化します。">
+  <meta property="og:title" content="NJS 広告アカウント無料診断｜集客導線を無料で診断">
+  <meta property="og:description" content="広告アカウント・LP・計測環境まで、新規獲得を妨げるボトルネックを無料で特定。初回MTG後、最大3営業日を目安に改善提案資料をご案内します。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="./img/fv.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #0c2f53;
+      --navy-soft: #163a60;
+      --ink: #13263a;
+      --cyan: #15a6c7;
+      --cyan-deep: #0e87a6;
+      --cyan-bright: #2bc0de;
+      --turq: #21c0c8;
+      --paper: #ffffff;
+      --mist: #eef7fb;
+      --mist-2: #e3f1f7;
+      --cream: #faf6ee;
+      --line: #dfe7ee;
+      --line-strong: #c7d4df;
+      --muted: #5c6f80;
+      --max: 430px;
+      --gutter: 22px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%
+    }
+
+    body {
+      font-family: "Noto Sans JP", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--navy);
+      line-height: 1.8;
+      font-weight: 500;
+      letter-spacing: .01em;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* PC表示：左右をブランドカラーで埋める */
+    .stage {
+      max-width: var(--max);
+      margin: 0 auto;
+      background: var(--paper);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 80px rgba(0, 0, 0, .35);
+    }
+
+    img {
+      display: block;
+      max-width: 100%
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    .num {
+      font-family: "Oswald", sans-serif;
+      font-weight: 600;
+      letter-spacing: .01em
+    }
+
+    .en {
+      font-family: "Oswald", sans-serif;
+      letter-spacing: .06em
+    }
+
+    /* ===== ヘッダー ===== */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px var(--gutter);
+      background: rgba(255, 255, 255);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .logo .mark {
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      font-size: 26px;
+      color: var(--navy);
+      letter-spacing: .04em
+    }
+
+    .logo .tag {
+      font-size: 14px;
+      color: var(--muted);
+      border-left: 1px solid var(--line-strong);
+      padding-left: 10px;
+      line-height: 1.3;
+      font-weight: 500
+    }
+
+    .burger {
+      width: 42px;
+      height: 42px;
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer
+    }
+
+    .burger span {
+      width: 24px;
+      height: 2px;
+      background: var(--navy);
+      transition: transform .4s cubic-bezier(.32, .72, 0, 1), opacity .3s
+    }
+
+    .burger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg)
+    }
+
+    .burger.open span:nth-child(2) {
+      opacity: 0
+    }
+
+    .burger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg)
+    }
+
+    /* ドロワー */
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: min(78%, 320px);
+      background: var(--navy);
+      color: #fff;
+      z-index: 60;
+      transform: translateX(100%);
+      transition: transform .5s cubic-bezier(.32, .72, 0, 1);
+      padding: 76px 28px 32px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer.open {
+      transform: translateX(0)
+    }
+
+    .drawer-close {
+      position: absolute;
+      top: 20px;
+      right: 22px;
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: transparent;
+      cursor: pointer
+    }
+
+    .drawer-close::before,
+    .drawer-close::after {
+      content: "";
+      position: absolute;
+      top: 19px;
+      left: 8px;
+      width: 24px;
+      height: 2px;
+      background: #fff
+    }
+
+    .drawer-close::before {
+      transform: rotate(45deg)
+    }
+
+    .drawer-close::after {
+      transform: rotate(-45deg)
+    }
+
+    .drawer nav a {
+      display: block;
+      padding: 15px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .14);
+      font-size: 16px;
+      font-weight: 500
+    }
+
+    .drawer nav a .en {
+      display: block;
+      font-size: 14px;
+      color: var(--cyan-bright);
+      letter-spacing: .14em;
+      margin-bottom: 2px
+    }
+
+    .drawer .drawer-cta {
+      margin-top: auto
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 20, 34, .5);
+      z-index: 50;
+      opacity: 0;
+      visibility: hidden;
+      transition: .4s
+    }
+
+    .overlay.open {
+      opacity: 1;
+      visibility: visible
+    }
+
+    /* ===== FV ===== */
+    .fv {
+      position: relative;
+      background: var(--mist);
+      margin-top: 80px;
+    }
+
+    .fv img {
+      width: 100%;
+      height: auto
+    }
+
+    /* ===== CTAブロック（共通部品） ===== */
+    .cta-wrap {
+      padding: 26px var(--gutter) 30px;
+      background: linear-gradient(180deg, #fff 0%, var(--mist) 100%);
+      text-align: center
+    }
+
+    .cta-lead {
+      font-size: 15px;
+      color: var(--navy);
+      font-weight: 700;
+      margin-bottom: 4px
+    }
+
+    .cta-lead b {
+      color: var(--cyan-deep)
+    }
+
+    .cta-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 380px;
+      margin: 12px auto 0;
+      padding: 19px 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--cyan) 0%, var(--cyan-deep) 100%);
+      color: #fff;
+      font-weight: 700;
+      font-size: 18px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 6px 0 0 #0a6a84, 0 15px 22px -8px rgba(14, 135, 166, .55);
+      overflow: hidden;
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+
+    .cta-btn:active {
+      transform: translateY(4px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 2px 0 0 #0a6a84, 0 7px 12px -8px rgba(14, 135, 166, .5)
+    }
+
+    .cta-btn .lbl {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+      align-items: flex-start
+    }
+
+    .cta-btn .lbl small {
+      font-size: 14px;
+      font-weight: 500;
+      opacity: .9
+    }
+
+    .cta-btn .arw {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform .35s cubic-bezier(.32, .72, 0, 1)
+    }
+
+    .cta-btn:active .arw {
+      transform: translateX(3px)
+    }
+
+    .cta-btn .arw svg {
+      width: 16px;
+      height: 16px
+    }
+
+    /* 光沢スイープ */
+    .cta-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -60%;
+      width: 40%;
+      height: 100%;
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .45), transparent);
+      transform: skewX(-20deg);
+      animation: sweep 4.5s ease-in-out infinite
+    }
+
+    @keyframes sweep {
+
+      0%,
+      60% {
+        left: -60%
+      }
+
+      100% {
+        left: 130%
+      }
+    }
+
+    .cta-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 11px;
+      line-height: 1.6
+    }
+
+    /* ===== セクション共通 ===== */
+    section {
+      position: relative
+    }
+
+    .sec {
+      padding: 58px var(--gutter)
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: "Oswald", sans-serif;
+      font-size: 14px;
+      letter-spacing: .2em;
+      color: var(--cyan-deep);
+      font-weight: 600;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 4px 16px;
+      margin-bottom: 16px
+    }
+
+    .h2 {
+      font-size: 25px;
+      font-weight: 900;
+      line-height: 1.45;
+      letter-spacing: .01em;
+      color: var(--ink)
+    }
+
+    .h2 em {
+      font-style: normal;
+      color: var(--cyan-deep)
+    }
+
+    .h2 .mark {
+      background: linear-gradient(transparent 62%, rgba(43, 192, 222, .32) 62%);
+      padding: 0 2px
+    }
+
+    .lead {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 14px;
+      line-height: 1.9
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px)
+    }
+
+    /* 画像差し込み枠（素材未支給のプレースホルダー） */
+    .imgslot {
+      margin: 22px 0 0;
+      border: 1px dashed var(--line-strong);
+      border-radius: 4px;
+      background: repeating-linear-gradient(135deg, var(--mist) 0 12px, #fff 12px 24px);
+      aspect-ratio: 16/9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #9fb0bd;
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-align: center;
+      padding: 10px
+    }
+
+    /* ===== 1. キャンペーン・0円訴求 ===== */
+    .campaign {
+      background: var(--navy);
+      color: #fff;
+      padding-top: 54px;
+      padding-bottom: 54px
+    }
+
+    .campaign .eyebrow {
+      color: var(--cyan-bright);
+      border-color: rgba(255, 255, 255, .3)
+    }
+
+    .campaign .h2 {
+      color: #fff
+    }
+
+    .campaign .h2 .zero {
+      font-family: "Oswald", sans-serif;
+      font-size: 40px;
+      color: var(--cyan-bright);
+      vertical-align: -4px;
+      margin: 0 2px
+    }
+
+    .diag-label {
+      margin-top: 26px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff
+    }
+
+    .diag-label span {
+      font-family: "Oswald", sans-serif;
+      font-size: 14px;
+      letter-spacing: .05em;
+      color: #0c2f53;
+      background: var(--cyan-bright);
+      border-radius: 999px;
+      padding: 3px 12px
+    }
+
+    .diag-list {
+      margin-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, .14)
+    }
+
+    .diag-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 2px;
+      border-bottom: 1px solid rgba(255, 255, 255, .14)
+    }
+
+    .diag-item .chk {
+      flex-shrink: 0;
+      width: 21px;
+      height: 21px;
+      color: var(--cyan-bright);
+      margin-top: 2px
+    }
+
+    .diag-item p {
+      font-size: 14.5px;
+      font-weight: 500;
+      line-height: 1.6
+    }
+
+    .campaign .foot {
+      margin-top: 22px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, .72);
+      line-height: 1.8;
+      border-left: 2px solid var(--cyan-bright);
+      padding-left: 12px
+    }
+
+    /* ===== 診断で見つかった問題点 5選 ===== */
+    .problems {
+      background: #fff
+    }
+
+    .problem-list {
+      list-style: none;
+      margin-top: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px
+    }
+
+    .problem-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--cyan);
+      padding: 18px 18px 20px
+    }
+
+    .problem-cat {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      line-height: 1.5
+    }
+
+    .problem-cat .no {
+      flex-shrink: 0;
+      font-family: "Oswald", sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: .04em;
+      color: #fff;
+      background: var(--cyan-deep);
+      border-radius: 999px;
+      padding: 1px 10px
+    }
+
+    .problem-ttl {
+      margin-top: 8px;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.5;
+      word-break: auto-phrase;
+      text-wrap: pretty
+    }
+
+    .problem-img {
+      margin-top: 14px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      overflow: hidden
+    }
+
+    .problem-img img {
+      width: 100%;
+      height: auto
+    }
+
+    .problem-tx {
+      margin-top: 14px;
+      font-size: 14px;
+      line-height: 1.85;
+      color: var(--ink)
+    }
+
+    /* ===== 2. 実績数字（白背景＋ロゴが横一列に流れる帯＋400店舗訴求） ===== */
+    .stats {
+      background: var(--mist);
+      position: relative;
+      overflow: hidden;
+      padding-bottom: 58px
+    }
+
+    .stats-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin: 30px 0;
+    }
+
+    .big-stat {
+      margin-top: 26px;
+      text-align: center
+    }
+
+    .big-stat .v {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 4px;
+      line-height: .9
+    }
+
+    .big-stat .v .n {
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      font-size: 96px;
+      line-height: .85;
+      color: var(--cyan-deep)
+    }
+
+    .big-stat .v .u {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--navy)
+    }
+
+    .big-stat .cap {
+      margin-top: 16px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy)
+    }
+
+    .big-stat .sub {
+      margin-top: 5px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7
+    }
+
+    /* ロゴ帯：白背景の中を横方向に途切れずループ（セットを2つ並べて -50% 移動） */
+    .logo-bg {
+      position: relative;
+      /* margin: 40px calc(var(--gutter) * -1) 0; */
+      background: #fff;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 22px 0;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%)
+    }
+
+    .logo-track {
+      display: flex;
+      align-items: center;
+      width: max-content;
+      animation: logo-marquee 70s linear infinite;
+      will-change: transform
+    }
+
+    .logo-set {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0
+    }
+
+    .logo-item {
+      display: block;
+      flex-shrink: 0;
+      width: 116px;
+      height: 46px;
+      margin-right: 30px;
+      object-fit: contain
+    }
+
+    @keyframes logo-marquee {
+      from {
+        transform: translate3d(0, 0, 0)
+      }
+
+      to {
+        transform: translate3d(-50%, 0, 0)
+      }
+    }
+
+    /* ===== 3. 事例（横スクロール） ===== */
+    .cases {
+      background: #fff;
+      overflow: hidden
+    }
+
+    .case-track {
+      display: flex;
+      gap: 16px;
+      width: max-content;
+      margin-top: 24px;
+      will-change: transform
+    }
+
+    /* 手動スライド（ドラッグ／スワイプ） */
+    .case-viewport {
+      cursor: grab;
+      touch-action: pan-y;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent
+    }
+
+    .case-viewport.is-dragging {
+      cursor: grabbing
+    }
+
+    .case-viewport img {
+      -webkit-user-drag: none;
+      user-drag: none;
+      pointer-events: none
+    }
+
+    .case-card {
+      width: 270px;
+      flex-shrink: 0;
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--cyan)
+    }
+
+    .case-card .ph {
+      aspect-ratio: 16/10;
+      background: repeating-linear-gradient(135deg, var(--mist) 0 12px, #fff 12px 24px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #9fb0bd;
+      font-size: 12px;
+      letter-spacing: .06em;
+      overflow: hidden
+    }
+
+    .case-card .ph img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .case-card .body {
+      padding: 16px 18px 20px
+    }
+
+    .case-card .prof {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 7px
+    }
+
+    .case-card .prof::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan)
+    }
+
+    .case-card .res {
+      margin-top: 12px;
+      font-size: 14px;
+      line-height: 1.7
+    }
+
+    .case-card .res .big {
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      color: var(--cyan-deep);
+      font-size: 19px;
+      letter-spacing: .02em
+    }
+
+    .case-card .cpa {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--muted);
+      border-top: 1px dashed var(--line);
+      padding-top: 8px
+    }
+
+    .marquee-hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    /* ===== 4. 悩みリスト（画像そのまま） ===== */
+    .pains {
+      background: #eef6fc
+    }
+
+    .pains img {
+      width: 100%;
+      height: auto;
+      display: block
+    }
+
+    /* ===== 5. 解決宣言 ===== */
+    .declare {
+      background: linear-gradient(135deg, var(--cyan-deep) 0%, var(--navy) 100%);
+      color: #fff;
+      text-align: center;
+      padding: 60px var(--gutter)
+    }
+
+    .declare .eyebrow {
+      color: #fff;
+      border-color: rgba(255, 255, 255, .4)
+    }
+
+    .declare h2 {
+      font-size: 23px;
+      font-weight: 900;
+      line-height: 1.55
+    }
+
+    .declare h2 .u {
+      border-bottom: 3px solid var(--cyan-bright);
+      padding-bottom: 3px
+    }
+
+    .declare p {
+      margin-top: 20px;
+      font-size: 14px;
+      line-height: 1.95;
+      color: rgba(255, 255, 255, .9)
+    }
+
+    /* ===== 6. 他社との違い ===== */
+    .diff {
+      background: #fff
+    }
+
+    .diff .intro {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 4px;
+      line-height: 1.7
+    }
+
+    .compare {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px
+    }
+
+    .cmp {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 10px 24px -16px rgba(16, 86, 122, .3)
+    }
+
+    /* CASE見出し：各比較項目を識別する帯 */
+    .cmp .cmp-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 16px;
+      background: var(--navy);
+      color: #fff
+    }
+
+    .cmp .cmp-head .case {
+      font-family: "Oswald", sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: .18em;
+      color: var(--cyan-bright);
+      line-height: 1
+    }
+
+    .cmp .cmp-head .case .no {
+      font-size: 22px;
+      letter-spacing: .04em;
+      color: #fff;
+      margin-left: 1px
+    }
+
+    .cmp .cmp-head::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(255, 255, 255, .22)
+    }
+
+    .cmp .cmp-body {
+      position: relative
+    }
+
+    .cmp .row {
+      display: flex;
+      gap: 12px;
+      padding: 15px 16px
+    }
+
+    .cmp .bad {
+      background: #f1f4f6
+    }
+
+    .cmp .good {
+      background: var(--mist);
+      border-top: 1px dashed var(--line-strong)
+    }
+
+    .cmp .ic {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px
+    }
+
+    .cmp .bad .ic {
+      background: #d6dde3;
+      color: #6b7a88
+    }
+
+    .cmp .good .ic {
+      background: var(--cyan);
+      color: #fff
+    }
+
+    .cmp .ic svg {
+      width: 15px;
+      height: 15px
+    }
+
+    .cmp .lbl {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      margin-bottom: 3px
+    }
+
+    .cmp .bad .lbl {
+      color: #7d8a96
+    }
+
+    .cmp .good .lbl {
+      color: var(--cyan-deep)
+    }
+
+    .cmp .tx {
+      font-size: 15px;
+      line-height: 1.65;
+      font-weight: 500
+    }
+
+    .cmp .tx b {
+      font-weight: 700
+    }
+
+    .cmp .bad .tx {
+      color: #64727e
+    }
+
+    .cmp .bad .tx b {
+      color: #49555f
+    }
+
+    .cmp .good .tx b {
+      color: var(--cyan-deep)
+    }
+
+    .cmp .joint {
+      position: relative;
+      margin: -15px auto;
+      z-index: 2;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px -4px rgba(16, 86, 122, .35)
+    }
+
+    .cmp .joint svg {
+      width: 15px;
+      height: 15px;
+      color: var(--cyan-deep)
+    }
+
+    .diff .closing {
+      margin-top: 24px;
+      background: var(--cream);
+      border: 1px solid var(--line);
+      padding: 18px;
+      font-size: 14px;
+      line-height: 1.8;
+      font-weight: 500
+    }
+
+    .diff .bridge {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.7
+    }
+
+    .diff .bridge .mark {
+      background: linear-gradient(transparent 60%, rgba(43, 192, 222, .35) 60%)
+    }
+
+    /* ===== 7. メソッド・根拠（フロー図） ===== */
+    .method {
+      background: var(--navy);
+      color: #fff
+    }
+
+    .method .eyebrow {
+      color: var(--cyan-bright);
+      border-color: rgba(255, 255, 255, .3)
+    }
+
+    .method .h2 {
+      color: #fff
+    }
+
+    .method .mname {
+      display: inline-block;
+      margin-top: 18px;
+      font-weight: 900;
+      font-size: 20px;
+      color: var(--cyan-bright);
+      border: 1px solid rgba(255, 255, 255, .25);
+      border-radius: 6px;
+      padding: 11px 18px;
+      letter-spacing: .04em
+    }
+
+    .flow {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0
+    }
+
+    .flow .node {
+      position: relative;
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid rgba(255, 255, 255, .16);
+      padding: 15px 16px 15px 52px;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.6
+    }
+
+    .flow .node .st {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--cyan-bright)
+    }
+
+    .flow .arrow {
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .flow .arrow::before {
+      content: "";
+      width: 2px;
+      height: 16px;
+      background: var(--cyan-bright)
+    }
+
+    .flow .arrow::after {
+      content: "";
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-right: 2px solid var(--cyan-bright);
+      border-bottom: 2px solid var(--cyan-bright);
+      transform: translateY(6px) rotate(45deg)
+    }
+
+    .method .basis {
+      margin-top: 26px;
+      background: rgba(43, 192, 222, .12);
+      border: 1px solid rgba(43, 192, 222, .35);
+      padding: 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      line-height: 1.8
+    }
+
+    .method .basis b {
+      color: var(--cyan-bright)
+    }
+
+    .method-img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      margin-top: 22px;
+      border: 1px solid rgba(255, 255, 255, .18)
+    }
+
+    /* ===== 8. 選ばれる理由 ===== */
+    .reasons {
+      background: var(--mist)
+    }
+
+    /* 縦レイアウト：タイトル → バナー → テキスト */
+    .reason {
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 22px 20px 24px;
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column
+    }
+
+    .reason .rhead {
+      display: flex;
+      align-items: center;
+      gap: 14px
+    }
+
+    .reason .rno {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      font-size: 26px;
+      color: var(--cyan-bright);
+      line-height: 1;
+      letter-spacing: .03em;
+      padding-top: 2px
+    }
+
+    .reason .rno span {
+      display: block;
+      font-size: 14px;
+      letter-spacing: .12em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 4px
+    }
+
+    .reason .rhead h3 {
+      padding-top: 2px
+    }
+
+    .reason .rimg {
+      margin-top: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      overflow: hidden
+    }
+
+    .reason .rimg img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16/10;
+      object-fit: contain;
+      display: block
+    }
+
+    .reason h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.75;
+      display: inline;
+      background: linear-gradient(transparent 58%, rgba(43, 192, 222, .38) 58%);
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone
+    }
+
+    .reason p {
+      font-size: 15px;
+      color: var(--muted);
+      margin-top: 14px;
+      line-height: 1.8
+    }
+
+    .reason-img {
+      width: 100%;
+      height: auto;
+      margin-top: 16px;
+      border: 1px solid var(--line);
+      background: #fff
+    }
+
+    /* ===== 9. 流れ（タイムライン） ===== */
+    .flow-sec {
+      background: #fff
+    }
+
+    .timeline {
+      margin-top: 26px;
+      position: relative;
+      padding-left: 14px
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 14px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: var(--line-strong)
+    }
+
+    .tl {
+      position: relative;
+      padding: 0 0 26px 40px
+    }
+
+    .tl:last-child {
+      padding-bottom: 0
+    }
+
+    .tl .dot {
+      position: absolute;
+      left: 5px;
+      top: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--cyan);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Oswald", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 0 0 4px var(--mist)
+    }
+
+    .tl h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.5
+    }
+
+    .tl p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.7
+    }
+
+    /* ===== 10. FAQ ===== */
+    .faq {
+      background: var(--cream)
+    }
+
+    .acc {
+      border-top: 1px solid var(--line);
+      margin-top: 22px
+    }
+
+    .acc details {
+      border-bottom: 1px solid var(--line)
+    }
+
+    .acc summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 40px 18px 34px;
+      position: relative;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.6
+    }
+
+    .acc summary::-webkit-details-marker {
+      display: none
+    }
+
+    .acc summary::before {
+      content: "Q";
+      position: absolute;
+      left: 4px;
+      top: 17px;
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      color: var(--cyan-deep);
+      font-size: 16px
+    }
+
+    .acc summary::after {
+      content: "";
+      position: absolute;
+      right: 8px;
+      top: 23px;
+      width: 9px;
+      height: 9px;
+      border-right: 2px solid var(--muted);
+      border-bottom: 2px solid var(--muted);
+      transform: rotate(45deg);
+      transition: transform .3s
+    }
+
+    .acc details[open] summary::after {
+      transform: rotate(-135deg)
+    }
+
+    .acc .ans {
+      padding: 0 20px 20px 34px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.85
+    }
+
+    .acc .ans::before {
+      content: "A";
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      color: var(--navy);
+      margin-right: 8px
+    }
+
+    /* ===== 11. 会社情報 ===== */
+    .company {
+      background: #fff
+    }
+
+    .info-table {
+      margin-top: 22px;
+      border-top: 1px solid var(--line)
+    }
+
+    .info-table dl {
+      display: flex;
+      border-bottom: 1px solid var(--line);
+      padding: 14px 2px
+    }
+
+    .info-table dt {
+      width: 92px;
+      flex-shrink: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy)
+    }
+
+    .info-table dd {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7
+    }
+
+    /* ===== 最終CTA ===== */
+    .final {
+      background: linear-gradient(160deg, var(--navy) 0%, var(--cyan-deep) 130%);
+      color: #fff;
+      text-align: center;
+      padding: 56px var(--gutter) 60px
+    }
+
+    .final .eyebrow {
+      color: #fff;
+      border-color: rgba(255, 255, 255, .4)
+    }
+
+    .final-banner {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      margin-bottom: 8px
+    }
+
+    .final h2 {
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.5;
+      margin-bottom: 8px
+    }
+
+    .final h2 .big {
+      font-family: "Oswald", sans-serif;
+      font-size: 30px;
+      color: var(--cyan-bright);
+      margin: 0 3px
+    }
+
+    .final p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, .88);
+      line-height: 1.8;
+      margin-bottom: 8px
+    }
+
+    .final .cta-btn {
+      margin-top: 20px;
+      background: #fff;
+      color: var(--cyan-deep);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 6px 0 0 #bcd2db, 0 15px 26px -10px rgba(0, 0, 0, .45)
+    }
+
+    .final .cta-btn:active {
+      transform: translateY(4px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 2px 0 0 #bcd2db, 0 7px 14px -8px rgba(0, 0, 0, .4)
+    }
+
+    .final .cta-btn .arw {
+      background: var(--mist-2)
+    }
+
+    .final .cta-btn .arw svg {
+      color: var(--cyan-deep)
+    }
+
+    .final .cta-note {
+      color: rgba(255, 255, 255, .75)
+    }
+
+    /* ===== 予約（TimeRex） ===== */
+    .booking {
+      background: var(--mist);
+      padding: 54px var(--gutter) 46px;
+      text-align: center
+    }
+
+    .booking .eyebrow {
+      color: var(--cyan-deep)
+    }
+
+    .booking .booking-note {
+      margin-top: 14px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.8
+    }
+
+    .timerex-wrap {
+      margin-top: 24px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      box-shadow: 0 14px 30px -18px rgba(16, 86, 122, .3)
+    }
+
+    /* ===== フッター ===== */
+    .footer {
+      background: #08233f;
+      color: rgba(255, 255, 255, .7);
+      padding: 34px var(--gutter) 90px;
+      text-align: center
+    }
+
+    .footer .fmark {
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      color: #fff;
+      letter-spacing: .05em
+    }
+
+    .footer .fname {
+      font-size: 14px;
+      margin-top: 8px;
+      color: #fff;
+      font-weight: 500
+    }
+
+    .footer .faddr {
+      font-size: 14px;
+      margin-top: 6px;
+      line-height: 1.7
+    }
+
+    .footer .flinks {
+      margin-top: 18px;
+      font-size: 14px
+    }
+
+    .footer .flinks a {
+      color: var(--cyan-bright);
+      text-decoration: underline
+    }
+
+    .footer .copy {
+      margin-top: 18px;
+      font-size: 12px;
+      letter-spacing: .08em;
+      color: rgba(255, 255, 255, .45)
+    }
+
+    /* ===== 追従バー ===== */
+    .fixbar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(255, 255, 255, .94);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line);
+      transform: translateY(120%);
+      transition: transform .5s cubic-bezier(.32, .72, 0, 1);
+    }
+
+    .fixbar.show {
+      transform: translateY(0)
+    }
+
+    .fixbar .cta-btn {
+      margin: 0 auto;
+      padding: 13px 20px;
+      font-size: 17px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 5px 0 0 #0a6a84, 0 9px 16px -8px rgba(14, 135, 166, .6)
+    }
+
+    .fixbar .cta-btn:active {
+      transform: translateY(3px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 2px 0 0 #0a6a84, 0 6px 10px -8px rgba(14, 135, 166, .5)
+    }
+
+    /* ===== 4. 悩みリスト ===== */
+    .pains {
+      position: relative;
+      overflow: hidden;
+      padding: 56px var(--gutter) 74px;
+      color: #fff;
+      background: radial-gradient(ellipse 80% 45% at 50% 62%, rgba(84, 140, 182, .38) 0%, rgba(84, 140, 182, 0) 70%),
+        linear-gradient(180deg, #0b1c31 0%, #10304f 55%, #0c2541 100%)
+    }
+
+    .pains-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none
+    }
+
+    .pains-ttl {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      font-size: clamp(20px, 6.2vw, 27px);
+      font-weight: 900;
+      line-height: 1.4;
+      letter-spacing: .02em;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, .35)
+    }
+
+    .pain-list {
+      position: relative;
+      z-index: 1;
+      list-style: none;
+      margin-top: 58px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 52px 12px
+    }
+
+    .pain-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 46px 10px 22px;
+      text-align: center;
+      background: rgba(17, 31, 50, .78);
+      border: 1px solid rgba(120, 185, 225, .32);
+      box-shadow: 0 14px 30px -18px rgba(0, 0, 0, .6)
+    }
+
+    .pain-card:last-child {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: calc(50% - 6px)
+    }
+
+    /* 人物イラスト枠（imgを入れると円形にトリミング） */
+    .pain-avatar {
+      position: absolute;
+      top: -33px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #2c4562 0%, #1a2d45 70%);
+      border: 1px solid rgba(140, 200, 235, .55);
+      box-shadow: 0 6px 14px -6px rgba(0, 0, 0, .6)
+    }
+
+    .pain-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block
+    }
+
+    .pain-tx {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.75;
+      color: rgba(255, 255, 255, .92);
+      font-feature-settings: "palt";
+      letter-spacing: .02em
+    }
+
+    .pain-tx em {
+      font-style: normal;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.6;
+      color: #8fdcf6
+    }
+
+    .pain-tx .wb {
+      display: inline-block
+    }
+
+    @media (max-width:374px) {
+      .pain-list {
+        gap: 50px 8px
+      }
+
+      .pain-card {
+        padding: 46px 6px 20px
+      }
+
+      .pain-card:last-child {
+        width: calc(50% - 4px)
+      }
+
+      .pain-tx em {
+        font-size: 15px
+      }
+    }
+
+
+
+
+    /* reduced motion */
+    @media (prefers-reduced-motion:reduce) {
+      * {
+        animation: none !important;
+        transition: none !important
+      }
+
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important
+      }
+
+      html {
+        scroll-behavior: auto
+      }
+    }
+
+    @media (max-width:430px) {
+      .stage {
+        box-shadow: none
+      }
+    }
+
+    /* 小型スマホ：実績サブテキストの不自然な改行を防ぐ */
+    @media (max-width:359px) {
+      .big-stat .sub br {
+        display: none
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="stage">
+
+    <!-- ===== ヘッダー ===== -->
+    <header class="header">
+      <div class="logo">
+        <span class="mark"><img src="img/logo_white.png" width="100" height="55" alt="株式会社NJSのロゴ画像"></span>
+        <span class="tag">店舗集客に強い<br>WEB広告代理店</span>
+      </div>
+      <button class="burger" id="burger" aria-label="メニューを開く" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
+    <div class="overlay" id="overlay"></div>
+    <aside class="drawer" id="drawer" aria-hidden="true">
+      <button class="drawer-close" id="drawerClose" aria-label="メニューを閉じる"></button>
+      <nav>
+        <a href="#campaign"><span class="en">CAMPAIGN</span>無料診断の内容</a>
+        <a href="#cases"><span class="en">RESULTS</span>診断・改善の成果事例</a>
+        <a href="#reasons"><span class="en">REASON</span>選ばれる理由</a>
+        <a href="#flow"><span class="en">FLOW</span>お申し込みの流れ</a>
+        <a href="#faq"><span class="en">FAQ</span>よくある質問</a>
+      </nav>
+      <div class="drawer-cta">
+        <!-- TODO: href を TimeRex 予約URLに差し替え -->
+        <a href="#booking" class="cta-btn" data-cta="drawer">
+          <span class="lbl">無料診断を予約する<small>診断費用 0円 / オンライン可</small></span>
+          <span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg></span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ===== FV（完成画像・パターンA） ===== -->
+    <section class="fv">
+      <img src="./img/fv.png" width="1122" height="1402" alt="「獲得」に特化した広告代理店が集客導線を無料で診断。広告アカウント・LP・計測環境まで改善点をご提案します。">
+    </section>
+
+    <!-- ===== CTA（FV直下） ===== -->
+    <div class="cta-wrap">
+      <p class="cta-lead">改善点を明確にし<br><b>「体験予約・資料請求・問い合わせ」</b><br>を増やす施策をその場でお伝えします！</p>
+      <!-- TODO: href を TimeRex 予約URLに差し替え -->
+      <a href="#booking" class="cta-btn" data-cta="fv">
+        <span class="lbl">無料診断を予約する<small>最短で改善の優先順位が分かる</small></span>
+        <span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg></span>
+      </a>
+      <p class="cta-note">診断費用0円／オンライン対応。診断には広告アカウントの閲覧権限が必要です。</p>
+    </div>
+
+    <!-- ===== 1. キャンペーン・0円訴求 ===== -->
+    <section class="sec campaign" id="campaign">
+      <span class="eyebrow reveal">FREE DIAGNOSIS</span>
+      <h2 class="h2 reveal">無料で広告アカウントと<br>獲得導線を<span class="zero">0</span>円診断</h2>
+      <p class="diag-label reveal">診断する5項目<span>すべて無料</span></p>
+      <div class="diag-list">
+        <div class="diag-item reveal"><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+          <p>広告アカウントの配信設計・設定・数値分析</p>
+        </div>
+        <div class="diag-item reveal"><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+          <p>業界ごとのCPA相場との比較</p>
+        </div>
+        <div class="diag-item reveal"><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+          <p>バナー・広告文などクリエイティブの診断</p>
+        </div>
+        <div class="diag-item reveal"><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+          <p>広告とLPの親和性、売上につながるLP導線の診断</p>
+        </div>
+        <div class="diag-item reveal"><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+          <p>計測環境・予約／問い合わせ導線の確認</p>
+        </div>
+      </div>
+      <p class="foot reveal">初回MTG後、最大3営業日を目安に改善提案資料を提示（無料）。<br>診断には広告アカウントの閲覧権限が必要です。</p>
+    </section>
+
+    <!-- ===== 診断で見つかった問題点 5選（.stats の直前） ===== -->
+    <section class="sec problems" id="problems">
+      <!-- <span class="eyebrow reveal">PROBLEMS</span>
+      <h2 class="h2 reveal">診断で見つかった<br><span class="mark">問題点 5選</span></h2> -->
+      <div class="h2"><img style="width: 100%; height: auto;" src="img/problem.png" width="350" height="auto" alt=""></div>
+      <ol class="problem-list">
+        <li class="problem-card reveal">
+          <p class="problem-cat"><span class="no" aria-hidden="true">01</span>ジム｜広告の配信先</p>
+          <h3 class="problem-ttl">配信の大半がディスプレイ広告先に</h3>
+          <div class="problem-img"><img src="./img/problem/problem1.png" width="1006" height="566" loading="lazy"
+              alt="配信の大半がディスプレイ広告先に"></div>
+          <p class="problem-tx">配信の大半は無関係なサイトやアプリの広告枠に集中し50万もの広告費が無駄になっていた。</p>
+        </li>
+        <li class="problem-card reveal">
+          <p class="problem-cat"><span class="no" aria-hidden="true">02</span>スクールB｜予約フォーム</p>
+          <h3 class="problem-ttl">予約カレンダーに空き枠が少ない</h3>
+          <div class="problem-img"><img src="./img/problem/problem2.png" width="1006" height="566" loading="lazy"
+              alt="予約カレンダーに空き枠が少ない"></div>
+          <p class="problem-tx">選べる日時が少なく、予約ページを訪れても申し込みに進む人の割合が低い状態でした。フォームの変更後、予約1件あたりの広告費が下がりました。</p>
+        </li>
+        <li class="problem-card reveal">
+          <p class="problem-cat"><span class="no" aria-hidden="true">03</span>ジムC｜申込計測・自動返信</p>
+          <h3 class="problem-ttl">申込件数が計測されず、自動返信も届かない</h3>
+          <div class="problem-img"><img src="./img/problem/problem3.png" width="1006" height="566" loading="lazy"
+              alt="申込件数が計測されず、自動返信も届かない"></div>
+          <p class="problem-tx">フォームから申し込んでも、成果データに反映されず、お礼メールも届かない状態でした。獲得単価が悪化した原因をつかめないまま、広告配信が続いていました。</p>
+        </li>
+        <li class="problem-card reveal">
+          <p class="problem-cat"><span class="no" aria-hidden="true">04</span>スクールD｜検索広告</p>
+          <h3 class="problem-ttl">店舗名を狙った広告の獲得単価が4倍に</h3>
+          <div class="problem-img"><img src="./img/problem/problem4.png" width="1006" height="566" loading="lazy"
+              alt="店舗名を狙った広告の獲得単価が4倍に"></div>
+          <p class="problem-tx">店舗名で検索した人向けの広告が、店舗名を含まない一般的な検索語にも表示されていました。1件あたりの獲得費用（CPA）は、2万円から8万円に上昇しました。</p>
+        </li>
+        <li class="problem-card reveal">
+          <p class="problem-cat"><span class="no" aria-hidden="true">05</span>法律事務所E｜スマホの相談フォーム</p>
+          <h3 class="problem-ttl">全体のCPAは7万円。スマホ経由の予約は0件</h3>
+          <div class="problem-img"><img src="./img/problem/problem5.png" width="1006" height="566" loading="lazy"
+              alt="全体のCPAは7万円。スマホ経由の予約は0件"></div>
+          <p class="problem-tx">獲得単価が高い原因を探るため、端末別の予約率を確認。スマホで試すと、フォームがパソコン向けの作りで、予約を完了できない状態でした。</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===== 2. 実績数字（400店舗のみ訴求／白背景のロゴ帯が横に流れる） ===== -->
+    <section class="sec stats" id="stats">
+      <div class="logo-bg" aria-hidden="true">
+        <div class="logo-track">
+          <div class="logo-set">
+            <img class="logo-item" src="./img/logos_t/mio-stile.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/newfit.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/e-volution-fitness.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/peach-gym.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/park-side-fit24.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/lifit.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/beauty-soul-platinum.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/red-emblem.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/teruskan-gym.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/mextr.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/ampersand.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/miyazaki-gym.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/h-base.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/cloud-gym.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/br-lab.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/bios.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/pilates-bsp.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/felicitas.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/nas.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/celore.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/morefit.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/lime.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/fang.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/the-exercise-coach.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/zero.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/realme.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/k1-gym.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/rayel.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/rprecious.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/adietgym.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/xeldox.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/repup.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/flatte.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/linou.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/trainees.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/urbanfit.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/pallas.png" alt="" decoding="async">
+          </div>
+          <div class="logo-set">
+            <img class="logo-item" src="./img/logos_t/celore.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/morefit.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/lime.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/fang.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/the-exercise-coach.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/zero.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/realme.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/k1-gym.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/rayel.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/rprecious.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/adietgym.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/xeldox.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/repup.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/flatte.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/linou.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/trainees.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/urbanfit.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/pallas.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/mio-stile.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/newfit.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/e-volution-fitness.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/peach-gym.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/park-side-fit24.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/lifit.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/beauty-soul-platinum.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/red-emblem.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/teruskan-gym.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/mextr.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/ampersand.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/miyazaki-gym.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/h-base.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/cloud-gym.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/br-lab.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/bios.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/pilates-bsp.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/felicitas.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/nas.png" alt="" decoding="async">
+          </div>
+        </div>
+      </div>
+      <div class="stats-inner">
+        <h2 class="h2 reveal" style="text-align:center">店舗集客を、<em>数字</em>で<br>支えてきました。</h2>
+        <div class="big-stat reveal">
+          <div class="v"><span class="n" data-count="400">0</span><span class="u">店舗</span></div>
+          <p class="cap">WEB広告の運用支援実績</p>
+          <p class="sub">美容・整体・ジム・歯科・弁護士事務所など、<br>店舗ビジネスの集客を支援してきました。<br>学習塾、美容サロン、ジム、クリニック、弁護士事務所など、あらゆる店舗ビジネスの集客を支援してきました。</p>
+        </div>
+      </div>
+      <!-- ロゴ帯（同じロゴセットを2つ並べてシームレスループ） -->
+      <div class="logo-bg" aria-hidden="true">
+        <div class="logo-track">
+          <div class="logo-set">
+            <img class="logo-item" src="./img/logos_t/celore.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/morefit.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/lime.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/fang.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/the-exercise-coach.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/zero.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/realme.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/k1-gym.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/rayel.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/rprecious.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/adietgym.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/xeldox.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/repup.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/flatte.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/linou.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/trainees.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/urbanfit.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/pallas.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/mio-stile.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/newfit.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/e-volution-fitness.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/peach-gym.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/park-side-fit24.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/lifit.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/beauty-soul-platinum.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/red-emblem.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/teruskan-gym.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/mextr.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/ampersand.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/miyazaki-gym.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/h-base.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/cloud-gym.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/br-lab.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/bios.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/pilates-bsp.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/felicitas.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/nas.png" alt="" decoding="async">
+          </div>
+          <div class="logo-set">
+            <img class="logo-item" src="./img/logos_t/celore.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/morefit.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/lime.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/fang.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/the-exercise-coach.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/zero.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/realme.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/k1-gym.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/rayel.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/rprecious.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/adietgym.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/xeldox.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/repup.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/flatte.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/linou.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/trainees.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/urbanfit.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/pallas.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/mio-stile.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/newfit.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/e-volution-fitness.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/peach-gym.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/park-side-fit24.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/lifit.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/beauty-soul-platinum.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/red-emblem.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/teruskan-gym.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/mextr.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/ampersand.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/miyazaki-gym.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/h-base.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/cloud-gym.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/br-lab.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/bios.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/pilates-bsp.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/felicitas.png" alt="" decoding="async">
+            <img class="logo-item" src="./img/logos_t/nas.png" alt="" decoding="async">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 3. 事例（横スクロール） ===== -->
+    <section class="sec cases" id="cases">
+      <span class="eyebrow reveal">CASE STUDY</span>
+      <h2 class="h2 reveal">診断・改善で<br><span class="mark">獲得が伸びた</span>事例</h2>
+      <div class="case-viewport" id="caseViewport" style="overflow:hidden">
+        <div class="case-track" id="caseTrack">
+          <!-- 1周目 -->
+          <article class="case-card">
+            <div class="ph"><img src="./img/case-beauty.webp" width="1448" height="1086" loading="lazy"
+                alt="美容クリニックの集客改善事例"></div>
+            <div class="body">
+              <p class="prof">美容クリニック</p>
+              <p class="res"><span class="big">予約100件</span>を獲得</p>
+              <p class="cpa">CPA：10万円以上 → 1万円以下へ改善</p>
+            </div>
+          </article>
+          <article class="case-card">
+            <div class="ph"><img src="./img/case-law.webp" width="1448" height="1086" loading="lazy" alt="法律事務所の集客改善事例">
+            </div>
+            <div class="body">
+              <p class="prof">法律事務所</p>
+              <p class="res">月間相談<span class="big">266件以上</span></p>
+              <p class="cpa">CPA：約5,000円</p>
+            </div>
+          </article>
+          <article class="case-card">
+            <div class="ph"><img src="./img/case-gym.webp" width="1536" height="1024" loading="lazy"
+                alt="パーソナルジムの集客改善事例"></div>
+            <div class="body">
+              <p class="prof">パーソナルジム</p>
+              <p class="res">お問い合わせ<span class="big">100件以上</span></p>
+              <p class="cpa">CPA：約5,000円</p>
+            </div>
+          </article>
+          <article class="case-card">
+            <div class="ph"><img src="./img/case-dental.webp" width="1448" height="1086" loading="lazy"
+                alt="審美歯科の集客改善事例"></div>
+            <div class="body">
+              <p class="prof">審美歯科</p>
+              <p class="res">お問い合わせ<span class="big">30件以上</span></p>
+              <p class="cpa">CPA：約15,000円</p>
+            </div>
+          </article>
+        </div>
+      </div>
+      <p class="marquee-hint reveal">※ 掲載はいずれも支援実績に基づく成果です。成果を保証するものではありません。</p>
+    </section>
+
+    <!-- ===== 4. 悩みリスト（画像そのまま差し込み／見出しは画像内に含む） ===== -->
+    <section class="pains" id="pains">
+      <svg class="pains-bg" …>…（背景のネットワーク模様・ファイル参照）…</svg>
+      <h2 class="pains-ttl reveal">こんなお悩みありませんか？</h2>
+      <ul class="pain-list">
+        <li class="pain-card reveal">
+          <div class="pain-avatar"><img src="img/pains4.png" alt=""></div>
+          <p class="pain-tx"><span class="wb">代理店の</span><span class="wb">分析が浅く、</span><br><span
+              class="wb">改善提案も</span><span class="wb">少ない。</span><br><em><span class="wb">何を</span><span
+                class="wb">改善すれば</span><br><span class="wb">よいか</span><span class="wb">分からない</span></em></p>
+        </li>
+        <li class="pain-card reveal">
+          <div class="pain-avatar"><img src="img/pains2.png" alt=""></div>
+          <p class="pain-tx"><span class="wb">成果が</span><span class="wb">安定せず、</span><br><em><span
+                class="wb">獲得数や</span><span class="wb">売上の</span><br><span class="wb">振れ幅が</span><span
+                class="wb">大きい</span></em></p>
+        </li>
+        <li class="pain-card reveal">
+          <div class="pain-avatar"><img src="img/pains1.png" alt=""></div>
+          <p class="pain-tx"><span class="wb">契約期間の</span><span class="wb">縛りがあり、</span><br><em><span
+                class="wb">成果が</span><span class="wb">出ていないのに</span><br><span class="wb">解約できない</span></em></p>
+        </li>
+        <li class="pain-card reveal">
+          <div class="pain-avatar"><img src="img/pains5.png" alt=""></div>
+          <p class="pain-tx"><span class="wb">現在のCPAが</span><br><span class="wb">業界相場より</span><span
+              class="wb">高いのか</span><br><em><span class="wb">低いのか</span><span class="wb">分からない</span></em></p>
+        </li>
+        <li class="pain-card reveal">
+          <div class="pain-avatar"><img src="img/pains3.png" alt=""> </div>
+          <p class="pain-tx"><span class="wb">広告だけでなく、</span><br><span class="wb">LP・バナー・</span><span
+              class="wb">計測・</span><br><span class="wb">予約導線の</span><span class="wb">どこが</span><br><em><span
+                class="wb">原因か</span><span class="wb">把握</span><span class="wb">できていない</span></em></p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== 5. 解決宣言 ===== -->
+    <section class="declare" id="declare">
+      <span class="eyebrow reveal">SOLUTION</span>
+      <h2 class="reveal">その集客課題、<br>広告アカウントの<span class="u">無料診断</span>で<br>改善点を明確にします。</h2>
+    </section>
+
+    <!-- ===== CTA（中盤） ===== -->
+    <div class="cta-wrap">
+      <p class="cta-lead">改善点を明確にし<b>「体験予約・資料請求・問い合わせ」</b>を増やす施策をその場でお伝えします！<br>どこがボトルネックか、<b>まずは無料で確認</b></p>
+      <!-- TODO: href を TimeRex 予約URLに差し替え -->
+      <a href="#booking" class="cta-btn" data-cta="mid">
+        <span class="lbl">無料診断を予約する<small>診断費用 0円 / オンライン可</small></span>
+        <span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg></span>
+      </a>
+      <p class="cta-note">診断には広告アカウントの閲覧権限が必要です。</p>
+    </div>
+
+    <!-- ===== 6. 他社との違い ===== -->
+    <section class="sec diff" id="diff">
+      <span class="eyebrow reveal">DIFFERENCE</span>
+      <h2 class="h2 reveal">広告の管理画面だけを見る<br>診断とは、<em>異なります。</em></h2>
+      <div class="compare">
+        <div class="cmp reveal">
+          <div class="cmp-head"><span class="case">CASE <span class="no">01</span></span></div>
+          <div class="cmp-body">
+            <div class="row bad"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.6" stroke-linecap="round">
+                  <path d="M6 6l12 12M18 6 6 18" />
+                </svg></span>
+              <div><span class="lbl">よくある診断</span>
+                <p class="tx">配信設定と数値だけを確認するため、<b>LP・計測・予約導線の課題を見落とす</b></p>
+              </div>
+            </div>
+            <div class="joint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14M6 13l6 6 6-6" />
+              </svg></div>
+            <div class="row good"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg></span>
+              <div><span class="lbl">NJSの診断</span>
+                <p class="tx">広告だけでなくLP・計測・予約導線まで確認し、<b>離脱の原因まで特定</b></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="cmp reveal">
+          <div class="cmp-head"><span class="case">CASE <span class="no">02</span></span></div>
+          <div class="cmp-body">
+            <div class="row bad"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.6" stroke-linecap="round">
+                  <path d="M6 6l12 12M18 6 6 18" />
+                </svg></span>
+              <div><span class="lbl">よくある診断</span>
+                <p class="tx">業界相場や商圏を踏まえず数値だけを評価するため、<b>CPAが高い本当の原因を特定できない</b></p>
+              </div>
+            </div>
+            <div class="joint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14M6 13l6 6 6-6" />
+              </svg></div>
+            <div class="row good"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg></span>
+              <div><span class="lbl">NJSの診断</span>
+                <p class="tx">業界相場・商圏・競合まで踏まえて評価し、<b>CPAが高い原因を特定</b></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="cmp reveal">
+          <div class="cmp-head"><span class="case">CASE <span class="no">03</span></span></div>
+          <div class="cmp-body">
+            <div class="row bad"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.6" stroke-linecap="round">
+                  <path d="M6 6l12 12M18 6 6 18" />
+                </svg></span>
+              <div><span class="lbl">よくある診断</span>
+                <p class="tx">改善案が抽象的なレポートだけのため、<b>診断後に何から着手すべきか分からない</b></p>
+              </div>
+            </div>
+            <div class="joint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14M6 13l6 6 6-6" />
+              </svg></div>
+            <div class="row good"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg></span>
+              <div><span class="lbl">NJSの診断</span>
+                <p class="tx">改善の優先順位まで具体化し、<b>着手すべき施策を明確化</b></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="closing reveal">広告運用だけを調整しても、LPや予約導線に離脱要因が残っていれば獲得数は伸びません。</p>
+      <p class="bridge reveal">NJSは広告から予約・問い合わせまでを<span class="mark">一気通貫で確認</span>し、改善の優先順位まで具体化します。</p>
+    </section>
+
+    <!-- ===== 7. メソッド・根拠 ===== -->
+    <section class="sec method" id="method">
+      <span class="eyebrow reveal">METHOD</span>
+      <h2 class="h2 reveal">結果を出せるのには、<br>理由があります。</h2>
+      <span class="mname reveal">獲得導線 一気通貫診断</span>
+      <div class="flow">
+        <div class="node reveal"><span class="st">01</span>広告アカウントの配信設計・設定・媒体別数値を確認するから</div>
+        <div class="arrow reveal"></div>
+        <div class="node reveal"><span class="st">02</span>業界別のCPA相場、商圏、競合、クリエイティブを踏まえて評価するから</div>
+        <div class="arrow reveal"></div>
+        <div class="node reveal"><span class="st">03</span>広告→LP→計測→予約・問い合わせまでの離脱ポイントを確認するから</div>
+      </div>
+      <p class="basis reveal"><b>再現性の根拠：</b>200社・400店舗の運用支援実績と、具体的なCPA・獲得数の改善事例に基づいて診断します。</p>
+      <img class="method-img reveal" src="./img/method-report.webp" width="1536" height="1024" loading="lazy"
+        alt="広告アカウントの管理画面・レポートを分析している様子">
+
+    </section>
+
+    <!-- ===== 8. 選ばれる理由 ===== -->
+    <section class="sec reasons" id="reasons">
+      <span class="eyebrow reveal">WHY NJS</span>
+      <h2 class="h2 reveal">NJSが<em>選ばれる</em>理由</h2>
+      <div class="reason reveal">
+        <div class="rhead"><span class="rno">01<span>REASON</span></span>
+          <div>
+            <h3>実店舗集客を一貫して支援</h3>
+          </div>
+        </div>
+        <div class="rimg"><img src="./img/reason1.webp" width="1254" height="1254" loading="lazy" alt="実店舗集客支援のイメージ">
+        </div>
+        <p>美容・整体・ジム・歯科・弁護士事務所など、来店・来院・相談予約型ビジネスの商圏と導線を踏まえて診断します。</p>
+      </div>
+      <div class="reason reveal">
+        <div class="rhead"><span class="rno">02<span>REASON</span></span>
+          <div>
+            <h3>400店舗以上の運用実績</h3>
+          </div>
+        </div>
+        <div class="rimg"><img src="./img/reason2.webp" width="1254" height="1254" loading="lazy" alt="運用データ分析のイメージ">
+        </div>
+        <p>蓄積したデータや成功事例を基に、CPAや獲得数を分析し、具体的な改善策を提示します。</p>
+      </div>
+      <div class="reason reveal">
+        <div class="rhead"><span class="rno">03<span>REASON</span></span>
+          <div>
+            <h3>認定資格を持つマーケターが診断</h3>
+          </div>
+        </div>
+        <div class="rimg"><img src="./img/reason3.webp" width="1254" height="1254" loading="lazy" alt="各広告媒体の運用知識のイメージ">
+        </div>
+        <p>媒体の知識と運用経験を持つ担当者が、配信設計と設定状況を細かく確認します。</p>
+      </div>
+      <div class="reason reveal">
+        <div class="rhead"><span class="rno">04<span>REASON</span></span>
+          <div>
+            <h3>広告から予約・問い合わせまで一気通貫</h3>
+          </div>
+        </div>
+        <div class="rimg"><img src="./img/reason4.webp" width="1254" height="1254" loading="lazy"
+            alt="広告から予約までの一気通貫のイメージ"></div>
+        <p>バナー・広告文・LP・計測環境・予約導線まで確認し、新規獲得を妨げるボトルネックを特定します。</p>
+      </div>
+      <div class="reason reveal">
+        <div class="rhead"><span class="rno">05<span>REASON</span></span>
+          <div>
+            <h3>制作・改善まで対応</h3>
+          </div>
+        </div>
+        <div class="rimg"><img src="./img/reason5.webp" width="1254" height="1254" loading="lazy"
+            alt="LP・バナー制作/改善のイメージ"></div>
+        <p>必要に応じて広告運用の乗り換えに加え、LPやバナーの制作・改善も支援します。</p>
+      </div>
+    </section>
+
+    <!-- ===== 9. 流れ ===== -->
+    <section class="sec flow-sec" id="flow">
+      <span class="eyebrow reveal">FLOW</span>
+      <h2 class="h2 reveal">無料診断から改善提案までの流れ</h2>
+      <div class="timeline">
+        <div class="tl reveal"><span class="dot">1</span>
+          <h3>無料診断を予約</h3>
+          <p>カレンダーフォームからお申し込みください。</p>
+        </div>
+        <div class="tl reveal"><span class="dot">2</span>
+          <h3>広告アカウントの閲覧権限を共有</h3>
+          <p>対象媒体・現在の運用状況を事前に確認します。</p>
+        </div>
+        <div class="tl reveal"><span class="dot">3</span>
+          <h3>当日のヒアリング・アカウント診断</h3>
+          <p>事業、商圏、目標、現在の課題を確認しながら診断します。</p>
+        </div>
+        <div class="tl reveal"><span class="dot">4</span>
+          <h3>改善提案資料をご案内</h3>
+          <p>初回MTG後、最大3営業日を目安に改善案と優先順位を提示します。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 10. FAQ ===== -->
+    <section class="sec faq" id="faq">
+      <span class="eyebrow reveal">FAQ</span>
+      <h2 class="h2 reveal">よくあるご質問</h2>
+      <div class="acc">
+        <details>
+          <summary>診断は本当に無料ですか？</summary>
+          <div class="ans">はい。広告アカウントと獲得導線の改善余地を無料で確認します。</div>
+        </details>
+        <details>
+          <summary>現在の代理店と契約中でも依頼できますか？</summary>
+          <div class="ans">可能です。診断には広告アカウントの閲覧権限が必要ですので、事前に代理店のレポートか、広告アカウントの権限付与のご対応をお願いします。</div>
+        </details>
+        <details>
+          <summary>診断結果はいつ分かりますか？</summary>
+          <div class="ans">当日のMTG後、最大3営業日を目安に改善提案資料をご案内します。</div>
+        </details>
+        <details>
+          <summary>診断後に契約する必要はありますか？</summary>
+          <div class="ans">強制ではありません。必要に応じて、広告運用の乗り換えやLP・バナー改善をご提案します。</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===== 11. 会社情報 ===== -->
+    <section class="sec company" id="company">
+      <span class="eyebrow reveal">COMPANY</span>
+      <h2 class="h2 reveal">会社情報</h2>
+      <div class="info-table">
+        <dl>
+          <dt>社名</dt>
+          <dd>株式会社NJS</dd>
+        </dl>
+        <dl>
+          <dt>所在地</dt>
+          <dd>東京都中央区入船2-2-3 サンエムビル2F</dd>
+        </dl>
+        <dl>
+          <dt>定休日</dt>
+          <dd>土日祝</dd>
+        </dl>
+        <dl>
+          <dt>事業内容</dt>
+          <dd>WEB広告運用・集客支援、LP／バナー制作・改善、計測環境構築</dd>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===== 最終CTA ===== -->
+    <section class="final" id="reserve">
+      <img class="final-banner reveal" src="./img/final-banner.webp" width="1736" height="906" loading="lazy"
+        alt="広告アカウント・獲得導線を0円で診断。広告アカウント・LP・計測環境まで改善点をご提案します。">
+      <!-- TODO: href を TimeRex 予約URLに差し替え -->
+      <a href="#booking" class="cta-btn reveal" data-cta="bottom">
+        <span class="lbl">無料診断を予約する<small>最短3営業日で改善提案</small></span>
+        <span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg></span>
+      </a>
+      <p class="cta-note">診断費用0円／オンライン対応。診断には広告アカウントの閲覧権限が必要です。</p>
+    </section>
+
+    <!-- ===== 予約（TimeRex 埋め込み） ===== -->
+    <section class="booking" id="booking">
+      <span class="eyebrow reveal">RESERVATION</span>
+      <h2 class="h2 reveal" style="text-align:center">ご希望の日時を選んで<br><em>無料診断を予約</em></h2>
+      <p class="booking-note reveal">下のカレンダーから空き枠を選択してお申し込みください。<br>診断費用0円／オンライン対応。</p>
+      <div class="timerex-wrap">
+        <div id="timerex_calendar" data-url="https://timerex.net/s/web.trainers.njs_d918/f470f5b3"
+          style="width:100%;overflow-x:auto;background-color:transparent;"></div>
+      </div>
+    </section>
+
+    <!-- ===== フッター ===== -->
+    <footer class="footer">
+      <div class="fmark">NJS</div>
+      <p class="fname">株式会社NJS</p>
+      <p class="faddr">東京都中央区入船2-2-3 サンエムビル2F</p>
+      <p class="flinks">
+        <!-- TODO: href をプライバシーポリシーURLに差し替え -->
+        <a href="#privacy">プライバシーポリシー</a>
+      </p>
+      <p class="copy">&copy; 2026 株式会社NJS. All Rights Reserved.</p>
+    </footer>
+
+    <!-- ===== 追従バー ===== -->
+    <div class="fixbar" id="fixbar">
+      <!-- TODO: href を TimeRex 予約URLに差し替え -->
+      <a href="#booking" class="cta-btn" data-cta="fixed">
+        <span class="lbl">無料診断を予約する<small>診断費用 0円 / オンライン可</small></span>
+        <span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg></span>
+      </a>
+    </div>
+
+  </div><!-- /.stage -->
+
+  <!-- GSAP (CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    (function () {
+      window.dataLayer = window.dataLayer || [];
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ---- ドロワー ---- */
+      var burger = document.getElementById('burger'),
+        drawer = document.getElementById('drawer'),
+        overlay = document.getElementById('overlay'),
+        closeBtn = document.getElementById('drawerClose');
+      function openDrawer() { drawer.classList.add('open'); overlay.classList.add('open'); burger.classList.add('open'); burger.setAttribute('aria-expanded', 'true'); drawer.setAttribute('aria-hidden', 'false'); }
+      function closeDrawer() { drawer.classList.remove('open'); overlay.classList.remove('open'); burger.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); drawer.setAttribute('aria-hidden', 'true'); }
+      burger.addEventListener('click', openDrawer);
+      overlay.addEventListener('click', closeDrawer);
+      closeBtn.addEventListener('click', closeDrawer);
+      drawer.querySelectorAll('nav a').forEach(function (a) { a.addEventListener('click', closeDrawer); });
+
+      /* ---- 追従バー（FVを過ぎたら表示） ---- */
+      var fixbar = document.getElementById('fixbar');
+      var fv = document.querySelector('.fv');
+      var fio = new IntersectionObserver(function (e) {
+        if (e[0].isIntersecting) { fixbar.classList.remove('show'); } else { fixbar.classList.add('show'); }
+      }, { threshold: 0 });
+      fio.observe(fv);
+
+      /* ---- CTA計測 ---- */
+      document.querySelectorAll('[data-cta]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          dataLayer.push({ event: 'cta_click', cta_position: btn.getAttribute('data-cta') });
+        });
+      });
+
+      /* ---- スクロール深度計測 ---- */
+      var depthHit = {};
+      function onScrollDepth() {
+        var h = document.documentElement,
+          p = (h.scrollTop || document.body.scrollTop) / ((h.scrollHeight || document.body.scrollHeight) - h.clientHeight) * 100;
+        [50, 100].forEach(function (d) {
+          if (p >= d - 0.5 && !depthHit[d]) { depthHit[d] = true; dataLayer.push({ event: 'scroll_depth', percent: d }); }
+        });
+      }
+      window.addEventListener('scroll', onScrollDepth, { passive: true });
+
+      /* ---- 事例 横スライダー：自動スクロール＋ドラッグ／スワイプ操作（GSAP非依存） ---- */
+      (function () {
+        var track = document.getElementById('caseTrack');
+        var vp = document.getElementById('caseViewport');
+        if (!track || !vp) return;
+        var count = track.children.length;
+        track.innerHTML += track.innerHTML;            // カードを複製してシームレスループ
+        track.querySelectorAll('img').forEach(function (img) { img.setAttribute('draggable', 'false'); });
+        vp.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+        var SPEED = 40;                                   // 自動スクロール速度(px/秒)
+        var x = 0, period = 0, rate = reduce ? 0 : 1;             // rate: 1=通常 / 0.25=ホバー中
+        var dragging = false, pending = false, moved = false, pid = null;
+        var startX = 0, startY = 0, lastX = 0, lastT = 0, vel = 0, inertia = 0, last = 0;
+
+        function measure() {
+          var c = track.children;
+          period = c[count].offsetLeft - c[0].offsetLeft;   // 1周分の幅（gap込み）
+        }
+        function wrap() {
+          if (period <= 0) return;
+          while (x <= -period) x += period;
+          while (x > 0) x -= period;
+        }
+        function render() { track.style.transform = 'translate3d(' + x + 'px,0,0)'; }
+        function tick(t) {
+          var dt = last ? Math.min((t - last) / 1000, 0.05) : 0; last = t;
+          if (!dragging) {
+            if (Math.abs(inertia) > 4) {                    // 慣性スクロール
+              x += inertia * dt;
+              inertia *= Math.pow(0.04, dt);
+            } else {
+              inertia = 0;
+              x -= SPEED * rate * dt;
+            }
+            wrap(); render();
+          }
+          requestAnimationFrame(tick);
+        }
+
+        vp.addEventListener('pointerdown', function (e) {
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          pending = true; moved = false; pid = e.pointerId;
+          startX = lastX = e.clientX; startY = e.clientY; lastT = performance.now(); vel = 0;
+          if (e.pointerType === 'mouse') { e.preventDefault(); beginDrag(e); }
+        });
+        vp.addEventListener('mousedown', function (e) { e.preventDefault(); });   // ドラッグ中のテキスト選択を防止
+        function beginDrag(e) {
+          dragging = true; pending = false; inertia = 0;
+          vp.classList.add('is-dragging');
+          try { if (!vp.hasPointerCapture(e.pointerId)) vp.setPointerCapture(e.pointerId); } catch (err) { }
+        }
+        vp.addEventListener('pointermove', function (e) {
+          if (e.pointerId !== pid) return;
+          if (pending) {                                  // タッチ：横方向の動きが優位ならドラッグ開始
+            var ax = Math.abs(e.clientX - startX), ay = Math.abs(e.clientY - startY);
+            if (ax > 6 && ax > ay) { beginDrag(e); } else if (ay > 6) { pending = false; return; } else return;
+          }
+          if (!dragging) return;
+          var now = performance.now(), dx = e.clientX - lastX, dt = Math.max(now - lastT, 1);
+          if (Math.abs(e.clientX - startX) > 4) moved = true;
+          x += dx; wrap(); render();
+          vel = vel * 0.6 + (dx / dt * 1000) * 0.4;                 // 速度(px/秒)を平滑化
+          lastX = e.clientX; lastT = now;
+        });
+        function endDrag(e) {
+          if (e.pointerId !== pid) return;
+          pending = false; pid = null;
+          if (!dragging) return;
+          dragging = false;
+          vp.classList.remove('is-dragging');
+          if (performance.now() - lastT > 80) vel = 0;         // 静止してから離した場合は慣性なし
+          inertia = Math.max(-2500, Math.min(2500, vel));
+        }
+        vp.addEventListener('pointerup', endDrag);
+        vp.addEventListener('pointercancel', endDrag);
+        vp.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+
+        // マウスホバー中は減速（既存仕様を維持）
+        var sec = track.closest('.cases');
+        sec.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !reduce) rate = 0.25; });
+        sec.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !reduce) rate = 1; });
+
+        measure(); render();
+        window.addEventListener('resize', function () { measure(); wrap(); render(); });
+        window.addEventListener('load', measure);
+        requestAnimationFrame(tick);
+      })();
+
+      // GSAP不使用（reduced-motion / CDN失敗）時は全reveal要素を表示したままにする
+      if (reduce || typeof gsap === 'undefined') {
+        document.querySelectorAll('.reveal').forEach(function (el) { el.style.opacity = 1; el.style.transform = 'none'; });
+        document.querySelectorAll('[data-count]').forEach(function (el) { el.textContent = el.getAttribute('data-count'); });
+        return;
+      }
+      gsap.registerPlugin(ScrollTrigger);
+
+      /* ---- 見出し・要素のフェードイン（once） ---- */
+      gsap.utils.toArray('.reveal').forEach(function (el) {
+        gsap.to(el, {
+          opacity: 1, y: 0, duration: .8, ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+        });
+      });
+
+      /* ---- 実績カウントアップ ---- */
+      gsap.utils.toArray('[data-count]').forEach(function (el) {
+        var end = parseFloat(el.getAttribute('data-count'));
+        var obj = { v: 0 };
+        ScrollTrigger.create({
+          trigger: el, start: 'top 85%', once: true, onEnter: function () {
+            gsap.to(obj, {
+              v: end, duration: 1.6, ease: 'power2.out', onUpdate: function () {
+                el.textContent = Math.round(obj.v);
+              }
+            });
+          }
+        });
+      });
+
+      /* ※ 事例スライダーは上部（GSAP非依存）で処理／実績ロゴ帯はCSSアニメーションで処理 */
+    })();
+  </script>
+
+  <!-- TimeRex 予約カレンダー 埋め込み -->
+  <script id="timerex_embed" src="https://asset.timerex.net/js/embed.js"></script>
+  <script>
+    if (typeof TimerexCalendar === 'function') { TimerexCalendar(); }
+    else { document.getElementById('timerex_embed').addEventListener('load', function () { TimerexCalendar(); }); }
+  </script>
+</body>
+
+</html>
