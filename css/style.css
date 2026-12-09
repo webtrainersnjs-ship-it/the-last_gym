@@ -29,7 +29,8 @@ body {
 }
 
 a:not([class]) {
-  text-decoration-skip-ink: auto;
+  -webkit-text-decoration-skip: ink;
+          text-decoration-skip-ink: auto;
 }
 
 img, picture {
@@ -41,7 +42,8 @@ img, picture {
 input, button, textarea, select {
   font: inherit;
   -webkit-appearance: none;
-  appearance: none;
+  -moz-appearance: none;
+       appearance: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -56,6 +58,7 @@ input, button, textarea, select {
 }
 html {
   -webkit-text-size-adjust: 100%;
+  font-size: 62.5%;
 }
 
 body {
@@ -214,7 +217,7 @@ button:focus-visible,
 }
 
 .side-nav__link {
-  font-size: 16px;
+  font-size: 1.6rem;
   letter-spacing: 1.6px;
   transition: color 0.3s ease;
 }
@@ -244,8 +247,6 @@ button:focus-visible,
   flex-direction: column;
   align-items: center;
   gap: 5px;
-  font-size: 16px;
-  white-space: nowrap;
 }
 .section-heading__en::after {
   content: "";
@@ -254,16 +255,20 @@ button:focus-visible,
   height: 2px;
   background-color: #b53f3c;
 }
+.section-heading__en {
+  font-size: 1.6rem;
+  white-space: nowrap;
+}
 .section-heading__en--wide::after {
   width: 64px;
 }
 
 .section-heading__ja {
-  font-size: 30px;
+  font-size: 3rem;
 }
 .section-heading__ja--about {
   max-width: 350px;
-  font-size: 24px;
+  font-size: 2.4rem;
   letter-spacing: 1.858px;
 }
 .section-heading__ja--point {
@@ -283,7 +288,7 @@ button:focus-visible,
   font-family: "Josefin Sans", "Zen Kaku Gothic New", sans-serif;
   font-weight: 600;
   line-height: 1;
-  font-size: 35px;
+  font-size: 3.5rem;
 }
 
 .cta-button {
@@ -292,7 +297,7 @@ button:focus-visible,
   align-items: center;
   min-height: 82px;
   padding: 12px 15px 12px 10px;
-  font-size: 20px;
+  font-size: 2rem;
   color: #fff;
   text-align: center;
   transition: opacity 0.3s ease;
@@ -335,10 +340,12 @@ button:focus-visible,
   overscroll-behavior-x: contain;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
-  width: 100%;
 }
 .scroll-table__scroller::-webkit-scrollbar {
   display: none;
+}
+.scroll-table__scroller {
+  width: 100%;
 }
 
 .scroll-table__bar {
@@ -443,11 +450,19 @@ button:focus-visible,
   color: #291312;
   background-color: #fff;
 }
+.campaign .wrapper-campaign {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  justify-content: space-between;
+  padding: 0 20px;
+}
 
 .campaign__title {
   width: 100%;
   padding: 10px;
-  font-size: 16px;
+  font-size: 1.6rem;
   line-height: 23px;
   color: #fff;
   text-align: center;
@@ -462,9 +477,7 @@ button:focus-visible,
 }
 
 .campaign__lead {
-  width: calc(100% - 40px);
-  max-width: 312.22px;
-  margin-inline: auto;
+  padding: 0 20px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -476,11 +489,12 @@ button:focus-visible,
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  font-size: 17px;
+  font-size: 1.7rem;
   font-weight: 700;
   line-height: 23.8px;
   color: #b53f3c;
   letter-spacing: 0.68px;
+  text-align: center;
 }
 
 .campaign__deadline-mark {
@@ -492,7 +506,7 @@ button:focus-visible,
   font-weight: 600;
   line-height: 1;
   margin-right: 3.7px;
-  font-size: 30px;
+  font-size: 3rem;
   line-height: 31px;
 }
 
@@ -501,7 +515,7 @@ button:focus-visible,
   flex-direction: column;
   gap: 5px;
   width: 100%;
-  font-size: 12px;
+  font-size: 1.2rem;
   line-height: 19.2px;
 }
 
@@ -512,9 +526,7 @@ button:focus-visible,
 }
 
 .campaign__list {
-  width: calc(100% - 80px);
-  max-width: 350px;
-  margin-inline: auto;
+  padding: 0 20px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -533,18 +545,15 @@ button:focus-visible,
 .campaign__item--gift {
   min-height: 45.59px;
 }
-.campaign__item--tall {
-  min-height: 68px;
-}
 
 .campaign__label {
-  font-size: 15px;
+  font-size: 1.5rem;
   font-weight: 700;
   line-height: 24px;
 }
 
 .campaign__label-sub {
-  font-size: 12px;
+  font-size: 1.2rem;
   line-height: 19.2px;
 }
 
@@ -556,7 +565,7 @@ button:focus-visible,
 
 .campaign__regular,
 .campaign__arrow {
-  font-size: 13px;
+  font-size: 1.3rem;
   line-height: 20.8px;
 }
 
@@ -567,7 +576,7 @@ button:focus-visible,
 .campaign__free {
   display: flex;
   align-items: center;
-  font-size: 14px;
+  font-size: 1.4rem;
   font-weight: 700;
   line-height: 22.4px;
   color: #b53f3c;
@@ -578,13 +587,13 @@ button:focus-visible,
   font-weight: 600;
   line-height: 1;
   margin-right: 1.7px;
-  font-size: 28px;
+  font-size: 2.8rem;
   line-height: 28px;
 }
 
 .campaign__gift {
   flex-shrink: 0;
-  font-size: 16px;
+  font-size: 1.6rem;
   font-weight: 700;
   line-height: 25.6px;
   color: #b53f3c;
@@ -592,9 +601,7 @@ button:focus-visible,
 }
 
 .campaign__perks {
-  width: calc(100% - 80px);
-  max-width: 350px;
-  margin-inline: auto;
+  padding: 0 20px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -609,7 +616,7 @@ button:focus-visible,
 
 .campaign__tag {
   padding: 3px 10.8px 3px 12px;
-  font-size: 12px;
+  font-size: 1.2rem;
   font-weight: 700;
   line-height: 19.2px;
   color: #fff;
@@ -618,7 +625,7 @@ button:focus-visible,
 }
 
 .campaign__perk-text {
-  font-size: 15px;
+  font-size: 1.5rem;
   font-weight: 700;
   line-height: 24px;
   letter-spacing: 0.9px;
@@ -634,18 +641,16 @@ button:focus-visible,
 }
 
 .campaign__perk-small {
-  font-size: 12px;
+  font-size: 1.2rem;
   font-weight: 500;
 }
 
 .campaign__terms {
-  width: calc(100% - 79.2px);
-  max-width: 350.79px;
-  margin-inline: auto;
+  padding: 0 20px;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  font-size: 12px;
+  font-size: 1.2rem;
   line-height: 21.6px;
   letter-spacing: 0.48px;
 }
@@ -665,8 +670,10 @@ button:focus-visible,
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 28.57% top;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: 28.57% top;
+     object-position: 28.57% top;
 }
 
 .about__content {
@@ -683,7 +690,7 @@ button:focus-visible,
 .about__text {
   max-width: 350px;
   padding-bottom: 28px;
-  font-size: 16px;
+  font-size: 1.6rem;
   line-height: 28px;
   text-align: center;
   letter-spacing: 1.858px;
@@ -707,7 +714,7 @@ button:focus-visible,
   align-items: center;
   min-height: 16.33px;
   padding-left: 26.33px;
-  font-size: 16px;
+  font-size: 1.6rem;
   letter-spacing: 0.817px;
 }
 .about__check::before, .about__check::after {
@@ -769,7 +776,7 @@ button:focus-visible,
 
 .about__message {
   max-width: 310px;
-  font-size: 16px;
+  font-size: 1.6rem;
   text-align: center;
   letter-spacing: 0.817px;
 }
@@ -789,8 +796,10 @@ button:focus-visible,
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center top;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: center top;
+     object-position: center top;
 }
 
 .cta__content {
@@ -811,7 +820,7 @@ button:focus-visible,
 }
 
 .cta__text {
-  font-size: 16px;
+  font-size: 1.6rem;
   color: #291312;
   text-align: center;
 }
@@ -840,7 +849,7 @@ button:focus-visible,
 }
 
 .worries__title {
-  font-size: 24px;
+  font-size: 2.4rem;
   text-align: center;
 }
 
@@ -860,7 +869,7 @@ button:focus-visible,
 
 .worries__answer {
   max-width: 350px;
-  font-size: 24px;
+  font-size: 2.4rem;
   text-align: center;
 }
 
@@ -868,7 +877,7 @@ button:focus-visible,
   font-family: "Josefin Sans", "Zen Kaku Gothic New", sans-serif;
   font-weight: 500;
   line-height: 1;
-  font-size: 30px;
+  font-size: 3rem;
   color: #b53f3c;
 }
 
@@ -910,7 +919,7 @@ button:focus-visible,
 }
 
 .worries__lead {
-  font-size: 24px;
+  font-size: 2.4rem;
   text-align: center;
 }
 
@@ -923,7 +932,7 @@ button:focus-visible,
   gap: 10px;
   align-items: center;
   padding: 20px 0;
-  font-size: 20px;
+  font-size: 2rem;
   text-align: center;
   background-color: #fff;
   border-radius: 20px;
@@ -934,7 +943,7 @@ button:focus-visible,
 }
 
 .worries__closing {
-  font-size: 24px;
+  font-size: 2.4rem;
   text-align: center;
 }
 
@@ -1014,7 +1023,7 @@ button:focus-visible,
   flex-direction: column;
   align-items: center;
   padding: 25px 0;
-  font-size: 24px;
+  font-size: 2.4rem;
   line-height: 36px;
   text-align: center;
   letter-spacing: 2.494px;
@@ -1066,9 +1075,6 @@ button:focus-visible,
   flex-direction: column;
   align-items: center;
   gap: 5px;
-  font-size: 16px;
-  line-height: 15.48px;
-  letter-spacing: 1.858px;
 }
 .recommend-item__label::after {
   content: "";
@@ -1077,9 +1083,14 @@ button:focus-visible,
   height: 2px;
   background-color: #b53f3c;
 }
+.recommend-item__label {
+  font-size: 1.6rem;
+  line-height: 15.48px;
+  letter-spacing: 1.858px;
+}
 
 .recommend-item__heading-text {
-  font-size: 24px;
+  font-size: 2.4rem;
   letter-spacing: 1.858px;
 }
 
@@ -1089,7 +1100,7 @@ button:focus-visible,
   gap: 10px;
   width: 100%;
   max-width: 350px;
-  font-size: 16px;
+  font-size: 1.6rem;
   line-height: 28px;
   text-align: center;
   letter-spacing: 1.858px;
@@ -1112,7 +1123,8 @@ button:focus-visible,
   max-width: 390px;
   height: auto;
   aspect-ratio: 390/273;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   border-radius: 10px;
 }
 
@@ -1161,12 +1173,12 @@ button:focus-visible,
 
 .point__num-label {
   margin-right: -36px;
-  font-size: 20px;
+  font-size: 2rem;
   letter-spacing: 1px;
 }
 
 .point__num-value {
-  font-size: 85px;
+  font-size: 8.5rem;
   color: rgba(181, 63, 60, 0.22);
 }
 
@@ -1174,7 +1186,7 @@ button:focus-visible,
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  font-size: 20px;
+  font-size: 2rem;
 }
 
 .point__title-line {
@@ -1226,7 +1238,7 @@ button:focus-visible,
 .point__caption {
   display: block;
   padding: 5px;
-  font-size: 20px;
+  font-size: 2rem;
   letter-spacing: 3.698px;
   background-color: #fff;
   box-shadow: 4px 4px 0 #000;
@@ -1246,7 +1258,7 @@ button:focus-visible,
 }
 
 .point__text {
-  font-size: 16px;
+  font-size: 1.6rem;
   line-height: 28px;
 }
 
@@ -1269,14 +1281,14 @@ button:focus-visible,
 }
 
 .compare__lead {
-  font-size: 20px;
+  font-size: 2rem;
   color: #000;
   text-align: center;
 }
 
 .compare-table {
   width: 841px;
-  font-size: 16px;
+  font-size: 1.6rem;
   font-weight: 400;
   color: #000;
   text-align: center;
@@ -1297,7 +1309,7 @@ button:focus-visible,
 .compare-table__head {
   height: 50px;
   padding: 6px 10px;
-  font-size: 18px;
+  font-size: 1.8rem;
   font-weight: 500;
   color: #fff;
   background-color: #8e7979;
@@ -1307,7 +1319,7 @@ button:focus-visible,
   font-weight: 400;
   line-height: 1;
   padding: 10px 10px 6px;
-  font-size: 20px;
+  font-size: 2rem;
   color: #291312;
   background-color: #f1e4e7;
 }
@@ -1321,7 +1333,7 @@ button:focus-visible,
 .compare-table__row-head {
   height: 63px;
   padding: 0 10px;
-  font-size: 16px;
+  font-size: 1.6rem;
   font-weight: 500;
   color: #291312;
   background-color: #fff;
@@ -1347,11 +1359,11 @@ button:focus-visible,
 }
 
 .compare-table__small {
-  font-size: 12px;
+  font-size: 1.2rem;
 }
 
 .compare-table__xsmall {
-  font-size: 10px;
+  font-size: 1rem;
 }
 .compare-table__xsmall--accent {
   color: #b53f3c;
@@ -1446,7 +1458,7 @@ button:focus-visible,
 }
 
 .lesson__title {
-  font-size: 20px;
+  font-size: 2rem;
   line-height: 25px;
   text-align: center;
 }
@@ -1457,7 +1469,8 @@ button:focus-visible,
   margin-inline: auto;
   height: auto;
   aspect-ratio: 390/273;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   border-radius: 10px;
 }
 
@@ -1499,15 +1512,17 @@ button:focus-visible,
   overscroll-behavior-x: contain;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
+}
+.lesson__track::-webkit-scrollbar {
+  display: none;
+}
+.lesson__track {
   display: flex;
   flex: 1;
   gap: 20px;
   min-width: 0;
   scroll-behavior: smooth;
   scroll-snap-type: x mandatory;
-}
-.lesson__track::-webkit-scrollbar {
-  display: none;
 }
 
 .lesson-card {
@@ -1527,12 +1542,12 @@ button:focus-visible,
   font-weight: 500;
   line-height: 1;
   margin-bottom: 10px;
-  font-size: 16px;
+  font-size: 1.6rem;
   color: #b53f3c;
 }
 
 .lesson-card__name {
-  font-size: 20px;
+  font-size: 2rem;
   color: #b53f3c;
   text-align: center;
 }
@@ -1550,7 +1565,7 @@ button:focus-visible,
 
 .lesson-card__text {
   width: 100%;
-  font-size: 16px;
+  font-size: 1.6rem;
   line-height: 25px;
 }
 
@@ -1571,13 +1586,15 @@ button:focus-visible,
   overscroll-behavior-x: contain;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
+}
+.area__slider::-webkit-scrollbar {
+  display: none;
+}
+.area__slider {
   scroll-behavior: smooth;
   display: flex;
   gap: 20px;
   scroll-snap-type: x mandatory;
-}
-.area__slider::-webkit-scrollbar {
-  display: none;
 }
 
 .area__slide {
@@ -1593,14 +1610,15 @@ button:focus-visible,
 }
 
 .area__image {
+  border-radius: 10px;
   width: 100%;
   height: auto;
-  aspect-ratio: 350/197;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 
 .area__caption {
-  font-size: 16px;
+  font-size: 1.6rem;
   line-height: 25px;
   color: #000;
   text-align: center;
@@ -1617,7 +1635,7 @@ button:focus-visible,
 }
 
 .price__note {
-  font-size: 16px;
+  font-size: 1.6rem;
 }
 
 .price-table {
@@ -1642,7 +1660,7 @@ button:focus-visible,
 
 .price-table__head {
   padding: 10px;
-  font-size: 16px;
+  font-size: 1.6rem;
   line-height: 25.6px;
   color: #fff;
   text-align: center;
@@ -1656,7 +1674,7 @@ button:focus-visible,
 
 .price-table__row-head {
   height: 95px;
-  font-size: 16px;
+  font-size: 1.6rem;
   text-align: center;
   background-color: #fff;
 }
@@ -1672,7 +1690,7 @@ button:focus-visible,
   display: block;
   width: 1em;
   margin-inline: auto;
-  font-size: 16px;
+  font-size: 1.6rem;
   line-height: 1.3;
   letter-spacing: 0;
   word-break: break-all;
@@ -1705,26 +1723,26 @@ button:focus-visible,
 
 .price-table__fee-label {
   margin-bottom: 10px;
-  font-size: 14px;
+  font-size: 1.4rem;
 }
 
 .price-table__fee {
-  font-size: 14px;
+  font-size: 1.4rem;
 }
 
 .price-table__fee-num {
   font-family: "Josefin Sans", "Zen Kaku Gothic New", sans-serif;
   font-weight: 600;
   line-height: 1;
-  font-size: 30px;
+  font-size: 3rem;
 }
 
 .price-table__fee-unit {
-  font-size: 24px;
+  font-size: 2.4rem;
 }
 
 .price-table__fee-sub {
-  font-size: 14px;
+  font-size: 1.4rem;
 }
 
 .price-table__fee-sub-num {
@@ -1737,22 +1755,22 @@ button:focus-visible,
   display: flex;
   flex-direction: column;
   gap: 7px;
-  font-size: 14px;
+  font-size: 1.4rem;
 }
 
 .price-table__list-small {
-  font-size: 11px;
+  font-size: 1.1rem;
 }
 
 .price-table__strong {
   margin-bottom: 1px;
-  font-size: 14px;
+  font-size: 1.4rem;
   line-height: 20.4px;
   letter-spacing: 0.72px;
 }
 
 .price-table__count {
-  font-size: 14px;
+  font-size: 1.4rem;
   font-weight: 500;
   line-height: 25.5px;
   letter-spacing: 0.9px;
@@ -1764,7 +1782,7 @@ button:focus-visible,
 
 .price-table__note {
   margin-top: 1px;
-  font-size: 12px;
+  font-size: 1.2rem;
   font-weight: 500;
   line-height: 20.4px;
 }
@@ -1776,13 +1794,13 @@ button:focus-visible,
 }
 
 .price-table__anytime {
-  font-size: 15px;
+  font-size: 1.5rem;
   line-height: 25.5px;
   letter-spacing: 0.9px;
 }
 
 .price-table__anytime-note {
-  font-size: 12px;
+  font-size: 1.2rem;
   font-weight: 500;
   line-height: 20.4px;
 }
@@ -1809,7 +1827,7 @@ button:focus-visible,
 }
 
 .access__name {
-  font-size: 24px;
+  font-size: 2.4rem;
   color: #b53f3c;
   text-align: center;
 }
@@ -1831,7 +1849,8 @@ button:focus-visible,
 .access__map-image {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   filter: grayscale(100%);
 }
 
@@ -1842,13 +1861,13 @@ button:focus-visible,
 }
 
 .access__term {
-  font-size: 24px;
+  font-size: 2.4rem;
   color: #b53f3c;
 }
 
 .access__desc {
   margin-top: 2px;
-  font-size: 20px;
+  font-size: 2rem;
 }
 .access__desc + .access__term {
   margin-top: 20px;
@@ -1879,7 +1898,7 @@ button:focus-visible,
 }
 
 .faq__group-title {
-  font-size: 20px;
+  font-size: 2rem;
   color: #000;
 }
 
@@ -1902,7 +1921,7 @@ button:focus-visible,
   align-items: center;
   width: 100%;
   padding: 20px 10px;
-  font-size: 16px;
+  font-size: 1.6rem;
   font-weight: 500;
   color: #b53f3c;
   text-align: left;
@@ -1926,7 +1945,7 @@ button:focus-visible,
   width: 40px;
   height: 40px;
   font-family: Futura, "Josefin Sans", sans-serif;
-  font-size: 20px;
+  font-size: 2rem;
   font-weight: 500;
   letter-spacing: 0;
   border-radius: 50%;
@@ -1985,7 +2004,7 @@ button:focus-visible,
   min-height: 0;
   padding: 0 10px;
   overflow: hidden;
-  font-size: 16px;
+  font-size: 1.6rem;
   color: #291312;
   letter-spacing: 3.2px;
 }
@@ -2086,4 +2105,4 @@ button:focus-visible,
   .faq__answer {
     transition: none;
   }
-}
+}/*# sourceMappingURL=style.css.map */

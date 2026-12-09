@@ -16,6 +16,7 @@
 // ==================================================
 html {
   -webkit-text-size-adjust: 100%;
+  font-size: 62.5%;
 }
 
 body {
@@ -413,6 +414,14 @@ button:focus-visible,
   padding-bottom: $space-30;
   color: $color-black;
   background-color: $color-white;
+  .wrapper-campaign{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    justify-content: space-between;
+    padding: 0 20px;
+  }
 }
 
 .campaign__title {
@@ -431,8 +440,7 @@ button:focus-visible,
 }
 
 .campaign__lead {
-  @include inner(312.22px);
-
+  padding: 0 20px;
   display: flex;
   flex-direction: column;
   gap: $space-10;
@@ -449,6 +457,7 @@ button:focus-visible,
   line-height: 23.8px;
   color: $color-main;
   letter-spacing: 0.68px;
+  text-align: center;
 }
 
 .campaign__deadline-mark {
@@ -479,8 +488,7 @@ button:focus-visible,
 }
 
 .campaign__list {
-  @include inner($content-narrow, $space-40);
-
+  padding: 0 20px;
   display: flex;
   flex-direction: column;
   gap: $space-10;
@@ -500,9 +508,9 @@ button:focus-visible,
     min-height: 45.59px;
   }
 
-  &--tall {
-    min-height: 68px;
-  }
+  // &--tall {
+  //   min-height: 68px;
+  // }
 }
 
 .campaign__label {
@@ -559,8 +567,7 @@ button:focus-visible,
 }
 
 .campaign__perks {
-  @include inner($content-narrow, $space-40);
-
+  padding: 0 20px;
   display: flex;
   flex-direction: column;
   gap: $space-10;
@@ -608,8 +615,7 @@ button:focus-visible,
 }
 
 .campaign__terms {
-  @include inner(350.79px, 39.6px);
-
+  padding: 0 20px;
   display: flex;
   flex-direction: column;
   gap: $space-10;
@@ -1574,9 +1580,9 @@ $worries-height: 816.5;
 }
 
 .area__image {
+  border-radius: 10px;
   width: 100%;
   height: auto;
-  aspect-ratio: 350 / 197;
   object-fit: cover;
 }
 
