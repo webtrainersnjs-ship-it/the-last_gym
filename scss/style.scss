@@ -371,6 +371,7 @@ button:focus-visible,
   height: 3px;
   background-color: $color-main;
   transform: translateY(-50%);
+  transition: background-color 0.3s ease;
 
   &::before,
   &::after {
@@ -380,6 +381,9 @@ button:focus-visible,
     width: 100%;
     height: 3px;
     background-color: $color-main;
+    transition:
+      top 0.3s ease,
+      transform 0.3s ease;
   }
 
   &::before {
@@ -388,6 +392,21 @@ button:focus-visible,
 
   &::after {
     top: 8.5px;
+  }
+
+  // メニューを開いている間は 3本線（≡）をバツ印（×）にする
+  .header__menu-button[aria-expanded="true"] & {
+    background-color: transparent;
+
+    &::before {
+      top: 0;
+      transform: rotate(45deg);
+    }
+
+    &::after {
+      top: 0;
+      transform: rotate(-45deg);
+    }
   }
 }
 
@@ -2112,6 +2131,15 @@ $worries-height: 816.5;
 
   .side-nav {
     transition: none;
+  }
+
+  .header__menu-line {
+    transition: none;
+
+    &::before,
+    &::after {
+      transition: none;
+    }
   }
 
   .worries-animation.is-ready {

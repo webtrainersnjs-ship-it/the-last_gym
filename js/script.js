@@ -9,10 +9,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const nav = document.getElementById('global-nav');
   const openButton = document.querySelector('.js-menu-open');
   const closeButton = document.querySelector('.js-menu-close');
+  const openButtonLabel = openButton ? openButton.querySelector('.header__menu-label') : null;
 
   const setMenu = (isOpen) => {
     nav.classList.toggle('is-open', isOpen);
+    // aria-expanded に合わせて CSS でアイコン（≡ / ×）を切り替える
     openButton.setAttribute('aria-expanded', String(isOpen));
+    if (openButtonLabel) {
+      openButtonLabel.textContent = isOpen ? 'メニューを閉じる' : 'メニューを開く';
+    }
     if (isOpen) {
       // 表示状態が反映されてからフォーカスを移す
       requestAnimationFrame(() => closeButton.focus());
@@ -20,7 +25,8 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   if (nav && openButton && closeButton) {
-    openButton.addEventListener('click', () => setMenu(true));
+    // 開いているときにもう一度押すと閉じる
+    openButton.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
     closeButton.addEventListener('click', () => {
       setMenu(false);
       openButton.focus();
