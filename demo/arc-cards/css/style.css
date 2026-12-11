@@ -1,0 +1,73 @@
+/*
+VOICE: 体育館の床と鉄の道具のように、硬くて静かなトーン。
+IDEA: トレーニング種目のカードを観覧車のように回し、最後の一枚が「最後のジム」の扉になる。
+PICTURE: 円弧の上を流れる白いカードと、全画面に広がる黒いカード。
+COLOUR and TYPE: コンクリートの灰色、白いカード、炭の黒、シグナルオレンジ。英字 Anton、本文 Noto Sans JP。
+LAYOUT: 導入 → 固定された円弧ステージ → 次のシーン → 仕組みの解説。
+*/
+:root{color-scheme:light;--concrete:#c8c3b9;--paper:#f7f5f1;--coal:#161616;--ink:#1d1d1b;--accent:#ff5a1f;--muted:#6b675f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--coal);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.en{font-family:Anton,"Arial Narrow",Impact,sans-serif;font-weight:400;letter-spacing:.02em}
+
+/* 導入 */
+.intro{min-height:100vh;background:var(--concrete);display:grid;place-content:center;text-align:center;padding:24px;gap:14px}
+.intro h1{margin:0;font-size:clamp(34px,6vw,52px);line-height:1.15;text-wrap:balance}
+.intro p{margin:0 auto;max-width:34em;color:#3d3a35}
+.hint{margin-top:28px;font-size:14px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:8px}
+.hint i{display:block;width:2px;height:44px;background:linear-gradient(var(--ink),transparent);animation:drip 1.6s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* 円弧ステージ */
+.c2{position:relative;height:100vh;overflow:hidden;background:var(--concrete)}
+.c2-bg{position:absolute;inset:0;pointer-events:none}
+.c2-bg span{position:absolute;left:50%;bottom:-8vh;transform:translateX(-50%);font-size:clamp(120px,26vw,380px);line-height:.8;color:rgba(255,255,255,.28);white-space:nowrap}
+.c2-head{position:absolute;left:max(5vw,16px);top:max(4vh,20px);z-index:2}
+.c2-head h2{margin:0;font-size:clamp(28px,3.4vw,40px);line-height:1.05}
+.c2-head p{margin:6px 0 0;font-size:14px;color:#3d3a35}
+.card{position:absolute;left:50%;top:50%;width:var(--cw);height:var(--ch);
+  --cw:clamp(200px,24vw,320px);--ch:calc(var(--cw)*1.38);
+  background:var(--paper);border-radius:16px;box-shadow:0 30px 60px -28px rgba(0,0,0,.45);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;overflow:hidden;will-change:transform}
+.card svg{width:calc(var(--cw)*.5);height:auto;flex:none}
+.card b{font-size:clamp(24px,2.6vw,34px);line-height:1;color:var(--ink)}
+.card small{font-size:13px;color:var(--muted)}
+.card.last{background:var(--coal);z-index:3}
+.card.last b{color:#fff;font-size:clamp(28px,3vw,40px)}
+.card.last small{color:#a7a39b}
+.inner{display:flex;flex-direction:column;align-items:center;gap:18px}
+.next{position:absolute;inset:0;z-index:4;display:grid;place-content:center;text-align:center;color:#fff;pointer-events:none;opacity:0;padding:24px}
+.next b{font-size:clamp(64px,14vw,200px);line-height:.9}
+.next b em{font-style:normal;color:var(--accent)}
+.next p{margin:18px 0 0;color:#bdb9b1}
+
+/* 段階表示 */
+.hud{position:fixed;right:max(2vw,12px);bottom:max(2vw,12px);z-index:10;background:rgba(22,22,22,.86);color:#eee;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.5;opacity:0;transition:opacity .3s;width:230px}
+.hud.on{opacity:1}
+.hud ol{margin:0;padding:0;list-style:none}
+.hud li{display:flex;gap:8px;align-items:center;color:#8d8a84}
+.hud li::before{content:"";width:8px;height:8px;border-radius:50%;background:#444;flex:none}
+.hud li.now{color:#fff}.hud li.now::before{background:var(--accent)}
+.hud .bar{height:3px;background:#333;border-radius:2px;margin-top:10px;overflow:hidden}
+.hud .bar i{display:block;height:100%;width:0;background:var(--accent)}
+@media (max-width:600px){.hud{width:184px;font-size:12px;padding:10px 12px}}
+
+/* 解説 */
+.explain{background:var(--coal);color:#e9e6e0;padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+.explain h2{font-size:clamp(28px,3.4vw,40px);line-height:1.15;margin:0 0 24px;color:#fff}
+.explain h3{font-size:18px;margin:36px 0 8px;color:#fff}
+.explain p,.explain li{color:#cfcbc4}
+.explain code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;background:#262626;padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:#0e0e0e;border:1px solid #2a2a2a;border-radius:10px;padding:16px;font:13px/1.6 ui-monospace,Menlo,monospace;color:#e6e2da}
+pre code{background:none;padding:0}
+.note{font-size:13px;color:#8d8a84;margin-top:40px}
+
+/* 動きを減らす設定のとき:カードを並べるだけ */
+@media (prefers-reduced-motion: reduce){
+  .hint i{animation:none}
+  .c2{height:auto;padding:140px 16px 64px;display:flex;flex-wrap:wrap;gap:20px;justify-content:center}
+  .card{position:relative;left:auto;top:auto}
+  .c2-bg,.next{display:none}
+}
