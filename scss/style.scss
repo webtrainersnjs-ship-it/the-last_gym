@@ -269,8 +269,8 @@ button {
     box-shadow: 0 2px 0 $color-white;
   }
 
-  // 白CTA（.cta--white）：通常料金（取り消し線）→ 0円 の比較（Figma: cta2）
-  &--white &__price {
+  // 通常料金（取り消し線）→ 0円 の比較（Figma: cta / cta2 共通。白CTAは円と▼の色のみ異なる）
+  &__price {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -278,11 +278,11 @@ button {
     margin-top: -1px; // 上の行との間隔 10px（グループの gap 11px から 1px 詰める）
   }
 
-  &--white &__price-list {
+  &__price-list {
     display: flex;
   }
 
-  &--white &__price-item {
+  &__price-item {
     // 取り消し線の中心位置（円の左上基準）
     --strike-x: 39px;
     --strike-y: 55px;
@@ -297,7 +297,7 @@ button {
     color: $color-text;
     text-align: center;
     white-space: nowrap;
-    background: url("../images/icons/cta-price-circle.svg") no-repeat center / 100% 100%;
+    background: url("../images/icons/cta-price-circle-line.svg") no-repeat center / 100% 100%;
 
     &:first-child {
       --strike-x: 41px;
@@ -325,20 +325,20 @@ button {
     }
   }
 
-  &--white &__price-label {
+  &__price-label {
     @include font($font-mincho, $fz-xs, 700, 26px);
   }
 
-  &--white &__price-item--wear &__price-label {
+  &__price-item--wear &__price-label {
     line-height: 13px;
   }
 
-  &--white &__price-value {
+  &__price-value {
     @include font($font-mincho, $fz-base, 500, 26px);
     text-decoration: none; // 取り消し線は ::after の斜線で表現（<s> で意味は保持）
   }
 
-  &--white &__price-total {
+  &__price-total {
     position: relative;
     margin-top: 9px;
     padding: 9px 0 0 $fz-xs; // 上：▼の高さ分／左：「円」の幅分ずらして「0」を▼の真下に
@@ -353,13 +353,22 @@ button {
       left: 50%;
       width: 12.12px;
       height: 10.5px;
-      background: url("../images/icons/cta-price-arrow.svg") no-repeat center / 100% 100%;
+      background: url("../images/icons/cta-price-arrow-dark.svg") no-repeat center / 100% 100%;
       transform: translateX(-50%) scaleY(-1);
     }
   }
 
-  &--white &__price-yen {
+  &__price-yen {
     font-size: $fz-xs;
+  }
+
+  // 白CTA：円は枠線なしの白、▼は白（Figma: cta2）
+  &--white &__price-item {
+    background-image: url("../images/icons/cta-price-circle.svg");
+  }
+
+  &--white &__price-total::before {
+    background-image: url("../images/icons/cta-price-arrow.svg");
   }
 }
 
