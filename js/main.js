@@ -8,14 +8,16 @@
  *  - ① 悩みカードを1枚ずつ表示
  *  - ② 最後のカードの left / top / width / height / 回転 をアニメーションさせ、
  *       カードの枠そのものを画面（中央カラム幅 × 画面の高さ）いっぱいまで広げる
- *       （scale ではなく枠を広げるので、カード内の文字の大きさは変わらない）
+ *       カード内の文字も同じ進行度・同じイージングで font-size を拡大し、枠と一体で大きくする
+ *       （文字の大きさはカードの幅に比例。最終的に左右 20px の余白に収まる大きさを上限にする）
  *       ほかのカードはフェードアウト
  *  - ③ 枠が画面いっぱいになったら、カードの内側で悩みの文字をフェードアウト
- *  - ④ カードは消さずにそのまま .solution の背景（枠）として残し、
+ *  - ④ カードは消さずにそのまま .solution の枠として残し、その上に .solution の背景（Figma どおり）をフェードイン。
+ *       上部のピンクはカードと同じ配色なので、カードの面がそのまま .solution の背景につながる。
  *       その内側に .solution（同じ DOM。複製しない）の見出し → 縦ライン → その他のコンテンツを順に表示
  *       カードの下端は .solution の下端まで伸ばすので、ピン解除後にスクロールしても
  *       .solution の中身がカードの枠からはみ出さない（伸びる部分は画面の外なので見えない）
- *     .solution は CSS で「拡大後のカードと同じ位置（画面の高さぶん上）」に重ね、背景を透過させてある。
+ *     .solution は CSS で「拡大後のカードと同じ位置（画面の高さぶん上）」に重ね、背景の不透明度を --solution-bg で制御。
  *     ピン解除後はそのまま通常スクロールで続きへ進む（位置ずれ・二重表示なし）
  *  - prefers-reduced-motion: reduce の場合はアニメーションせず、Figma どおりの静的レイアウト
  */
@@ -68,6 +70,21 @@
       };
     };
 
+    // カード内の文字の拡大後の font-size
+    //  - カードの幅の拡大率に比例させる（枠と文字が同じ比率で大きくなる）
+    //  - ただし最終状態で左右に side-padding（20px）の余白が残る大きさを上限にする
+    const textBaseSize = parseFloat(getComputedStyle(lastCardText).fontSize);
+    const cardBaseWidth = lastCard.offsetWidth;
+    const sidePadding = 20;
+    const expandedTextSize = () => {
+      const currentSize = parseFloat(getComputedStyle(lastCardText).fontSize);
+      const textWidthPerPx = lastCardText.offsetWidth / currentSize; // 1px あたりの文字幅（大きさに依存しない）
+      const frameWidth = expandedRect().width;
+      const byRatio = textBaseSize * (frameWidth / cardBaseWidth);
+      const byFit = (frameWidth - sidePadding * 2) / textWidthPerPx;
+      return Math.min(byRatio, byFit);
+    };
+
     // .solution 表示後のカードの高さ：.solution の下端まで（画面より短い場合は画面の高さ）。
     // カードの上端は .solution の上端より bleed ぶん上にあるので、その分を足す
     const frameHeight = () => Math.max(solution.offsetHeight + 1, viewportHeight() + 2);
@@ -81,6 +98,7 @@
     // ---------------------------------------------------------
     // .solution 自体は透過したまま表示しておき（背景はカードが受け持つ）、中身だけを隠しておく
     gsap.set(cards, { autoAlpha: 0, y: 48, scale: 0.86 });
+    gsap.set(solution, { '--solution-bg': 0 });
     gsap.set(solutionHead, { autoAlpha: 0, '--head-line': 0 });
     gsap.set(solutionItems, { autoAlpha: 0, y: 32 });
 
@@ -92,7 +110,7 @@
       scrollTrigger: {
         trigger: stage,
         start: 'bottom bottom',
-        end: () => `+=${Math.round(viewportHeight() * 5)}`,
+        end: () => `+=${Math.round(viewportHeight() * 5.3)}`,
         pin: root,
         scrub: 0.8,
         anticipatePin: 1,
@@ -126,16 +144,24 @@
           ease: 'power2.inOut',
         },
         'expand'
+      )
+      // カード内の文字も、枠と同じ時間・同じイージングで拡大（＝枠の拡大と同期）
+      .to(
+        lastCardText,
+        { fontSize: () => expandedTextSize(), duration: 1.6, ease: 'power2.inOut' },
+        'expand'
       );
 
-    // ③ 拡大したカードの内側で、悩みの文字をフェードアウト（カード自体は消さない）
-    tl.addLabel('switch', 'expand+=1.3')
+    // ③ 画面いっぱいに広がった状態で文字を少し見せてから、カードの内側でフェードアウト（カード自体は消さない）
+    tl.addLabel('switch', 'expand+=1.75')
       .to(lastCardText, { autoAlpha: 0, y: -16, duration: 0.5 }, 'switch');
 
     // ④ カードを .solution の枠として残したまま、その内側に .solution を展開
     //    カードの下端は画面の外で .solution の下端まで伸ばす（見えている枠は画面いっぱいのまま）
     tl.addLabel('reveal', 'switch+=0.4')
       .to(lastCard, { height: () => frameHeight(), duration: 0.8 }, 'reveal')
+      // .solution の背景（Figma：上部ピンク＋白い波形 / 白）をカードの上にフェードイン
+      .to(solution, { '--solution-bg': 1, duration: 0.7 }, 'reveal')
       .fromTo(solutionHead, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.7 }, 'reveal')
       .from(solutionHeading, { y: 32, duration: 0.7, ease: 'power2.out' }, 'reveal')
       .to(solutionHead, { '--head-line': 1, duration: 0.5, ease: 'power1.inOut' }, 'reveal+=0.5')

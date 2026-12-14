@@ -938,19 +938,20 @@ strong {
   z-index: 3;
   margin-top: calc(var(--stage-vh, 100vh) * -1);
   background-color: transparent;
+  background-image: linear-gradient(transparent 36.9rem, rgba(255, 255, 255, var(--solution-bg, 1)) 36.9rem);
 }
 .worries-solution.is-animated .solution__head-bg {
-  display: none;
+  opacity: var(--solution-bg, 1);
 }
 .worries-solution.is-animated .solution__head::after {
   transform-origin: center top;
   scale: 1 var(--head-line, 1);
 }
 .worries-solution.is-animated .solution__body {
-  background-color: transparent;
+  background-color: rgba(255, 255, 255, var(--solution-bg, 1));
 }
 .worries-solution.is-animated .solution__points::after {
-  content: none;
+  opacity: var(--solution-bg, 1);
 }
 .worries-solution.is-animated .worries-box__item {
   will-change: transform, opacity;
