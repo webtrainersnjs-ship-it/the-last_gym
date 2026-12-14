@@ -1,0 +1,1550 @@
+@charset "UTF-8";
+// =============================================================
+// smil様 LP  メインスタイル
+//   reset.scss     : 添付ファイル（内容変更なし）
+//   _variables.scss: 色・フォント・余白などの共通変数
+//   mixin.scss     : 共通 mixin / function
+// =============================================================
+@use "reset";
+@use "variables" as *;
+@use "mixin" as *;
+
+// =============================================================
+// Base
+// =============================================================
+html {
+  font-size: 62.5%; // 1rem = 10px
+}
+
+body {
+  font-family: $font-base;
+  @include font($fz-16);
+  color: $color-text;
+  background-color: $color-page-bg;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+strong {
+  font-weight: $font-weight-bold;
+}
+
+.u-en {
+  font-family: $font-en;
+}
+
+// =============================================================
+// Layout（3カラム）
+// =============================================================
+// 中央カラム：LP 本体（max-width は 430px のみ）
+.lp {
+  width: 100%;
+  max-width: $column-width;
+  margin: 0 auto;
+  overflow-x: clip;
+  background-color: $color-white;
+}
+
+// 左カラム：ロゴ（固定）
+.side-logo {
+  display: none;
+
+  @include mq(pc) {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: $z-side-column;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc((100% - #{$column-width}) / 2);
+    height: 100vh;
+    padding: 0 $space-side;
+  }
+}
+
+.side-logo__link {
+  display: block;
+  transition: opacity 0.3s;
+
+  &:hover {
+    opacity: 0.7;
+  }
+}
+
+.side-logo__image {
+  width: rem(188);
+  height: auto;
+}
+
+// 右カラム：ナビゲーション + CTA（固定）
+.side-menu {
+  display: none;
+
+  @include mq(pc) {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: $z-side-column;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: rem(40);
+    width: calc((100% - #{$column-width}) / 2);
+    height: 100vh;
+    padding: 0 $space-side;
+  }
+}
+
+.side-menu__list {
+  display: grid;
+  gap: rem(14);
+}
+
+.side-menu__link {
+  position: relative;
+  display: inline-block;
+  padding-left: rem(18);
+  @include font($fz-16);
+  letter-spacing: $letter-spacing-wide;
+  transition: color 0.3s;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: rem(6);
+    height: rem(6);
+    border-radius: 50%;
+    background-color: $color-primary;
+    translate: 0 -50%;
+  }
+
+  &:hover {
+    color: $color-primary;
+  }
+}
+
+.side-menu__cta {
+  width: 100%;
+}
+
+// =============================================================
+// CTA（キャンペーン / 3つのサポート / 入会の流れ / 右カラム）
+// =============================================================
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: rem(20);
+  width: 100%;
+}
+
+.cta__item {
+  width: min(#{rem(310)}, 100%);
+}
+
+.cta__button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: rem(55);
+  margin-top: rem(17);
+  border: 1px solid transparent;
+  border-radius: rem(12);
+  @include font($fz-20);
+  color: $color-white;
+  transition: opacity 0.3s;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: rem(25);
+    width: rem(6);
+    height: rem(10);
+    background: url("../img/cta-arrow-white.svg") no-repeat center / contain;
+    translate: 0 -50%;
+  }
+
+  &:hover {
+    opacity: 0.8;
+  }
+
+  &--white {
+    color: $color-primary;
+    background-color: $color-white;
+
+    &::after {
+      background-image: url("../img/cta-arrow-pink.svg");
+    }
+  }
+
+  &--primary {
+    border-color: $color-primary;
+    background-color: $color-primary;
+  }
+
+  &--line {
+    border-color: $color-line;
+    background-color: $color-line;
+    font-size: $fz-18;
+  }
+}
+
+.cta__balloon {
+  position: absolute;
+  top: rem(-17);
+  left: 50%;
+  width: rem(206);
+  height: rem(33);
+  padding-top: rem(3);
+  background: url("../img/cta-balloon-pink.svg") no-repeat center / 100% 100%;
+  @include font($fz-14);
+  color: $color-primary-dark;
+  text-align: center;
+  translate: -50% 0;
+
+  &--line {
+    color: $color-line-dark;
+    background-image: url("../img/cta-balloon-green.svg");
+  }
+}
+
+// =============================================================
+// FV
+// =============================================================
+.fv {
+  position: relative;
+  height: rem(665);
+  overflow: hidden;
+  background-color: $color-white;
+}
+
+.fv__wave-top {
+  @include deco(rem(334.94), rem(271.94), rem(-1.72), rem(-1.72));
+}
+
+.fv__wave-top-line {
+  @include deco(rem(335.8), rem(272.8), rem(-2.15), rem(-2.15));
+}
+
+.fv__wave-bottom {
+  @include deco(calc(100% + #{rem(4.3)}), rem(249.3), rem(417.85), rem(-2.15));
+}
+
+.fv__heading {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: rem(59.34) 0 0 rem(28.38);
+}
+
+.fv__catch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: rem(122);
+  padding-right: rem(6);
+  @include font(rem(23.208));
+  color: $color-primary;
+  white-space: nowrap;
+}
+
+.fv__catch-line {
+  line-height: normal; // reset.scss の line-height: 1 を Figma の「自動」に戻す
+}
+
+.fv__catch-cross {
+  width: rem(10.637);
+  height: rem(9.67);
+  margin: rem(7.7) 0 rem(3.74);
+}
+
+.fv__logo {
+  width: rem(93.54);
+  height: rem(62);
+  margin: rem(9.54) 0 0 rem(4.62);
+}
+
+.fv__title {
+  position: absolute;
+  top: rem(320.78);
+  left: rem(21.5);
+  z-index: 1;
+  @include font(rem(44.276));
+  white-space: nowrap;
+
+  @include mq(sp-s) {
+    font-size: rem(38);
+  }
+}
+
+.fv__lead {
+  position: absolute;
+  top: rem(448.92);
+  left: rem(25.8);
+  z-index: 1;
+  @include font(rem(16.335));
+}
+
+.fv__features {
+  position: absolute;
+  top: rem(555.99);
+  right: rem(25.8);
+  left: rem(25.8);
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+}
+
+.fv__feature {
+  width: rem(83.4957);
+  height: rem(83.4957);
+  padding-top: rem(17.22);
+  background: url("../img/fv-feature-circle.svg") no-repeat center / contain;
+  @include font(rem(21.5), $font-weight-medium, rem(24.493));
+  color: $color-primary;
+  text-align: center;
+
+  &--small {
+    padding-top: rem(18.75);
+    font-size: rem(17.673);
+  }
+
+  @include mq(sp-s) {
+    width: rem(74);
+    height: rem(74);
+    padding-top: rem(14);
+    font-size: rem(19);
+
+    &--small {
+      padding-top: rem(15);
+      font-size: rem(15.5);
+    }
+  }
+}
+
+// =============================================================
+// 3大キャンペーン
+// =============================================================
+.campaign {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: rem(20);
+  padding: rem(45) $space-side $space-section;
+  overflow: hidden;
+  background-color: $color-primary;
+}
+
+// Figma の装飾配置（Group 64）をそのまま再現
+.campaign__heading {
+  position: relative;
+  flex-shrink: 0;
+  width: rem(390.84);
+  height: rem(140.6);
+  font-weight: $font-weight-medium;
+  color: $color-white;
+
+  > * {
+    position: absolute;
+    line-height: normal;
+    white-space: nowrap;
+  }
+
+  @include mq(sp-s) {
+    margin: rem(-8) 0;
+    scale: 0.88;
+  }
+}
+
+.campaign__deco {
+  width: rem(24.01);
+  height: rem(52.76);
+  top: rem(65.88);
+
+  &--left {
+    left: 0;
+  }
+
+  &--right {
+    left: rem(366.83);
+    scale: -1 1;
+  }
+}
+
+.campaign__star {
+  rotate: 4.67deg;
+
+  &--l1,
+  &--l2 {
+    width: rem(11.459);
+    height: rem(11.459);
+  }
+
+  &--s1,
+  &--s2 {
+    width: rem(6.826);
+    height: rem(6.826);
+  }
+
+  &--l1 {
+    top: rem(55.2);
+    left: rem(336.59);
+  }
+
+  &--s1 {
+    top: rem(66.48);
+    left: rem(344.05);
+  }
+
+  &--l2 {
+    top: rem(3);
+    left: rem(122.68);
+  }
+
+  &--s2 {
+    top: rem(14.28);
+    left: rem(130.14);
+  }
+}
+
+.campaign__en {
+  top: rem(8.72);
+  left: rem(33.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: rem(99.04);
+  height: rem(41.67);
+  @include font-en;
+  font-size: rem(20.382);
+  rotate: -8.99deg;
+}
+
+.campaign__badge {
+  top: 0;
+  left: rem(158.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: rem(99.455);
+  height: rem(27.917);
+  border: rem(0.872) solid $color-pink-line;
+  border-radius: rem(52.344);
+  font-size: rem(15.992);
+}
+
+.campaign__catch {
+  top: rem(26.17);
+  left: rem(141.33);
+  font-size: rem(25.881);
+}
+
+.campaign__catch-line {
+  top: rem(49.58);
+  left: rem(131.72);
+  width: rem(152.688);
+  height: rem(31.47);
+  rotate: -1.52deg;
+}
+
+.campaign__title {
+  top: rem(50.6);
+  left: rem(29.66);
+  display: flex;
+  align-items: flex-start;
+}
+
+.campaign__title-num {
+  @include font-en;
+  font-size: rem(67.755);
+  line-height: normal;
+}
+
+.campaign__title-text {
+  margin-top: rem(19.19);
+  @include font(rem(41.876), $font-weight-bold);
+}
+
+.campaign__list {
+  width: 100%;
+  padding: 0 $space-side;
+  border-radius: rem(10);
+  background-color: $color-white;
+}
+
+.campaign__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: rem(5);
+  padding: rem(25) 0;
+  border-bottom: 1px solid $color-pink-border;
+  text-align: center;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+
+.campaign__label {
+  @include font($fz-24);
+}
+
+.campaign__benefit {
+  @include font($fz-50);
+  color: $color-primary;
+}
+
+.campaign__tag {
+  padding: rem(5) rem(40);
+  border-radius: rem(50);
+  background-color: $color-pink-badge;
+  @include font($fz-16);
+}
+
+// =============================================================
+// お悩み（.worries）
+// =============================================================
+.worries-solution {
+  position: relative;
+}
+
+.worries {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; // 女性画像を下端の曲線に合わせる
+  height: rem(797);
+}
+
+.worries__bg {
+  @include deco(calc(100% + #{rem(8)}), calc(100% + #{rem(10.15)}), rem(-2.15), rem(-4));
+}
+
+.worries__heading {
+  position: relative;
+  width: rem(257);
+  margin: 0 auto;
+}
+
+.worries__heading-image {
+  width: 100%;
+  height: auto;
+}
+
+.worries-box {
+  position: relative;
+  width: rem(362.31);
+  height: rem(336.31);
+  margin: rem(27.17) 0 0 calc(50% - #{rem(178)});
+}
+
+// 悩みカード（Figma: 120×120 の付箋を回転させて配置）
+.worries-box__item {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  --rotate: 0deg;
+  --card-alpha: #{$card-alpha};
+  width: rem(120);
+  height: rem(120);
+  rotate: var(--rotate);
+  @include worries-card-bg;
+
+  &--01 {
+    --rotate: -9.37deg;
+    top: rem(8.97);
+    left: rem(23.97);
+  }
+
+  &--02 {
+    --rotate: 14.84deg;
+    top: rem(146.37);
+    left: rem(13.37);
+  }
+
+  &--03 {
+    --rotate: -12.61deg;
+    top: rem(204.65);
+    left: rem(230.65);
+  }
+
+  &--04 {
+    top: rem(121);
+    left: rem(131);
+  }
+
+  &--05 {
+    --rotate: 4.8deg;
+    top: rem(38.81);
+    left: rem(233.81);
+  }
+}
+
+.worries-box__text {
+  @include font($fz-14);
+  text-align: center;
+  white-space: nowrap;
+
+  &--large {
+    font-size: $fz-16;
+  }
+}
+
+.worries__ladies {
+  position: relative;
+  width: rem(238);
+  height: rem(221);
+  margin: rem(-63.87) 0 0 calc(50% - #{rem(110)});
+  -webkit-mask-image: url("../img/worries-ladies-mask.svg");
+  mask-image: url("../img/worries-ladies-mask.svg");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: rem(-109) rem(3.569);
+  mask-position: rem(-109) rem(3.569);
+  -webkit-mask-size: rem(438) rem(231.5);
+  mask-size: rem(438) rem(231.5);
+}
+
+.worries__ladies-image {
+  @include img-cover;
+}
+
+// =============================================================
+// 解決（.solution）
+// =============================================================
+.solution {
+  position: relative;
+  z-index: 1;
+  margin-top: rem(-91.67); // Figma：お悩みセクション下端に重なる
+  background-color: $color-white;
+}
+
+.solution__head {
+  position: relative;
+  height: rem(373);
+  padding-top: rem(126);
+  text-align: center;
+
+  // 縦ライン（Line 3）
+  &::after {
+    content: "";
+    position: absolute;
+    top: rem(234);
+    left: 50%;
+    width: rem(4);
+    height: rem(103);
+    border-radius: rem(2);
+    background-color: $color-primary;
+    translate: -50% 0;
+  }
+}
+
+.solution__head-bg {
+  @include deco(calc(100% + #{rem(4.3)}), rem(376.79), rem(-2.15), rem(-2.15));
+}
+
+.solution__heading {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  strong {
+    color: $color-primary;
+  }
+}
+
+.solution__heading-sub {
+  @include font($fz-24);
+}
+
+.solution__heading-main {
+  @include font($fz-34);
+}
+
+.solution__body {
+  text-align: center;
+  background-color: $color-white;
+}
+
+.solution__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: rem(20);
+}
+
+.solution__title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: $font-weight-medium;
+}
+
+.solution__title-sub {
+  @include font($fz-24, $font-weight-medium, 1.562);
+}
+
+.solution__title-main {
+  @include font($fz-34, $font-weight-medium, 1.562);
+  color: $color-primary;
+}
+
+.solution__lead {
+  @include font($fz-20, $font-weight-medium, rem(39));
+}
+
+.solution__points {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: rem(30);
+  margin-top: rem(30);
+  padding: 0 $space-side rem(30 + 48.5);
+
+  // 下端の曲線（Rectangle 7）
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: rem(-8);
+    left: rem(-4);
+    width: calc(100% + #{rem(8)});
+    height: rem(56.5);
+    background: url("../img/solution-wave-bottom.svg") no-repeat center / 100% 100%;
+    pointer-events: none;
+  }
+}
+
+.solution__message {
+  position: relative;
+  z-index: 1;
+  margin-top: rem(56);
+  @include font($fz-20);
+
+  // 縦ライン（Line 5）
+  &::before {
+    content: "";
+    position: absolute;
+    top: rem(-92);
+    left: 50%;
+    width: rem(4);
+    height: rem(72);
+    border-radius: rem(2);
+    background-color: $color-primary;
+    translate: -50% 0;
+  }
+}
+
+.solution__message-main {
+  @include font($fz-34);
+  color: $color-primary;
+}
+
+// ポイント（point01〜03）
+.point {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+
+  &--02 {
+    align-items: flex-end;
+    text-align: right;
+  }
+}
+
+.point__num {
+  @include font-en;
+  @include font($fz-20, $font-weight-medium, rem(39));
+  color: $color-primary;
+}
+
+.point__title {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: rem(5);
+  font-weight: $font-weight-medium;
+
+  .point--02 & {
+    align-items: flex-end;
+  }
+}
+
+.point__title-line {
+  @include marker;
+  @include font($fz-20);
+  text-align: center;
+}
+
+.point__text {
+  position: relative;
+  z-index: 1;
+  width: calc(100% - #{rem(122)});
+  margin-top: rem(-19);
+  padding: rem(30) rem(20) rem(20) rem(10);
+  background-color: $color-white;
+  box-shadow: $box-shadow-point;
+  @include font($fz-16, $font-weight-medium, rem(29));
+
+  .point--02 & {
+    margin-top: rem(-15);
+    padding: rem(30) rem(10) rem(20) rem(20);
+  }
+}
+
+.point__figure {
+  position: absolute;
+  z-index: 3;
+  overflow: hidden;
+
+  .point--01 & {
+    top: rem(77);
+    right: 0;
+    width: rem(141);
+    height: rem(192);
+  }
+
+  .point--02 & {
+    top: rem(61);
+    left: 0;
+    width: rem(142);
+    height: rem(154);
+    scale: -1 1; // Figma：左右反転
+  }
+
+  .point--03 & {
+    top: rem(58);
+    right: 0;
+    width: rem(156);
+    height: rem(182);
+  }
+}
+
+.point__image {
+  @include img-cover(bottom);
+
+  // Figma のトリミング位置を再現
+  .point--02 & {
+    position: absolute;
+    top: -1.02%;
+    left: -3.69%;
+    width: 108.48%;
+    min-width: 108.48%;
+    height: 124.49%;
+  }
+
+  .point--03 & {
+    position: absolute;
+    top: -0.03%;
+    left: 0;
+    width: 100.79%;
+    min-width: 100.79%;
+    height: 108.54%;
+  }
+}
+
+// =============================================================
+// お悩み → 解決 スクロールアニメーション時のレイアウト
+//   JS（GSAP）で .is-animated を付与したときだけ適用
+//   --stage-vh：JS が算出したビューポート高さ（px）
+// =============================================================
+.worries-solution.is-animated {
+  // ピン留めするステージ：最低でも画面の高さを確保
+  .worries {
+    height: max(#{rem(797)}, var(--stage-vh, 100vh));
+  }
+
+  .worries__bg {
+    height: calc(100% + #{rem(10.15)});
+  }
+
+  // 拡大したカードの内側（＝画面）に .solution の先頭が重なる位置へ配置
+  .solution {
+    z-index: 3;
+    margin-top: calc(var(--stage-vh, 100vh) * -1);
+  }
+
+  .worries-box__item {
+    will-change: transform, opacity;
+  }
+}
+
+// =============================================================
+// Smil の 3つのサポート
+// =============================================================
+.support {
+  position: relative;
+  overflow: hidden;
+  padding: rem(160.5) $space-side rem(71.7);
+}
+
+.support__bg {
+  &--wave {
+    @include deco(calc(100% + #{rem(10)}), rem(1299.15), rem(664.81), rem(-4.93));
+  }
+
+  &--ellipse {
+    @include deco(calc(100% + #{rem(57.09)}), rem(579.59), rem(1076), rem(-44.98));
+  }
+
+  &--top {
+    @include deco(calc(100% + #{rem(8)}), rem(499.05), rem(-2.15), rem(-3.91));
+  }
+}
+
+.support__heading {
+  position: relative;
+  width: rem(351);
+  margin: 0 auto rem(46);
+}
+
+.support__heading-image {
+  width: 100%;
+  height: auto;
+}
+
+.support__list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: rem(125);
+  margin-bottom: rem(125);
+}
+
+.support__item {
+  display: flex;
+  align-items: center;
+}
+
+.support__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: rem(24);
+  flex-shrink: 0;
+
+  .support__item--01 & {
+    margin-right: rem(-97);
+  }
+
+  .support__item--02 & {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .support__item--03 & {
+    margin-right: rem(-82);
+  }
+}
+
+.support__num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: rem(40);
+  height: rem(40);
+  border: 1px solid $color-primary;
+  border-radius: 50%;
+  @include font-en;
+  @include font($fz-24);
+  color: $color-primary;
+
+  .support__item--02 & {
+    width: rem(39);
+    height: rem(39);
+  }
+}
+
+.support__lead {
+  @include font($fz-20, $font-weight-regular);
+}
+
+.support__title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: rem(12);
+  margin-top: rem(-12);
+  font-weight: $font-weight-medium;
+
+  .support__item--02 & {
+    align-items: flex-end;
+    gap: rem(10);
+  }
+}
+
+.support__title-line {
+  @include marker(0, rem(2));
+  @include font($fz-40, $font-weight-medium, rem(51));
+  white-space: nowrap;
+
+  &:nth-child(2) {
+    .support__item--01 & {
+      margin-left: rem(113);
+    }
+
+    .support__item--03 & {
+      margin-left: rem(18);
+    }
+  }
+}
+
+.support__en {
+  @include font-en;
+  @include font($fz-24);
+  color: $color-gray-en;
+}
+
+.support__image {
+  position: relative;
+  z-index: 1;
+  flex: 0 1 rem(210);
+  min-width: 0;
+  height: rem(271);
+  object-fit: cover;
+  background-color: $color-gray-image;
+
+  .support__item--02 & {
+    margin-right: rem(-145);
+  }
+}
+
+// =============================================================
+// Smil が選ばれる 4つの理由
+// =============================================================
+.reason {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: rem(30);
+  padding-bottom: $space-section;
+  background-color: $color-white;
+}
+
+.reason__heading {
+  width: rem(216);
+}
+
+.reason__heading-image {
+  width: 100%;
+  height: auto;
+}
+
+.reason__body {
+  position: relative;
+  width: 100%;
+  padding: rem(83) $space-side rem(30 + 153.5);
+}
+
+.reason__wave {
+  &--top {
+    @include deco(calc(100% + #{rem(8)}), rem(91), rem(-8), rem(-4));
+  }
+
+  &--bottom {
+    @include deco(calc(100% + #{rem(8)}), rem(161.5), auto, rem(-4));
+    bottom: rem(-8);
+  }
+}
+
+.reason__list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: rem(50);
+}
+
+.reason__item {
+  display: flex;
+  flex-direction: column;
+}
+
+.reason__num {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  margin-bottom: rem(-21);
+  @include font-en;
+  @include font($fz-30, $font-weight-medium, rem(66));
+  color: $color-primary-alpha;
+
+  .reason__item--reverse & {
+    align-self: flex-end;
+  }
+}
+
+.reason__num-large {
+  font-size: $fz-50;
+}
+
+.reason__image {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: rem(260);
+  object-fit: cover;
+  background-color: $color-gray-placeholder;
+}
+
+.reason__title {
+  margin-top: rem(15);
+  @include font($fz-24);
+  color: $color-primary;
+}
+
+.reason__text {
+  margin-top: rem(15);
+  @include font($fz-16, $font-weight-regular);
+}
+
+// =============================================================
+// Smil の施設紹介
+// =============================================================
+.area {
+  position: relative;
+  padding: rem(83) 0;
+  background-image: linear-gradient($color-pink-bg, $color-pink-bg);
+  background-repeat: no-repeat;
+  background-position: 0 rem(83);
+  background-size: 100% calc(100% - #{rem(166)});
+}
+
+.area__wave {
+  &--top {
+    @include deco(calc(100% + #{rem(8)}), rem(91), rem(-7), rem(-4));
+  }
+
+  &--bottom {
+    @include deco(calc(100% + #{rem(8)}), rem(91), auto, rem(-4));
+    bottom: rem(-1);
+    scale: 1 -1; // Figma：上下反転
+  }
+}
+
+.area__heading {
+  position: relative;
+  width: rem(190.53);
+  margin: 0 auto rem(20);
+}
+
+.area__heading-image {
+  width: 100%;
+  height: auto;
+}
+
+.area__list {
+  display: flex;
+  flex-direction: column;
+  gap: rem(50);
+  padding: 0 $space-side;
+}
+
+.area__item {
+  display: flex;
+  flex-direction: column;
+}
+
+.area__title {
+  @include font($fz-24);
+  text-align: center;
+}
+
+.area__en {
+  position: relative;
+  z-index: 2;
+  margin-top: rem(10);
+  @include font-en;
+  @include font($fz-24, $font-weight-medium, rem(32));
+  color: $color-primary;
+
+  .area__item--reverse & {
+    text-align: right;
+  }
+}
+
+.area__slider {
+  @include snap-slider(rem(28));
+  align-items: flex-start;
+  margin-top: rem(-32);
+}
+
+.area__image {
+  width: 100%;
+  height: rem(220);
+  object-fit: cover;
+  background-color: $color-gray-placeholder;
+
+  .area__slide--main & {
+    height: rem(260);
+  }
+}
+
+// =============================================================
+// 他社との違い
+// =============================================================
+.comparison {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: rem(20);
+  padding: $space-section $space-side;
+}
+
+.comparison__heading,
+.flow__heading,
+.faq__heading,
+.shop__heading {
+  @include section-title;
+}
+
+.comparison__heading-accent,
+.flow__heading-accent,
+.faq__heading-accent {
+  color: $color-primary;
+}
+
+.comparison__table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  overflow: hidden;
+  border-radius: rem(18) rem(18) 0 0;
+  background-color: $color-white;
+
+  th,
+  td {
+    padding: 0;
+    border-left: 1px solid $color-gray-table-line;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  // 1列目（項目名）
+  tr > :first-child {
+    width: 33.85%;
+    padding-left: rem(18);
+    border-left: 0;
+    @include font($fz-13);
+    text-align: left;
+  }
+
+  thead tr {
+    height: rem(58);
+    background-color: $color-gray-table;
+  }
+
+  thead th {
+    font-family: $font-noto;
+    @include font($fz-10, $font-weight-bold);
+  }
+
+  tbody tr {
+    height: rem(60);
+
+    &:nth-child(even) {
+      background-color: $color-gray-table;
+    }
+  }
+
+  tbody td {
+    font-family: $font-noto;
+    @include font(rem(17), $font-weight-bold);
+  }
+
+  tfoot tr {
+    height: rem(36);
+    background-color: $color-gray-table;
+  }
+
+  // smil 列
+  .comparison__smil {
+    border-right: 2px solid $color-primary;
+    border-left: 2px solid $color-primary;
+    color: $color-primary;
+    background-color: $color-pink-bg;
+  }
+
+  thead .comparison__smil {
+    border-top: 2px solid $color-primary;
+    font-size: $fz-20;
+    color: $color-white;
+    background-color: $color-primary;
+  }
+
+  tfoot .comparison__smil {
+    border-bottom: 2px solid $color-primary;
+  }
+
+  // smil 列の右隣は太線と重ねる
+  .comparison__smil + * {
+    border-left: 0;
+  }
+}
+
+.comparison__note {
+  width: 100%;
+  @include font($fz-10, $font-weight-regular);
+}
+
+// =============================================================
+// 入会の流れ
+// =============================================================
+.flow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: rem(20);
+  padding: $space-section $space-side;
+}
+
+.flow__slider {
+  @include snap-slider(rem(45));
+  width: rem(240);
+}
+
+.flow__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: rem(20);
+  height: rem(375);
+  padding: rem(30) 0;
+  border-radius: rem(130);
+  background-color: $color-pink-bg;
+
+  &--qa {
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+    border-radius: rem(160);
+    background-color: $color-primary;
+  }
+}
+
+.flow__num {
+  @include font-en;
+  @include font($fz-50, $font-weight-medium, rem(46));
+  color: $color-primary;
+}
+
+.flow__title {
+  @include font($fz-20);
+  letter-spacing: $letter-spacing-wide;
+  text-align: center;
+}
+
+.flow__image {
+  height: auto;
+
+  .flow__item:nth-child(1) & {
+    width: rem(108);
+  }
+
+  .flow__item:nth-child(2) & {
+    width: rem(94.63);
+  }
+
+  .flow__item:nth-child(3) & {
+    width: rem(93);
+  }
+
+  .flow__item:nth-child(4) & {
+    width: rem(144.9);
+  }
+}
+
+// Q&A カード（Frame 88）
+.flow__qa {
+  @include absolute-fill;
+  @include font-en;
+  color: $color-pink-bg;
+
+  > span {
+    position: absolute;
+    white-space: nowrap;
+  }
+}
+
+.flow__qa-q {
+  top: rem(9);
+  left: rem(-26);
+  @include font(rem(152.408), $font-weight-medium, rem(140.215));
+}
+
+.flow__qa-and {
+  top: rem(157);
+  left: rem(100);
+  @include font(rem(67.188), $font-weight-medium, rem(61.813));
+}
+
+.flow__qa-a {
+  top: rem(219);
+  left: rem(115);
+  @include font(rem(168.068), $font-weight-medium, rem(154.622));
+}
+
+.flow__qa-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $color-white;
+
+  &--01 {
+    top: rem(309);
+    left: rem(26);
+    width: rem(68.05);
+    height: rem(65.7);
+    @include font(rem(53.391), $font-weight-medium, rem(49.12));
+    rotate: 20.42deg;
+  }
+
+  &--02 {
+    top: rem(164);
+    left: rem(-45);
+    width: rem(100.26);
+    height: rem(100.49);
+    @include font(rem(73.407), $font-weight-medium, rem(67.534));
+    rotate: -46.5deg;
+  }
+
+  &--03 {
+    top: rem(3);
+    left: rem(153);
+    width: rem(42);
+    height: rem(40.38);
+    @include font(rem(32.175), $font-weight-medium, rem(29.601));
+    rotate: 22.61deg;
+  }
+
+  &--04 {
+    top: rem(147);
+    left: rem(195);
+    width: rem(69.15);
+    height: rem(67);
+    @include font(rem(53.391), $font-weight-medium, rem(49.12));
+    rotate: 22.77deg;
+  }
+}
+
+// =============================================================
+// よくある質問
+// =============================================================
+.faq {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: rem(30);
+  padding: $space-section $space-side;
+}
+
+.faq__list {
+  display: flex;
+  flex-direction: column;
+  gap: rem(50);
+  width: 100%;
+}
+
+.faq__question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: rem(48); // Figma 52px。ブラウザの字幅差で折り返さないよう調整
+  padding: 0 rem(10) rem(10);
+  border-bottom: 1px solid $color-text;
+  @include font($fz-20);
+  letter-spacing: $letter-spacing-wide;
+  list-style: none;
+  cursor: pointer;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::after {
+    content: "";
+    flex-shrink: 0;
+    width: rem(19);
+    height: rem(19);
+    background: url("../img/faq-icon-plus.svg") no-repeat center / contain;
+  }
+}
+
+.faq__answer {
+  margin-top: rem(15);
+  padding: rem(20) rem(10);
+  border-radius: rem(10);
+  background-color: $color-pink-bg;
+  @include font($fz-16);
+  letter-spacing: $letter-spacing-wide;
+}
+
+// =============================================================
+// 店舗紹介
+// =============================================================
+.shop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: rem(30);
+  padding: $space-section $space-side;
+  background-color: $color-gray-shop;
+}
+
+.shop__heading {
+  width: 100%;
+}
+
+.shop__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: rem(20);
+  width: 100%;
+  padding: rem(20);
+  border-radius: rem(10);
+  background-color: $color-white;
+}
+
+.shop__name {
+  @include font-en;
+  @include font($fz-24);
+  letter-spacing: $letter-spacing-wide;
+  text-align: center;
+}
+
+.shop__info {
+  display: grid;
+  grid-template-columns: rem(123) 1fr;
+  row-gap: rem(20);
+  width: 100%;
+  @include font($fz-20);
+  letter-spacing: $letter-spacing-wide;
+
+  > * {
+    line-height: normal;
+  }
+}

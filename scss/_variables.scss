@@ -1,0 +1,81 @@
+@charset "UTF-8";
+// =============================================================
+// 共通変数（色・フォント・文字サイズ・余白・レイアウト）
+// 値は Figma「smil様 LP / wire（node 95:2）」から採用
+// =============================================================
+
+// -------------------------------------------------------------
+// Color
+// -------------------------------------------------------------
+$color-primary: #ae526d; // メインのピンク（見出し・強調・ボタン）
+$color-primary-dark: #913f5b; // 吹き出しテキスト（ピンク）
+$color-primary-alpha: rgba(174, 82, 109, 0.7); // reason 番号
+$color-text: #4d4d4d; // 本文
+$color-white: #fff;
+
+$color-pink-bg: #fff6f8; // マーカー・施設紹介背景・比較表 smil 列
+$color-pink-badge: #f7e8ed; // キャンペーン「先行入会限定」
+$color-pink-border: #eedae1; // キャンペーン区切り線
+$color-pink-line: #f6dce3; // キャンペーン装飾線・バッジ枠
+$color-page-bg: #fff6f8; // PC 時の左右カラム背景（Figma 未定義のため確認事項）
+
+$color-line: #21b572; // LINE ボタン
+$color-line-dark: #165f3c; // 吹き出しテキスト（グリーン）
+
+$color-gray-image: #cecece; // 3つのサポートの画像枠
+$color-gray-placeholder: #d9d9d9; // 選ばれる理由・施設紹介の画像枠
+$color-gray-en: #dbdbdb; // 3つのサポート 英字ラベル
+$color-gray-table: #f2f2f2; // 比較表 ストライプ
+$color-gray-table-line: #d0d0d0; // 比較表 縦罫線
+$color-gray-shop: #f0f0f0; // 店舗紹介 背景
+
+// 悩みカード（Figma: linear-gradient 255.76deg / 不透明度 0.84）
+$card-gradient-angle: 255.76deg;
+$card-color-from: 253, 242, 243;
+$card-color-to: 243, 212, 221;
+$card-alpha: 0.84;
+$card-shadow: 2px 2px 7px rgba(0, 0, 0, 0.25);
+$box-shadow-point: 2px 2px 8px rgba(0, 0, 0, 0.25);
+
+// -------------------------------------------------------------
+// Font
+// -------------------------------------------------------------
+$font-base: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
+// Figma 指定は Futura（Medium）。Web フォントとして読めない環境向けに Jost を代替として指定
+$font-en: "Futura", "Jost", $font-base;
+$font-noto: "Noto Sans JP", $font-base;
+
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-bold: 700;
+
+// font-size（1rem = 10px）
+$fz-10: 1rem;
+$fz-13: 1.3rem;
+$fz-14: 1.4rem;
+$fz-16: 1.6rem;
+$fz-18: 1.8rem;
+$fz-20: 2rem;
+$fz-24: 2.4rem;
+$fz-30: 3rem;
+$fz-34: 3.4rem;
+$fz-40: 4rem;
+$fz-50: 5rem;
+
+$letter-spacing-wide: 0.07em; // 30px → 2.1px / 20px → 1.4px / 16px → 1.12px
+
+// -------------------------------------------------------------
+// Layout / Spacing
+// -------------------------------------------------------------
+$column-width: 430px; // 中央カラム最大幅（max-width はこの値のみで使用）
+$space-side: 2rem; // 中央カラム左右余白（padding: 0 20px）
+$space-section: 5rem; // セクション上下余白（50px）
+$z-side-column: 100;
+
+// -------------------------------------------------------------
+// Breakpoint
+// -------------------------------------------------------------
+$breakpoints: (
+  "pc": "(min-width: 1024px)", // 左右の固定カラムを表示
+  "sp-s": "not all and (min-width: 400px)", // 幅 399px 以下の小さいスマートフォン
+);

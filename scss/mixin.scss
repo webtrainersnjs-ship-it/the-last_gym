@@ -1,0 +1,107 @@
+@charset "UTF-8";
+// =============================================================
+// 共通 mixin / function
+// =============================================================
+@use "sass:math";
+@use "sass:map";
+@use "variables" as *;
+
+// px 値 → rem（1rem = 10px）
+@function rem($px) {
+  @return math.div($px, 10) * 1rem;
+}
+
+// メディアクエリ
+@mixin mq($key) {
+  @media #{map.get($breakpoints, $key)} {
+    @content;
+  }
+}
+
+// 文字設定（サイズ・ウェイト・行間）
+@mixin font($size, $weight: $font-weight-medium, $line-height: normal) {
+  font-size: $size;
+  font-weight: $weight;
+  line-height: $line-height;
+}
+
+// 英字（Futura）
+@mixin font-en {
+  font-family: $font-en;
+  font-weight: $font-weight-medium;
+}
+
+// セクション見出し（他社との違い / 入会の流れ / よくある質問 / 店舗紹介）
+@mixin section-title {
+  @include font($fz-30);
+  letter-spacing: $letter-spacing-wide;
+  text-align: center;
+  color: $color-text;
+}
+
+// 薄ピンクのマーカー見出し
+@mixin marker($padding-block: rem(5), $padding-inline: rem(20)) {
+  display: inline-block;
+  padding: $padding-block $padding-inline;
+  background-color: $color-pink-bg;
+}
+
+// 中央カラム内の左右余白
+@mixin side-padding {
+  padding-right: $space-side;
+  padding-left: $space-side;
+}
+
+// 親いっぱいに広げる
+@mixin absolute-fill {
+  position: absolute;
+  inset: 0;
+}
+
+// 画像を枠いっぱいにトリミング
+@mixin img-cover($position: center) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: $position;
+}
+
+// 装飾 SVG（ドロップシャドウ分の余白を含むため実寸で配置する）
+@mixin deco($width, $height, $top: auto, $left: auto) {
+  position: absolute;
+  top: $top;
+  left: $left;
+  width: $width;
+  min-width: $width; // reset.scss の img { max-width: 100% } で縮まないようにする
+  height: $height;
+  pointer-events: none;
+}
+
+// 横スクロールのスライダー（スクロールスナップ）
+@mixin snap-slider($gap) {
+  display: flex;
+  gap: $gap;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  > * {
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+  }
+}
+
+// 悩みカードの背景（不透明度は CSS 変数でアニメーション可能にする）
+@mixin worries-card-bg {
+  background-image: linear-gradient(
+    $card-gradient-angle,
+    rgba(#{$card-color-from}, var(--card-alpha, #{$card-alpha})) 34.194%,
+    rgba(#{$card-color-to}, var(--card-alpha, #{$card-alpha})) 85.203%
+  );
+  box-shadow: $card-shadow;
+}

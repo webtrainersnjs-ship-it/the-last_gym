@@ -1,0 +1,13 @@
+{
+  "name": "smil-lp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "smil様 LP（HTML / SCSS / GSAP ScrollTrigger）",
+  "scripts": {
+    "build": "sass --no-source-map scss/style.scss css/style.css",
+    "watch": "sass --no-source-map --watch scss/style.scss css/style.css"
+  },
+  "devDependencies": {
+    "sass": "^1.83.0"
+  }
+}

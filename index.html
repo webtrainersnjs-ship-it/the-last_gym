@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smil｜女性専用24時間ジム</title>
+  <meta name="description" content="キレイも健康も。わたしのペースで。女性専用×24時間ジム Smil。忙しい毎日に、続けられる場所を。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500&family=Noto+Sans+JP:wght@700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 左カラム：ロゴ（固定） -->
+  <header class="side-logo">
+    <a class="side-logo__link" href="#top">
+      <img class="side-logo__image" src="img/logo.svg" alt="BEAUTY+ Smil 24 WOMEN'S FITNESS" width="94" height="62">
+    </a>
+  </header>
+
+  <!-- 中央カラム：LP メインコンテンツ -->
+  <main class="lp" id="top">
+
+    <!-- FV -->
+    <section class="fv">
+      <img class="fv__wave-top" src="img/fv-wave-top.svg" alt="" width="335" height="272">
+      <img class="fv__wave-top-line" src="img/fv-wave-top-line.svg" alt="" width="336" height="273">
+      <img class="fv__wave-bottom" src="img/fv-wave-bottom.svg" alt="" width="434" height="249">
+      <h1 class="fv__heading">
+        <span class="fv__catch">
+          <span class="fv__catch-line">女性専用</span>
+          <img class="fv__catch-cross" src="img/fv-cross.svg" alt="×" width="11" height="10">
+          <span class="fv__catch-line"><span class="u-en">24</span>時間ジム</span>
+        </span>
+        <img class="fv__logo" src="img/logo.svg" alt="BEAUTY+ Smil 24 WOMEN'S FITNESS" width="94" height="62">
+      </h1>
+      <p class="fv__title">キレイも健康も。<br>わたしのペースで</p>
+      <p class="fv__lead">忙しい毎日に、続けられる場所を。</p>
+      <ul class="fv__features">
+        <li class="fv__feature">女性<br>専用</li>
+        <li class="fv__feature"><span class="u-en">24</span><br>時間</li>
+        <li class="fv__feature">美容<br>機器</li>
+        <li class="fv__feature fv__feature--small">サポート<br>付き</li>
+      </ul>
+    </section>
+
+    <!-- 3大キャンペーン -->
+    <section class="campaign" id="campaign">
+      <h2 class="campaign__heading">
+        <img class="campaign__deco campaign__deco--left" src="img/campaign-deco-left.svg" alt="" width="24" height="53">
+        <img class="campaign__deco campaign__deco--right" src="img/campaign-deco-right.svg" alt="" width="24" height="53">
+        <img class="campaign__star campaign__star--l1" src="img/campaign-star-l.svg" alt="" width="11" height="11">
+        <img class="campaign__star campaign__star--s1" src="img/campaign-star-s.svg" alt="" width="7" height="7">
+        <img class="campaign__star campaign__star--l2" src="img/campaign-star-l.svg" alt="" width="11" height="11">
+        <img class="campaign__star campaign__star--s2" src="img/campaign-star-s.svg" alt="" width="7" height="7">
+        <span class="campaign__en">Campaign</span>
+        <span class="campaign__badge">事前入会で</span>
+        <span class="campaign__catch">今だけお得</span>
+        <img class="campaign__catch-line" src="img/campaign-balloon-line.svg" alt="" width="153" height="31">
+        <span class="campaign__title"><span class="campaign__title-num">3</span><span class="campaign__title-text">大キャンペーン</span></span>
+      </h2>
+      <ul class="campaign__list">
+        <li class="campaign__item">
+          <p class="campaign__label">月会費</p>
+          <p class="campaign__benefit">永年割引</p>
+          <p class="campaign__tag">先行入会限定</p>
+        </li>
+        <li class="campaign__item">
+          <p class="campaign__label">月会費</p>
+          <p class="campaign__benefit">永年割引</p>
+          <p class="campaign__tag">先行入会限定</p>
+        </li>
+        <li class="campaign__item">
+          <p class="campaign__label">月会費</p>
+          <p class="campaign__benefit">永年割引</p>
+          <p class="campaign__tag">先行入会限定</p>
+        </li>
+      </ul>
+      <ul class="cta">
+        <li class="cta__item">
+          <a class="cta__button cta__button--white" href="#">
+            <span class="cta__balloon">オープン前だけの<span class="u-en">3</span>大特典</span>先行入会をチェック
+          </a>
+        </li>
+        <li class="cta__item">
+          <a class="cta__button cta__button--line" href="#">
+            <span class="cta__balloon cta__balloon--line">オープン前だけの<span class="u-en">3</span>大特典</span><span class="u-en">LINE</span>で最新情報を受け取る
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!--
+      お悩み〜解決（スクロールアニメーション）
+      .worries がピン留めされるステージ。最後の悩みカードが画面いっぱいに広がり、
+      その内側に .solution（同じ DOM）がフェードインして、そのまま通常スクロールへつながる。
+    -->
+    <div class="worries-solution js-worries-solution">
+
+      <section class="worries" id="worries">
+        <img class="worries__bg" src="img/worries-bg.svg" alt="" width="438" height="807">
+        <h2 class="worries__heading">
+          <img class="worries__heading-image" src="img/worries-title.svg" alt="こんなお悩みありませんか？" width="257" height="101">
+        </h2>
+        <ul class="worries-box js-worries-box">
+          <li class="worries-box__item worries-box__item--01 js-worries-card">
+            <p class="worries-box__text worries-box__text--large"><strong>男性</strong>の<strong>視線</strong>が<br>気になる</p>
+          </li>
+          <li class="worries-box__item worries-box__item--02 js-worries-card">
+            <p class="worries-box__text"><strong>運動が苦手</strong>で<br><strong>やり方</strong>が<br>わからない</p>
+          </li>
+          <li class="worries-box__item worries-box__item--03 js-worries-card">
+            <p class="worries-box__text">運動だけでなく<br><strong>美容</strong>も整えたい</p>
+          </li>
+          <li class="worries-box__item worries-box__item--04 js-worries-card">
+            <p class="worries-box__text">一人だと<br><strong>続けられるか不安</strong></p>
+          </li>
+          <li class="worries-box__item worries-box__item--05 js-worries-card">
+            <p class="worries-box__text worries-box__text--large"><strong>仕事</strong>や<strong>家事</strong>で<br>営業時間に<br>間に合わない</p>
+          </li>
+        </ul>
+        <figure class="worries__ladies">
+          <img class="worries__ladies-image" src="img/worries-ladies.png" alt="悩んでいる女性" width="238" height="221">
+        </figure>
+      </section>
+
+      <section class="solution js-solution" id="solution">
+        <div class="solution__head">
+          <img class="solution__head-bg" src="img/solution-head-bg.svg" alt="" width="434" height="377">
+          <h2 class="solution__heading js-solution-heading">
+            <span class="solution__heading-sub"><span class="u-en">Smil</span>なら</span>
+            <span class="solution__heading-main">まとめて<strong>解消</strong>できます!</span>
+          </h2>
+        </div>
+
+        <div class="solution__body">
+          <div class="solution__intro">
+            <h3 class="solution__title">
+              <span class="solution__title-sub">そんなあなたにこそ</span>
+              <span class="solution__title-main"><span class="u-en">Smil</span>という選択肢を。</span>
+            </h3>
+            <p class="solution__lead">忙しい毎日の中でも<br>自分のことを<br>後回しにしないでほしい。</p>
+          </div>
+
+          <ul class="solution__points">
+            <li class="point point--01">
+              <p class="point__num">point01</p>
+              <h4 class="point__title">
+                <span class="point__title-line">周りの目を気にせず</span>
+                <span class="point__title-line">過ごせる</span>
+              </h4>
+              <p class="point__text">男性の目を気にすることなく、自分のペースでトレーニング。<br>女性専用だから、初めての方も安心して通えます。</p>
+              <figure class="point__figure">
+                <img class="point__image" src="img/solution-point01.png" alt="タオルを肩にかけダンベルを持つ女性" width="141" height="192">
+              </figure>
+            </li>
+            <li class="point point--02">
+              <p class="point__num">point02</p>
+              <h4 class="point__title">
+                <span class="point__title-line">わからないことは</span>
+                <span class="point__title-line">いつでも相談</span>
+              </h4>
+              <p class="point__text">マシンの使い方も丁寧にサポート。初めての方も安心です。</p>
+              <figure class="point__figure">
+                <img class="point__image" src="img/solution-point02.png" alt="トレーナーと一緒にダンベルを持ち上げる女性" width="142" height="154">
+              </figure>
+            </li>
+            <li class="point point--03">
+              <p class="point__num">point03</p>
+              <h4 class="point__title">
+                <span class="point__title-line">自分のペースで</span>
+                <span class="point__title-line">向き合える</span>
+              </h4>
+              <p class="point__text">24時間だからその日の気分や体調に合わせて、自分らしく運動を楽しめます。</p>
+              <figure class="point__figure">
+                <img class="point__image" src="img/solution-point03.png" alt="タオルを首にかけた女性" width="156" height="182">
+              </figure>
+            </li>
+          </ul>
+
+          <p class="solution__message">その日の自分に合わせて使える場所が、<br><span class="solution__message-main"><span class="u-en">Smil</span>です。</span></p>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Smil の 3つのサポート -->
+    <section class="support" id="support">
+      <img class="support__bg support__bg--wave" src="img/support-bg-wave.svg" alt="" width="440" height="1299">
+      <img class="support__bg support__bg--ellipse" src="img/support-bg-ellipse.svg" alt="" width="487" height="580">
+      <img class="support__bg support__bg--top" src="img/support-bg-top.svg" alt="" width="438" height="499">
+      <h2 class="support__heading">
+        <img class="support__heading-image" src="img/support-title.svg" alt="月1回15分から選べる！ Smilの3つのサポート" width="351" height="134">
+      </h2>
+      <ul class="support__list">
+        <li class="support__item support__item--01">
+          <div class="support__content">
+            <p class="support__num">01</p>
+            <p class="support__lead">動きやフォームを<br>その場で確認できる</p>
+            <h3 class="support__title">
+              <span class="support__title-line">トレーニング</span>
+              <span class="support__title-line">サポート</span>
+            </h3>
+            <p class="support__en">TRAINING<br>SUPPORT</p>
+          </div>
+          <img class="support__image" src="img/support-01.jpg" alt="" width="210" height="271">
+        </li>
+        <li class="support__item support__item--02">
+          <img class="support__image" src="img/support-02.jpg" alt="" width="210" height="271">
+          <div class="support__content">
+            <p class="support__num">02</p>
+            <p class="support__lead">初めて使うマシンの<br>動かし方や設定方法がわかる</p>
+            <h3 class="support__title">
+              <span class="support__title-line">マシンの</span>
+              <span class="support__title-line">使い方レクチャー</span>
+            </h3>
+            <p class="support__en">MACHINE<br>GUIDANCE</p>
+          </div>
+        </li>
+        <li class="support__item support__item--03">
+          <div class="support__content">
+            <p class="support__num">03</p>
+            <p class="support__lead">目的に合わせて<br>個別にサポート</p>
+            <h3 class="support__title">
+              <span class="support__title-line">パーソナル</span>
+              <span class="support__title-line">トレーニング</span>
+            </h3>
+            <p class="support__en">PERSONAL<br>TRAINING</p>
+          </div>
+          <img class="support__image" src="img/support-03.jpg" alt="" width="210" height="271">
+        </li>
+      </ul>
+      <ul class="cta">
+        <li class="cta__item">
+          <a class="cta__button cta__button--primary" href="#">
+            <span class="cta__balloon">オープン前だけの<span class="u-en">3</span>大特典</span>先行入会をチェック
+          </a>
+        </li>
+        <li class="cta__item">
+          <a class="cta__button cta__button--line" href="#">
+            <span class="cta__balloon cta__balloon--line">オープン前だけの<span class="u-en">3</span>大特典</span><span class="u-en">LINE</span>で最新情報を受け取る
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Smil が選ばれる 4つの理由 -->
+    <section class="reason" id="reason">
+      <h2 class="reason__heading">
+        <img class="reason__heading-image" src="img/reason-title.svg" alt="BEAUTY+ Smilが選ばれる4つの理由" width="216" height="122">
+      </h2>
+      <div class="reason__body">
+        <img class="reason__wave reason__wave--top" src="img/reason-wave-top.svg" alt="" width="438" height="91">
+        <ol class="reason__list">
+          <li class="reason__item">
+            <p class="reason__num">reason<span class="reason__num-large">01</span></p>
+            <img class="reason__image" src="img/reason-01.jpg" alt="" width="390" height="260">
+            <h3 class="reason__title">女性専用だから<br>視線を気にせず集中</h3>
+            <p class="reason__text">女性専用だから、男性の視線を気にせず、<br>自分のペースでトレーニングに集中できます。</p>
+          </li>
+          <li class="reason__item reason__item--reverse">
+            <p class="reason__num">reason<span class="reason__num-large">02</span></p>
+            <img class="reason__image" src="img/reason-02.jpg" alt="" width="390" height="260">
+            <h3 class="reason__title"><span class="u-en">24</span>時間だから<br>予定に合わせて通える</h3>
+            <p class="reason__text">仕事前も、家事が落ち着いた夜も。<br>営業時間を気にせず、空いた時間に運動できます。</p>
+          </li>
+          <li class="reason__item">
+            <p class="reason__num">reason<span class="reason__num-large">03</span></p>
+            <img class="reason__image" src="img/reason-03.jpg" alt="" width="390" height="260">
+            <h3 class="reason__title">月<span class="u-en">1</span>回<span class="u-en">15</span>分<br>視線を気にせず集中</h3>
+            <p class="reason__text">会員の方は毎月15分、トレーニングサポート・パーソナルレッスン・マシンの使い方のご案内から、希望のサポートを選べます。初めての方も、迷わず運動を始められます。</p>
+          </li>
+          <li class="reason__item reason__item--reverse">
+            <p class="reason__num">reason<span class="reason__num-large">04</span></p>
+            <img class="reason__image" src="img/reason-04.jpg" alt="" width="390" height="260">
+            <h3 class="reason__title">トレーニングと美容を<br>ひとつの場所で</h3>
+            <p class="reason__text">トレーニングの後は、そのまま美容ケアへ。<br>運動も美容も一か所で楽しめるから、通い分ける手間や費用を抑えられます。</p>
+          </li>
+        </ol>
+        <img class="reason__wave reason__wave--bottom" src="img/reason-wave-bottom.svg" alt="" width="438" height="162">
+      </div>
+    </section>
+
+    <!-- Smil の施設紹介 -->
+    <section class="area" id="area">
+      <img class="area__wave area__wave--top" src="img/area-wave-top.svg" alt="" width="438" height="91">
+      <h2 class="area__heading">
+        <img class="area__heading-image" src="img/area-title.svg" alt="Smilの施設紹介" width="191" height="84">
+      </h2>
+      <ul class="area__list">
+        <li class="area__item">
+          <h3 class="area__title">トレーニングエリア</h3>
+          <p class="area__en">TRAINING<br>AREA</p>
+          <ul class="area__slider">
+            <li class="area__slide area__slide--main"><img class="area__image" src="img/area-training-01.jpg" alt="" width="390" height="260"></li>
+            <li class="area__slide"><img class="area__image" src="img/area-training-02.jpg" alt="" width="390" height="220"></li>
+            <li class="area__slide"><img class="area__image" src="img/area-training-03.jpg" alt="" width="390" height="220"></li>
+          </ul>
+        </li>
+        <li class="area__item area__item--reverse">
+          <h3 class="area__title">美容機器エリア</h3>
+          <p class="area__en">BEAUTY<br>CARE</p>
+          <ul class="area__slider">
+            <li class="area__slide area__slide--main"><img class="area__image" src="img/area-beauty-01.jpg" alt="" width="390" height="260"></li>
+            <li class="area__slide"><img class="area__image" src="img/area-beauty-02.jpg" alt="" width="390" height="220"></li>
+            <li class="area__slide"><img class="area__image" src="img/area-beauty-03.jpg" alt="" width="390" height="220"></li>
+          </ul>
+        </li>
+        <li class="area__item">
+          <h3 class="area__title">サポート・パーソナル</h3>
+          <p class="area__en">SAPORT<br>PERSONAL</p>
+          <ul class="area__slider">
+            <li class="area__slide area__slide--main"><img class="area__image" src="img/area-support-01.jpg" alt="" width="390" height="260"></li>
+            <li class="area__slide"><img class="area__image" src="img/area-support-02.jpg" alt="" width="390" height="220"></li>
+            <li class="area__slide"><img class="area__image" src="img/area-support-03.jpg" alt="" width="390" height="220"></li>
+          </ul>
+        </li>
+      </ul>
+      <img class="area__wave area__wave--bottom" src="img/area-wave-bottom.svg" alt="" width="438" height="91">
+    </section>
+
+    <!-- 他社との違い -->
+    <section class="comparison" id="comparison">
+      <h2 class="comparison__heading">他社との<span class="comparison__heading-accent">違い</span></h2>
+      <table class="comparison__table">
+        <thead>
+          <tr>
+            <td class="comparison__blank"></td>
+            <th class="comparison__smil" scope="col">smil</th>
+            <th scope="col">一般24H</th>
+            <th scope="col">パーソナル</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">女性専用</th>
+            <td class="comparison__smil">●</td>
+            <td>△</td>
+            <td>△</td>
+          </tr>
+          <tr>
+            <th scope="row">24時間</th>
+            <td class="comparison__smil">●</td>
+            <td>●</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <th scope="row">月1サポート</th>
+            <td class="comparison__smil">●</td>
+            <td>—</td>
+            <td>●</td>
+          </tr>
+          <tr>
+            <th scope="row">美容機器</th>
+            <td class="comparison__smil">●</td>
+            <td>△</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <th scope="row">自分のペース</th>
+            <td class="comparison__smil">●</td>
+            <td>●</td>
+            <td>△</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td></td>
+            <td class="comparison__smil"></td>
+            <td></td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+      <p class="comparison__note">※一般的なサービスとの比較イメージです。<br>内容は店舗により異なります。</p>
+    </section>
+
+    <!-- 入会の流れ -->
+    <section class="flow" id="flow">
+      <h2 class="flow__heading">入会の<span class="flow__heading-accent">流れ</span></h2>
+      <ol class="flow__slider">
+        <li class="flow__item">
+          <p class="flow__num">01</p>
+          <h3 class="flow__title">最新情報を確認</h3>
+          <img class="flow__image" src="img/flow-01.svg" alt="" width="108" height="180">
+        </li>
+        <li class="flow__item">
+          <p class="flow__num">02</p>
+          <h3 class="flow__title">スマホでカンタン<br>事前入会</h3>
+          <img class="flow__image" src="img/flow-02.svg" alt="" width="94" height="171">
+        </li>
+        <li class="flow__item">
+          <p class="flow__num">03</p>
+          <h3 class="flow__title">オープン案内を<br>受け取る</h3>
+          <img class="flow__image" src="img/flow-03.svg" alt="" width="93" height="170">
+        </li>
+        <li class="flow__item">
+          <p class="flow__num">04</p>
+          <h3 class="flow__title">利用開始</h3>
+          <img class="flow__image" src="img/flow-04.svg" alt="" width="145" height="172">
+        </li>
+        <li class="flow__item flow__item--qa">
+          <a class="flow__qa" href="#faq">
+            <span class="flow__qa-q">Q</span><span class="flow__qa-and">&amp;</span><span class="flow__qa-a">A</span>
+            <span class="flow__qa-mark flow__qa-mark--01" aria-hidden="true">？</span>
+            <span class="flow__qa-mark flow__qa-mark--02" aria-hidden="true">？</span>
+            <span class="flow__qa-mark flow__qa-mark--03" aria-hidden="true">？</span>
+            <span class="flow__qa-mark flow__qa-mark--04" aria-hidden="true">？</span>
+          </a>
+        </li>
+      </ol>
+      <ul class="cta">
+        <li class="cta__item">
+          <a class="cta__button cta__button--primary" href="#">
+            <span class="cta__balloon">オープン前だけの<span class="u-en">3</span>大特典</span>先行入会をチェック
+          </a>
+        </li>
+        <li class="cta__item">
+          <a class="cta__button cta__button--line" href="#">
+            <span class="cta__balloon cta__balloon--line">オープン前だけの<span class="u-en">3</span>大特典</span><span class="u-en">LINE</span>で最新情報を受け取る
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- よくある質問 -->
+    <section class="faq" id="faq">
+      <h2 class="faq__heading">よくある<span class="faq__heading-accent">質問</span></h2>
+      <ul class="faq__list">
+        <li class="faq__item">
+          <details class="faq__details" open>
+            <summary class="faq__question">運動初心者でも大丈夫ですか？</summary>
+            <p class="faq__answer">はい。月1回15分のサポートから始められます。</p>
+          </details>
+        </li>
+        <li class="faq__item">
+          <details class="faq__details" open>
+            <summary class="faq__question">どんなサポートを選べますか？</summary>
+            <p class="faq__answer">補助・パーソナル・方法レクチャーから選択予定です。</p>
+          </details>
+        </li>
+        <li class="faq__item">
+          <details class="faq__details" open>
+            <summary class="faq__question">スタッフ常駐とセキュリティは？</summary>
+            <p class="faq__answer">現在調整中。確定後に掲載します。</p>
+          </details>
+        </li>
+        <li class="faq__item">
+          <details class="faq__details" open>
+            <summary class="faq__question">シャワーや駐車場はありますか？</summary>
+            <p class="faq__answer">現在確認中。設備情報と合わせて公開します。</p>
+          </details>
+        </li>
+        <li class="faq__item">
+          <details class="faq__details" open>
+            <summary class="faq__question">入会はどこからできますか？</summary>
+            <p class="faq__answer"><span class="u-en">Hacomono</span>から手続きできる予定です。</p>
+          </details>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 店舗紹介 -->
+    <section class="shop" id="shop">
+      <h2 class="shop__heading">店舗紹介</h2>
+      <article class="shop__card">
+        <h3 class="shop__name">Smil</h3>
+        <dl class="shop__info">
+          <dt class="shop__term">住所</dt>
+          <dd class="shop__desc">京都府内</dd>
+          <dt class="shop__term">営業時間</dt>
+          <dd class="shop__desc"><span class="u-en">24</span>時間営業</dd>
+        </dl>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- 右カラム：ナビゲーション・CTA（固定） -->
+  <aside class="side-menu">
+    <nav class="side-menu__nav" aria-label="ページ内メニュー">
+      <ul class="side-menu__list">
+        <li class="side-menu__item"><a class="side-menu__link" href="#campaign">3大キャンペーン</a></li>
+        <li class="side-menu__item"><a class="side-menu__link" href="#worries">こんなお悩み</a></li>
+        <li class="side-menu__item"><a class="side-menu__link" href="#support">3つのサポート</a></li>
+        <li class="side-menu__item"><a class="side-menu__link" href="#reason">選ばれる4つの理由</a></li>
+        <li class="side-menu__item"><a class="side-menu__link" href="#area">施設紹介</a></li>
+        <li class="side-menu__item"><a class="side-menu__link" href="#comparison">他社との違い</a></li>
+        <li class="side-menu__item"><a class="side-menu__link" href="#flow">入会の流れ</a></li>
+        <li class="side-menu__item"><a class="side-menu__link" href="#faq">よくある質問</a></li>
+        <li class="side-menu__item"><a class="side-menu__link" href="#shop">店舗紹介</a></li>
+      </ul>
+    </nav>
+    <ul class="cta side-menu__cta">
+      <li class="cta__item">
+        <a class="cta__button cta__button--primary" href="#">
+          <span class="cta__balloon">オープン前だけの<span class="u-en">3</span>大特典</span>先行入会をチェック
+        </a>
+      </li>
+      <li class="cta__item">
+        <a class="cta__button cta__button--line" href="#">
+          <span class="cta__balloon cta__balloon--line">オープン前だけの<span class="u-en">3</span>大特典</span><span class="u-en">LINE</span>で最新情報を受け取る
+        </a>
+      </li>
+    </ul>
+  </aside>
+
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
