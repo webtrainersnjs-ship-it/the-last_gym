@@ -308,6 +308,91 @@ button {
 .cta--white .cta-button--pink {
   box-shadow: 0 2px 0 #fff;
 }
+.cta--white .cta__price {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 266px;
+  margin-top: -1px;
+}
+.cta--white .cta__price-list {
+  display: flex;
+}
+.cta--white .cta__price-item {
+  --strike-x: 39px;
+  --strike-y: 55px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 82px;
+  height: 82px;
+  padding-top: 16px;
+  color: #4c4948;
+  text-align: center;
+  white-space: nowrap;
+  background: url("../images/icons/cta-price-circle.svg") no-repeat center/100% 100%;
+}
+.cta--white .cta__price-item:first-child {
+  --strike-x: 41px;
+}
+.cta--white .cta__price-item--wear {
+  --strike-y: 62px;
+  margin-left: 12px;
+}
+.cta--white .cta__price-item--protein {
+  margin-left: 8px;
+}
+.cta--white .cta__price-item::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--strike-y) - 0.5px);
+  left: calc(var(--strike-x) - 28.86px);
+  width: 57.72px;
+  height: 1px;
+  background: url("../images/icons/cta-price-strike.svg") no-repeat center/100% 100%;
+  transform: rotate(14.04deg);
+}
+.cta--white .cta__price-label {
+  font-family: "Shippori Mincho", serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 26px;
+}
+.cta--white .cta__price-item--wear .cta__price-label {
+  line-height: 13px;
+}
+.cta--white .cta__price-value {
+  font-family: "Shippori Mincho", serif;
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: 26px;
+  text-decoration: none;
+}
+.cta--white .cta__price-total {
+  position: relative;
+  margin-top: 9px;
+  padding: 9px 0 0 1.2rem;
+  font-family: "Shippori Mincho", serif;
+  font-size: 4rem;
+  font-weight: 500;
+  line-height: normal;
+  color: #e8c287;
+}
+.cta--white .cta__price-total::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 12.12px;
+  height: 10.5px;
+  background: url("../images/icons/cta-price-arrow.svg") no-repeat center/100% 100%;
+  transform: translateX(-50%) scaleY(-1);
+}
+.cta--white .cta__price-yen {
+  font-size: 1.2rem;
+}
 
 .cta-button {
   position: relative;

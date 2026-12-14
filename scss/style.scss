@@ -268,6 +268,99 @@ button {
   &--white .cta-button--pink {
     box-shadow: 0 2px 0 $color-white;
   }
+
+  // 白CTA（.cta--white）：通常料金（取り消し線）→ 0円 の比較（Figma: cta2）
+  &--white &__price {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 266px;
+    margin-top: -1px; // 上の行との間隔 10px（グループの gap 11px から 1px 詰める）
+  }
+
+  &--white &__price-list {
+    display: flex;
+  }
+
+  &--white &__price-item {
+    // 取り消し線の中心位置（円の左上基準）
+    --strike-x: 39px;
+    --strike-y: 55px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    width: 82px;
+    height: 82px;
+    padding-top: 16px;
+    color: $color-text;
+    text-align: center;
+    white-space: nowrap;
+    background: url("../images/icons/cta-price-circle.svg") no-repeat center / 100% 100%;
+
+    &:first-child {
+      --strike-x: 41px;
+    }
+
+    // 円の間隔（Figma：1→2 は 12px、2→3 は 8px）
+    &--wear {
+      --strike-y: 62px;
+      margin-left: 12px;
+    }
+
+    &--protein {
+      margin-left: 8px;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: calc(var(--strike-y) - 0.5px);
+      left: calc(var(--strike-x) - 28.86px);
+      width: 57.72px;
+      height: 1px;
+      background: url("../images/icons/cta-price-strike.svg") no-repeat center / 100% 100%;
+      transform: rotate(14.04deg);
+    }
+  }
+
+  &--white &__price-label {
+    @include font($font-mincho, $fz-xs, 700, 26px);
+  }
+
+  &--white &__price-item--wear &__price-label {
+    line-height: 13px;
+  }
+
+  &--white &__price-value {
+    @include font($font-mincho, $fz-base, 500, 26px);
+    text-decoration: none; // 取り消し線は ::after の斜線で表現（<s> で意味は保持）
+  }
+
+  &--white &__price-total {
+    position: relative;
+    margin-top: 9px;
+    padding: 9px 0 0 $fz-xs; // 上：▼の高さ分／左：「円」の幅分ずらして「0」を▼の真下に
+    @include font($font-mincho, 4rem, 500);
+    color: $color-gold;
+
+    // ▼
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 12.12px;
+      height: 10.5px;
+      background: url("../images/icons/cta-price-arrow.svg") no-repeat center / 100% 100%;
+      transform: translateX(-50%) scaleY(-1);
+    }
+  }
+
+  &--white &__price-yen {
+    font-size: $fz-xs;
+  }
 }
 
 .cta-button {
