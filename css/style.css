@@ -937,6 +937,20 @@ strong {
 .worries-solution.is-animated .solution {
   z-index: 3;
   margin-top: calc(var(--stage-vh, 100vh) * -1);
+  background-color: transparent;
+}
+.worries-solution.is-animated .solution__head-bg {
+  display: none;
+}
+.worries-solution.is-animated .solution__head::after {
+  transform-origin: center top;
+  scale: 1 var(--head-line, 1);
+}
+.worries-solution.is-animated .solution__body {
+  background-color: transparent;
+}
+.worries-solution.is-animated .solution__points::after {
+  content: none;
 }
 .worries-solution.is-animated .worries-box__item {
   will-change: transform, opacity;

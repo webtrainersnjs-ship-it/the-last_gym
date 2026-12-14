@@ -1,17 +1,22 @@
 /**
  * smil様 LP
- * お悩みカード → 最後のカードが画面いっぱいに拡大 → カードの内側に .solution が現れる
+ * お悩みカード → 最後のカードが画面いっぱいに拡大 → そのカードの内側に .solution が展開される
  *
- * 仕組み（参考デモ「円弧アニメーション」の考え方を応用）
+ * 仕組み（参考デモ「円弧アニメーション」の ②〜④ の考え方を応用）
  *  - GSAP + ScrollTrigger。1本の Timeline を scrub でスクロール量と連動させる
  *  - .worries-solution 全体を pin し、ステージ（.worries）の下端が画面下端に揃った位置から固定
  *  - ① 悩みカードを1枚ずつ表示
  *  - ② 最後のカードの left / top / width / height / 回転 をアニメーションさせ、
  *       カードの枠そのものを画面（中央カラム幅 × 画面の高さ）いっぱいまで広げる
- *       ほかのカード・カード内の文字はフェードアウト
- *  - ③ 拡大したカードの内側に .solution（同じ DOM。複製しない）をフェードイン
- *       .solution は CSS で「拡大後のカードと同じ位置（画面の高さぶん上）」に重ねてあるため、
- *       ピン解除後はそのまま通常スクロールで続きへ進む（位置ずれ・二重表示なし）
+ *       （scale ではなく枠を広げるので、カード内の文字の大きさは変わらない）
+ *       ほかのカードはフェードアウト
+ *  - ③ 枠が画面いっぱいになったら、カードの内側で悩みの文字をフェードアウト
+ *  - ④ カードは消さずにそのまま .solution の背景（枠）として残し、
+ *       その内側に .solution（同じ DOM。複製しない）の見出し → 縦ライン → その他のコンテンツを順に表示
+ *       カードの下端は .solution の下端まで伸ばすので、ピン解除後にスクロールしても
+ *       .solution の中身がカードの枠からはみ出さない（伸びる部分は画面の外なので見えない）
+ *     .solution は CSS で「拡大後のカードと同じ位置（画面の高さぶん上）」に重ね、背景を透過させてある。
+ *     ピン解除後はそのまま通常スクロールで続きへ進む（位置ずれ・二重表示なし）
  *  - prefers-reduced-motion: reduce の場合はアニメーションせず、Figma どおりの静的レイアウト
  */
 (() => {
@@ -26,8 +31,10 @@
   const box = root.querySelector('.js-worries-box');
   const cards = gsap.utils.toArray('.js-worries-card', root);
   const solution = root.querySelector('.js-solution');
+  const solutionHead = root.querySelector('.js-solution-head');
   const solutionHeading = root.querySelector('.js-solution-heading');
-  if (!stage || !box || cards.length === 0 || !solution) return;
+  const solutionItems = gsap.utils.toArray('.js-solution-item', root);
+  if (!stage || !box || cards.length === 0 || !solution || !solutionHead) return;
 
   const lastCard = cards[cards.length - 1];
   const otherCards = cards.slice(0, -1);
@@ -61,6 +68,10 @@
       };
     };
 
+    // .solution 表示後のカードの高さ：.solution の下端まで（画面より短い場合は画面の高さ）。
+    // カードの上端は .solution の上端より bleed ぶん上にあるので、その分を足す
+    const frameHeight = () => Math.max(solution.offsetHeight + 1, viewportHeight() + 2);
+
     root.classList.add('is-animated');
     setStageHeight();
     ScrollTrigger.addEventListener('refreshInit', setStageHeight);
@@ -68,8 +79,10 @@
     // ---------------------------------------------------------
     // 初期状態
     // ---------------------------------------------------------
+    // .solution 自体は透過したまま表示しておき（背景はカードが受け持つ）、中身だけを隠しておく
     gsap.set(cards, { autoAlpha: 0, y: 48, scale: 0.86 });
-    gsap.set(solution, { autoAlpha: 0 });
+    gsap.set(solutionHead, { autoAlpha: 0, '--head-line': 0 });
+    gsap.set(solutionItems, { autoAlpha: 0, y: 32 });
 
     // ---------------------------------------------------------
     // Timeline（カード表示 → 拡大 → 中身の切り替え → .solution 表示）
@@ -79,7 +92,7 @@
       scrollTrigger: {
         trigger: stage,
         start: 'bottom bottom',
-        end: () => `+=${Math.round(viewportHeight() * 4.2)}`,
+        end: () => `+=${Math.round(viewportHeight() * 5)}`,
         pin: root,
         scrub: 0.8,
         anticipatePin: 1,
@@ -99,7 +112,6 @@
     tl.addLabel('expand')
       .set(box, { zIndex: 10 }, 'expand') // 見出し・女性画像より手前へ
       .to(otherCards, { autoAlpha: 0, scale: 0.92, duration: 0.6 }, 'expand')
-      .to(lastCardText, { autoAlpha: 0, duration: 0.45 }, 'expand')
       .to(
         lastCard,
         {
@@ -109,17 +121,30 @@
           height: () => expandedRect().height,
           rotation: 0, // 付箋の傾きを戻す（CSS の rotate は GSAP が transform に取り込む）
           '--card-alpha': 1, // 半透明の付箋 → 不透明な面にして背面を隠す
+          boxShadow: '0px 0px 0px rgba(0, 0, 0, 0)', // 画面いっぱいになったら影は不要
           duration: 1.6,
           ease: 'power2.inOut',
         },
         'expand'
       );
 
-    // ③ 拡大したカードの内側に .solution を表示
-    tl.addLabel('reveal')
-      .to(solution, { autoAlpha: 1, duration: 0.8 }, 'reveal')
-      .from(solutionHeading, { y: 32, duration: 0.8, ease: 'power2.out' }, 'reveal')
-      .to({}, { duration: 0.4 }); // 見出しを読ませる間 → ピン解除して通常スクロールへ
+    // ③ 拡大したカードの内側で、悩みの文字をフェードアウト（カード自体は消さない）
+    tl.addLabel('switch', 'expand+=1.3')
+      .to(lastCardText, { autoAlpha: 0, y: -16, duration: 0.5 }, 'switch');
+
+    // ④ カードを .solution の枠として残したまま、その内側に .solution を展開
+    //    カードの下端は画面の外で .solution の下端まで伸ばす（見えている枠は画面いっぱいのまま）
+    tl.addLabel('reveal', 'switch+=0.4')
+      .to(lastCard, { height: () => frameHeight(), duration: 0.8 }, 'reveal')
+      .fromTo(solutionHead, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.7 }, 'reveal')
+      .from(solutionHeading, { y: 32, duration: 0.7, ease: 'power2.out' }, 'reveal')
+      .to(solutionHead, { '--head-line': 1, duration: 0.5, ease: 'power1.inOut' }, 'reveal+=0.5')
+      .to(
+        solutionItems,
+        { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power2.out', stagger: 0.25 },
+        'reveal+=0.8'
+      )
+      .to({}, { duration: 0.4 }); // 読ませる間 → ピン解除して通常スクロールへ
 
     return () => {
       ScrollTrigger.removeEventListener('refreshInit', setStageHeight);

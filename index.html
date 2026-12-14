@@ -93,8 +93,8 @@
 
     <!--
       お悩み〜解決（スクロールアニメーション）
-      .worries がピン留めされるステージ。最後の悩みカードが画面いっぱいに広がり、
-      その内側に .solution（同じ DOM）がフェードインして、そのまま通常スクロールへつながる。
+      .worries がピン留めされるステージ。最後の悩みカードが画面いっぱいに広がって .solution の枠（背景）になり、
+      その内側に .solution（同じ DOM）の見出し・コンテンツが順に現れて、そのまま通常スクロールへつながる。
     -->
     <div class="worries-solution js-worries-solution">
 
@@ -126,7 +126,7 @@
       </section>
 
       <section class="solution js-solution" id="solution">
-        <div class="solution__head">
+        <div class="solution__head js-solution-head">
           <img class="solution__head-bg" src="img/solution-head-bg.svg" alt="" width="434" height="377">
           <h2 class="solution__heading js-solution-heading">
             <span class="solution__heading-sub"><span class="u-en">Smil</span>なら</span>
@@ -135,7 +135,7 @@
         </div>
 
         <div class="solution__body">
-          <div class="solution__intro">
+          <div class="solution__intro js-solution-item">
             <h3 class="solution__title">
               <span class="solution__title-sub">そんなあなたにこそ</span>
               <span class="solution__title-main"><span class="u-en">Smil</span>という選択肢を。</span>
@@ -144,7 +144,7 @@
           </div>
 
           <ul class="solution__points">
-            <li class="point point--01">
+            <li class="point point--01 js-solution-item">
               <p class="point__num">point01</p>
               <h4 class="point__title">
                 <span class="point__title-line">周りの目を気にせず</span>
@@ -155,7 +155,7 @@
                 <img class="point__image" src="img/solution-point01.png" alt="タオルを肩にかけダンベルを持つ女性" width="141" height="192">
               </figure>
             </li>
-            <li class="point point--02">
+            <li class="point point--02 js-solution-item">
               <p class="point__num">point02</p>
               <h4 class="point__title">
                 <span class="point__title-line">わからないことは</span>
@@ -166,7 +166,7 @@
                 <img class="point__image" src="img/solution-point02.png" alt="トレーナーと一緒にダンベルを持ち上げる女性" width="142" height="154">
               </figure>
             </li>
-            <li class="point point--03">
+            <li class="point point--03 js-solution-item">
               <p class="point__num">point03</p>
               <h4 class="point__title">
                 <span class="point__title-line">自分のペースで</span>
@@ -179,7 +179,7 @@
             </li>
           </ul>
 
-          <p class="solution__message">その日の自分に合わせて使える場所が、<br><span class="solution__message-main"><span class="u-en">Smil</span>です。</span></p>
+          <p class="solution__message js-solution-item">その日の自分に合わせて使える場所が、<br><span class="solution__message-main"><span class="u-en">Smil</span>です。</span></p>
         </div>
       </section>
 

@@ -879,9 +879,30 @@ strong {
   }
 
   // 拡大したカードの内側（＝画面）に .solution の先頭が重なる位置へ配置
+  // 背景は拡大したカードが受け持つため、.solution 側の背景は透過させる
+  // （カードを覆い隠さず、カードの中に .solution の中身だけが現れるようにする）
   .solution {
     z-index: 3;
     margin-top: calc(var(--stage-vh, 100vh) * -1);
+    background-color: transparent;
+  }
+
+  .solution__head-bg {
+    display: none;
+  }
+
+  // 縦ラインは見出しの後に上から下へ伸ばす（JS で --head-line を 0 → 1）
+  .solution__head::after {
+    transform-origin: center top;
+    scale: 1 var(--head-line, 1);
+  }
+
+  .solution__body {
+    background-color: transparent;
+  }
+
+  .solution__points::after {
+    content: none;
   }
 
   .worries-box__item {
