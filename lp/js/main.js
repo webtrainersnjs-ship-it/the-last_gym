@@ -142,3 +142,16 @@ $(document).ready(function () {
   updateTimeLimit();
   scheduleNextUpdate();
 })();
+
+// 予約フォーム：閉じたアコーディオン内の入力に不備がある場合は開いてエラーを表示できるようにする
+// （送信処理 reserve-submit.js には関与しない）
+(function () {
+  var form = document.querySelector('form.contact-form');
+  if (!form) return;
+  form.addEventListener('invalid', function (e) {
+    var details = e.target.closest ? e.target.closest('.form-accordion') : null;
+    if (details && !details.open) {
+      details.open = true;
+    }
+  }, true);
+})();

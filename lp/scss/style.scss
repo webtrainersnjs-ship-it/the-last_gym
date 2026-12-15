@@ -1424,6 +1424,54 @@ nav {
     }
   }
 
+  // 第二・第三希望の開閉（アコーディオン）
+  .form-accordion-summary {
+    @include m.jp-mainText;
+    text-align: left;
+    font-weight: 700;
+    display: block;
+    position: relative;
+    list-style: none;
+    cursor: pointer;
+    padding: 12px 40px 12px 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: m.$baseColor;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      right: 16px;
+      width: 8px;
+      height: 8px;
+      border-right: 2px solid m.$mainColor;
+      border-bottom: 2px solid m.$mainColor;
+      transform: translateY(-70%) rotate(45deg);
+      pointer-events: none;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: m.$mainColor;
+    }
+  }
+
+  .form-accordion[open] .form-accordion-summary::after {
+    transform: translateY(-30%) rotate(-135deg);
+  }
+
+  .form-accordion-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-top: 20px;
+  }
+
   // ラジオボタングループ（希望トレーナー・ご希望プラン）
   .radio-group {
     display: flex;

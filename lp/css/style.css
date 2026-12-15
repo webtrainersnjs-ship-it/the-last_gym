@@ -1712,6 +1712,53 @@ nav.open li:nth-child(8) {
   outline: none;
   border-color: #007ec3;
 }
+.form .form-accordion-summary {
+  font-weight: 500;
+  font-size: 1.6rem;
+  color: #000;
+  text-align: justify;
+  line-height: 1.7;
+  text-align: center;
+  letter-spacing: 0.05em;
+  text-align: left;
+  font-weight: 700;
+  display: block;
+  position: relative;
+  list-style: none;
+  cursor: pointer;
+  padding: 12px 40px 12px 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: #fff;
+}
+.form .form-accordion-summary::-webkit-details-marker {
+  display: none;
+}
+.form .form-accordion-summary::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid #007ec3;
+  border-bottom: 2px solid #007ec3;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+.form .form-accordion-summary:focus {
+  outline: none;
+  border-color: #007ec3;
+}
+.form .form-accordion[open] .form-accordion-summary::after {
+  transform: translateY(-30%) rotate(-135deg);
+}
+.form .form-accordion-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 20px;
+}
 .form .radio-group {
   display: flex;
   flex-direction: column;
