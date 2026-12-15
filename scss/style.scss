@@ -1131,9 +1131,6 @@ strong {
 .reason__num {
   position: relative;
   z-index: 2;
-  display: flex;
-  align-items: flex-end;
-  gap: rem(4);
   align-self: flex-start;
   margin-bottom: rem(-21);
   @include font-en;
@@ -1146,10 +1143,14 @@ strong {
 }
 
 // 「reason」の文字だけ縦向き（数字は横向きのまま）
-//   数字のベースライン付近に「reason」の終わりを揃える
+//   参考画像どおり、数字の真下・数字の右端に揃えて上から下へ配置。
+//   absolute にして、数字の位置や下の画像などのレイアウトは変えない
 .reason__num-label {
-  margin-bottom: rem(15);
+  position: absolute;
+  top: rem(60);
+  right: rem(3);
   line-height: 1;
+  white-space: nowrap;
   writing-mode: vertical-rl;
 }
 

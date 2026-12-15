@@ -257,7 +257,7 @@
  * .area__en / .support__title：画面に入ったら、左から1文字ずつふわっと表示
  *  - 文字を <span class="u-char" aria-hidden="true"> に分割し、読み上げ用に元の文を
  *    .u-visually-hidden で1つだけ持たせる（文字ごとに区切って読まれないようにする）
- *  - opacity + transform（＋わずかなぼかし）を、文字ごとに少しずつずらして変化させる
+ *  - opacity + transform（＋わずかなぼかし）を、文字ごとに少しずつずらして変化させる（参考動画のテンポに合わせる）
  *  - ScrollTrigger（once）で1回だけ発火。完了後は元のテキスト（HTML）に戻す
  *  - prefers-reduced-motion: reduce のときはアニメーションせず、そのまま表示
  */
@@ -322,14 +322,19 @@
       // 末尾に追加する（先頭に入れると、行の :nth-child() 指定がずれるため）
       element.append(hiddenLabel);
 
-      gsap.from(chars, {
-        autoAlpha: 0,
-        x: -6,
-        y: 8,
-        filter: 'blur(4px)',
-        duration: 1.1,
-        ease: 'power3.out',
-        stagger: 0.07,
+      // 表示前の状態は gsap.set で明示的に指定する
+      // （from + scrollTrigger だと、ScrollTrigger の再計算のタイミングによって初期状態が外れることがあるため）
+      gsap.set(chars, { autoAlpha: 0, x: -4, y: 3, filter: 'blur(3px)' });
+
+      // 参考動画：1文字ずつ約 0.03〜0.04 秒間隔で、わずかなぼかし・ずれから素早く定位置に収まる
+      gsap.to(chars, {
+        autoAlpha: 1,
+        x: 0,
+        y: 0,
+        filter: 'blur(0px)',
+        duration: 0.45,
+        ease: 'power2.out',
+        stagger: 0.04,
         clearProps: 'all',
         scrollTrigger: {
           trigger: element,
