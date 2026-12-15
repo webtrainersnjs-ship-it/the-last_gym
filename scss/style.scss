@@ -38,6 +38,24 @@ strong {
   font-family: $font-en;
 }
 
+// 画面には表示せず、読み上げにだけ使うテキスト
+.u-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+// 1文字ずつのアニメーション用に分割した文字（JS で生成。完了後は元のテキストに戻す）
+.u-char {
+  display: inline-block;
+}
+
 // =============================================================
 // Layout（3カラム）
 // =============================================================
@@ -1113,6 +1131,9 @@ strong {
 .reason__num {
   position: relative;
   z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  gap: rem(4);
   align-self: flex-start;
   margin-bottom: rem(-21);
   @include font-en;
@@ -1122,6 +1143,14 @@ strong {
   .reason__item--reverse & {
     align-self: flex-end;
   }
+}
+
+// 「reason」の文字だけ縦向き（数字は横向きのまま）
+//   数字のベースライン付近に「reason」の終わりを揃える
+.reason__num-label {
+  margin-bottom: rem(15);
+  line-height: 1;
+  writing-mode: vertical-rl;
 }
 
 .reason__num-large {
@@ -1497,21 +1526,22 @@ strong {
   width: 100%;
 }
 
+// 質問（アコーディオンの開閉ボタン）
 .faq__question {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: rem(48); // Figma 52px。ブラウザの字幅差で折り返さないよう調整
+  width: 100%;
   padding: 0 rem(10) rem(10);
+  border: 0;
   border-bottom: 1px solid $color-text;
+  background: none;
+  color: inherit;
   @include font($fz-20);
   letter-spacing: $letter-spacing-wide;
-  list-style: none;
+  text-align: left;
   cursor: pointer;
-
-  &::-webkit-details-marker {
-    display: none;
-  }
 
   &::after {
     content: "";
@@ -1520,6 +1550,21 @@ strong {
     height: rem(19);
     background: url("../img/faq-icon-plus.svg") no-repeat center / contain;
   }
+
+  // 開いているときはマイナスアイコン
+  &[aria-expanded="true"]::after {
+    background-image: url("../img/faq-icon-minus.svg");
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: rem(4);
+  }
+}
+
+// 回答の開閉領域（高さのアニメーションは JS。overflow で開閉途中の中身を隠す）
+.faq__panel {
+  overflow: hidden;
 }
 
 .faq__answer {

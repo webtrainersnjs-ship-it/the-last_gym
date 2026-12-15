@@ -182,3 +182,167 @@
   // 画像・Web フォントの読み込みで高さが変わるため、読み込み完了後に再計算
   window.addEventListener('load', () => ScrollTrigger.refresh());
 })();
+
+/**
+ * よくある質問：アコーディオン
+ *  - 質問は <button>。aria-expanded / aria-controls で回答（role="region"）と関連付け
+ *  - 各質問は独立して開閉（ほかの質問は自動で閉じない）
+ *  - 開閉は GSAP で高さと不透明度をなめらかに変化させる（prefers-reduced-motion: reduce のときは即時）
+ *  - JS が動かない環境では、HTML のとおり回答を表示したまま（aria-expanded="true"）
+ */
+(() => {
+  'use strict';
+
+  const buttons = document.querySelectorAll('.js-faq-button');
+  if (buttons.length === 0) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const canAnimate = () => Boolean(window.gsap) && !reducedMotion.matches;
+
+  buttons.forEach((button) => {
+    const panel = document.getElementById(button.getAttribute('aria-controls'));
+    if (!panel) return;
+
+    const setOpen = (open, animate) => {
+      button.setAttribute('aria-expanded', String(open));
+
+      if (!animate || !canAnimate()) {
+        if (window.gsap) gsap.killTweensOf(panel);
+        panel.hidden = !open;
+        panel.style.removeProperty('height');
+        panel.style.removeProperty('opacity');
+        return;
+      }
+
+      // 開閉の途中で再度押された場合も、いまの高さから続けて動かす
+      const currentHeight = panel.hidden ? 0 : panel.getBoundingClientRect().height;
+      const currentOpacity = panel.hidden ? 0 : Number(getComputedStyle(panel).opacity);
+      gsap.killTweensOf(panel);
+
+      if (open) {
+        panel.hidden = false;
+        gsap.fromTo(
+          panel,
+          { height: currentHeight, opacity: currentOpacity },
+          { height: 'auto', opacity: 1, duration: 0.45, ease: 'power2.out', clearProps: 'height,opacity' }
+        );
+      } else {
+        gsap.fromTo(
+          panel,
+          { height: currentHeight, opacity: currentOpacity },
+          {
+            height: 0,
+            opacity: 0,
+            duration: 0.35,
+            ease: 'power2.inOut',
+            onComplete: () => {
+              panel.hidden = true;
+              gsap.set(panel, { clearProps: 'height,opacity' });
+            },
+          }
+        );
+      }
+    };
+
+    // 初期状態：すべて閉じる
+    setOpen(false, false);
+
+    button.addEventListener('click', () => {
+      setOpen(button.getAttribute('aria-expanded') !== 'true', true);
+    });
+  });
+})();
+
+/**
+ * .area__en / .support__title：画面に入ったら、左から1文字ずつふわっと表示
+ *  - 文字を <span class="u-char" aria-hidden="true"> に分割し、読み上げ用に元の文を
+ *    .u-visually-hidden で1つだけ持たせる（文字ごとに区切って読まれないようにする）
+ *  - opacity + transform（＋わずかなぼかし）を、文字ごとに少しずつずらして変化させる
+ *  - ScrollTrigger（once）で1回だけ発火。完了後は元のテキスト（HTML）に戻す
+ *  - prefers-reduced-motion: reduce のときはアニメーションせず、そのまま表示
+ */
+(() => {
+  'use strict';
+
+  if (!window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  const targets = gsap.utils.toArray('.area__en, .support__title');
+  if (targets.length === 0) return;
+
+  // 要素内のテキストを1文字ずつの span に分割（<br> や行ごとの span などの構造はそのまま残す）
+  const splitChars = (element) => {
+    const chars = [];
+    const walk = (node) => {
+      Array.from(node.childNodes).forEach((child) => {
+        if (child.nodeType === Node.TEXT_NODE) {
+          const fragment = document.createDocumentFragment();
+          Array.from(child.textContent).forEach((char) => {
+            if (/\s/.test(char)) {
+              fragment.append(char);
+              return;
+            }
+            const span = document.createElement('span');
+            span.className = 'u-char';
+            span.setAttribute('aria-hidden', 'true');
+            span.textContent = char;
+            fragment.append(span);
+            chars.push(span);
+          });
+          child.replaceWith(fragment);
+        } else if (child.nodeType === Node.ELEMENT_NODE) {
+          walk(child);
+        }
+      });
+    };
+    walk(element);
+    return chars;
+  };
+
+  const mm = gsap.matchMedia();
+
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    const originals = new Map();
+
+    const restore = (element) => {
+      if (!originals.has(element)) return;
+      element.innerHTML = originals.get(element);
+      originals.delete(element);
+    };
+
+    targets.forEach((element) => {
+      // 読み上げ用の文（改行は空白に）
+      const label = element.innerText.replace(/\s*\n\s*/g, ' ').trim();
+      originals.set(element, element.innerHTML);
+
+      const chars = splitChars(element);
+      const hiddenLabel = document.createElement('span');
+      hiddenLabel.className = 'u-visually-hidden';
+      hiddenLabel.textContent = label;
+      // 末尾に追加する（先頭に入れると、行の :nth-child() 指定がずれるため）
+      element.append(hiddenLabel);
+
+      gsap.from(chars, {
+        autoAlpha: 0,
+        x: -6,
+        y: 8,
+        filter: 'blur(4px)',
+        duration: 1.1,
+        ease: 'power3.out',
+        stagger: 0.07,
+        clearProps: 'all',
+        scrollTrigger: {
+          trigger: element,
+          start: 'top 85%',
+          once: true,
+        },
+        onComplete: () => restore(element),
+      });
+    });
+
+    // 設定の切り替えなどで途中解除されたときも、元のテキストに戻す
+    return () => {
+      Array.from(originals.keys()).forEach(restore);
+    };
+  });
+})();
