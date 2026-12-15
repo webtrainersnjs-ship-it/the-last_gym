@@ -14,6 +14,16 @@
 // =============================================================
 html {
   font-size: 62.5%; // 1rem = 10px
+
+  // SP：ページ内リンクの移動先が固定ヘッダーに隠れないようにする
+  @include mq(sp) {
+    scroll-padding-top: $sp-header-height;
+  }
+
+  // SP：メニューを開いている間は背面をスクロールさせない
+  &.is-menu-open {
+    overflow: hidden;
+  }
 }
 
 body {
@@ -66,6 +76,91 @@ strong {
   margin: 0 auto;
   overflow-x: clip;
   background-color: $color-white;
+
+  // SP：固定ヘッダーの高さぶん、コンテンツを下げて重ならないようにする
+  @include mq(sp) {
+    padding-top: $sp-header-height;
+  }
+}
+
+// SP：固定ヘッダー（ロゴ + メニューボタン）。PC では表示しない
+.sp-header {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: $z-sp-header;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(100%, #{$column-width});
+  height: $sp-header-height;
+  padding: 0 rem(10) 0 $space-side;
+  background-color: $color-white;
+  translate: -50% 0;
+
+  @include mq(pc) {
+    display: none;
+  }
+}
+
+.sp-header__logo {
+  display: block;
+}
+
+.sp-header__logo-image {
+  width: auto;
+  height: rem(40);
+}
+
+// ハンバーガー（開いているときは × に切り替え）
+.sp-header__menu-button {
+  position: relative;
+  width: rem(44);
+  height: rem(44);
+  border: 0;
+  background: none;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: rem(-2);
+  }
+}
+
+.sp-header__menu-line {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: rem(24);
+  height: 2px;
+  border-radius: 1px;
+  background-color: $color-primary;
+  translate: -50% -50%;
+  transition: rotate 0.3s, translate 0.3s, opacity 0.3s;
+
+  &:nth-child(1) {
+    translate: -50% calc(-50% - #{rem(7)});
+  }
+
+  &:nth-child(3) {
+    translate: -50% calc(-50% + #{rem(7)});
+  }
+
+  [aria-expanded="true"] > & {
+    &:nth-child(1) {
+      translate: -50% -50%;
+      rotate: 45deg;
+    }
+
+    &:nth-child(2) {
+      opacity: 0;
+    }
+
+    &:nth-child(3) {
+      translate: -50% -50%;
+      rotate: -45deg;
+    }
+  }
 }
 
 // 左カラム：ロゴ（固定）
@@ -118,6 +213,33 @@ strong {
     height: 100vh;
     padding: 0 $space-side;
   }
+
+  // SP：ヘッダーのメニューボタンで開閉するメニューとして使う
+  @include mq(sp) {
+    position: fixed;
+    top: $sp-header-height;
+    left: 50%;
+    z-index: $z-sp-menu;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: rem(40);
+    width: min(100%, #{$column-width});
+    height: calc(100dvh - #{$sp-header-height});
+    padding: rem(40) $space-side;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background-color: $color-page-bg;
+    translate: -50% 0;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s, visibility 0.3s;
+
+    &.is-open {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
 }
 
 .side-menu__list {
@@ -152,6 +274,81 @@ strong {
 
 .side-menu__cta {
   width: 100%;
+}
+
+// 画面右下：スクロールを促す表示（参考動画：縦書きの文字 + 下へ伸びて消える縦線、2 秒周期）
+.scroll-guide {
+  position: fixed;
+  right: rem(4);
+  bottom: 0;
+  z-index: $z-scroll-guide;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: rem(6);
+  color: $color-primary;
+  pointer-events: none;
+
+  // PC：右カラムの CTA ボタン（最大 310px・中央寄せ）と重ならないよう、
+  // ボタン右端〜画面右端の余白の中央に置く（広い画面では右から 30px）
+  @include mq(pc) {
+    right: clamp(#{rem(4)}, calc(max((100% - #{$column-width}) / 2 - #{rem(310)}, #{$space-side * 2}) / 4 - #{rem(6.5)}), #{rem(30)});
+  }
+}
+
+.scroll-guide__text {
+  @include font-en;
+  @include font($fz-13, $font-weight-medium, 1);
+  letter-spacing: $letter-spacing-wide;
+  writing-mode: vertical-rl;
+}
+
+.scroll-guide__line {
+  position: relative;
+  width: 1px;
+  height: rem(100);
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: currentColor;
+    transform-origin: center top;
+    animation: scroll-guide-line 2s infinite;
+  }
+}
+
+// 上から下へ伸びる（約 0.97 秒）→ 少し止まる → 上から縮んで下へ消える（約 0.87 秒）→ 消えた状態（約 0.1 秒）
+@keyframes scroll-guide-line {
+  0% {
+    transform: scaleY(0);
+    transform-origin: center top;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  48.5% {
+    transform: scaleY(1);
+    transform-origin: center top;
+  }
+
+  51.5% {
+    transform: scaleY(1);
+    transform-origin: center bottom;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  95%,
+  100% {
+    transform: scaleY(0);
+    transform-origin: center bottom;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-guide__line::before {
+    animation: none;
+  }
 }
 
 // =============================================================
@@ -936,6 +1133,20 @@ strong {
   }
 }
 
+// PC のみ（JS の PC 用設定で .is-pc を付与）：
+//   ステージは Figma の高さ（797px）のままにし、カードのエリアの中心が画面中央にくる位置でピン留めする。
+//   .solution は拡大後のカード（＝画面の上端）に合わせる位置（--solution-shift、JS で算出）へ重ねる
+//   SP の設定（上のブロック）はそのまま
+.worries-solution.is-animated.is-pc {
+  .worries {
+    height: rem(797);
+  }
+
+  .solution {
+    margin-top: var(--solution-shift, calc(var(--stage-vh, 100vh) * -1));
+  }
+}
+
 // =============================================================
 // Smil の 3つのサポート
 // =============================================================
@@ -1381,12 +1592,28 @@ strong {
 
 .flow__slider {
   @include snap-slider(rem(45));
-  width: rem(240);
+  // 中央のカード（240px）の左右に、前後のカードが小さく見えるよう中央カラムの端まで広げる
+  // （前後のカードの縮小は JS。スクロール・スナップの動作は従来どおり）
+  width: calc(100% + #{$space-side * 2});
+  margin-inline: calc(#{$space-side} * -1);
+  // % は親（.flow の内容幅）基準のため、広げた左右の余白ぶんを足して中央に揃える
+  padding-inline: calc(50% + #{$space-side} - #{rem(120)});
+
+  > * {
+    flex-basis: rem(240);
+  }
+}
+
+// スライドの枠（スナップ位置の基準）。見た目のカードは中の .flow__item
+//   縮小・移動は .flow__item にだけかけ、スナップ位置（枠）は動かさない
+.flow__slide {
+  display: flex;
 }
 
 .flow__item {
   display: flex;
   flex-direction: column;
+  width: 100%;
   align-items: center;
   justify-content: center;
   gap: rem(20);
@@ -1419,19 +1646,19 @@ strong {
 .flow__image {
   height: auto;
 
-  .flow__item:nth-child(1) & {
+  .flow__slide:nth-child(1) & {
     width: rem(108);
   }
 
-  .flow__item:nth-child(2) & {
+  .flow__slide:nth-child(2) & {
     width: rem(94.63);
   }
 
-  .flow__item:nth-child(3) & {
+  .flow__slide:nth-child(3) & {
     width: rem(93);
   }
 
-  .flow__item:nth-child(4) & {
+  .flow__slide:nth-child(4) & {
     width: rem(144.9);
   }
 }

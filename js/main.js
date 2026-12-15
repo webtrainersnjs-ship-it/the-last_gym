@@ -44,140 +44,167 @@
 
   const mm = gsap.matchMedia();
 
-  mm.add('(prefers-reduced-motion: no-preference)', () => {
-    // ---------------------------------------------------------
-    // レイアウト用の値（リサイズ・リフレッシュごとに再計算）
-    // ---------------------------------------------------------
-    const viewportHeight = () => window.innerHeight;
+  // PC（左右の固定カラムを表示する幅。CSS の mq(pc) と同じ条件）と SP で、ピン留めの位置を分ける
+  mm.add(
+    {
+      motion: '(prefers-reduced-motion: no-preference)',
+      pc: '(min-width: 1024px)',
+    },
+    (context) => {
+      if (!context.conditions.motion) return undefined;
+      const isPC = context.conditions.pc;
 
-    // CSS 側（ステージの高さ・.solution の重なり位置）と JS 側で同じ高さを使う
-    const setStageHeight = () => {
-      root.style.setProperty('--stage-vh', `${viewportHeight()}px`);
-    };
+      // ---------------------------------------------------------
+      // レイアウト用の値（リサイズ・リフレッシュごとに再計算）
+      // ---------------------------------------------------------
+      const viewportHeight = () => window.innerHeight;
 
-    // 拡大後のカード：ステージ（中央カラム）の幅 × 画面の高さ。
-    // 座標は .worries-box を基準にした left / top
-    const expandedRect = () => {
-      const stageRect = stage.getBoundingClientRect();
-      const boxRect = box.getBoundingClientRect();
-      const visibleTop = stageRect.height - viewportHeight(); // ピン中に画面上端となるステージ内の位置
-      const bleed = 1; // 小数点の丸めで端に隙間が出ないよう 1px ずつはみ出させる
-      return {
-        left: stageRect.left - boxRect.left - bleed,
-        top: visibleTop - (boxRect.top - stageRect.top) - bleed,
-        width: stageRect.width + bleed * 2,
-        height: viewportHeight() + bleed * 2,
+      // ピン留め中に「画面の上端」になるステージ内の位置（ステージ上端からの距離）
+      //  - SP：ステージの下端を画面の下端に揃える（従来どおり）
+      //  - PC：カードのエリア（.worries-box）の中心を画面の中央に揃える
+      const pinOffset = () => {
+        if (!isPC) return stage.offsetHeight - viewportHeight();
+        return box.offsetTop + box.offsetHeight / 2 - viewportHeight() / 2;
       };
-    };
 
-    // カード内の文字の拡大後の font-size
-    //  - カードの幅の拡大率に比例させる（枠と文字が同じ比率で大きくなる）
-    //  - ただし最終状態で左右に side-padding（20px）の余白が残る大きさを上限にする
-    const textBaseSize = parseFloat(getComputedStyle(lastCardText).fontSize);
-    const cardBaseWidth = lastCard.offsetWidth;
-    const sidePadding = 20;
-    const expandedTextSize = () => {
-      const currentSize = parseFloat(getComputedStyle(lastCardText).fontSize);
-      const textWidthPerPx = lastCardText.offsetWidth / currentSize; // 1px あたりの文字幅（大きさに依存しない）
-      const frameWidth = expandedRect().width;
-      const byRatio = textBaseSize * (frameWidth / cardBaseWidth);
-      const byFit = (frameWidth - sidePadding * 2) / textWidthPerPx;
-      return Math.min(byRatio, byFit);
-    };
+      // CSS 側（ステージの高さ・.solution の重なり位置）と JS 側で同じ値を使う
+      //  --solution-shift（PC のみ使用）：拡大後のカード＝画面の上端に .solution の上端を合わせる
+      const setStageHeight = () => {
+        root.style.setProperty('--stage-vh', `${viewportHeight()}px`);
+        if (isPC) {
+          root.style.setProperty('--solution-shift', `${pinOffset() - stage.offsetHeight}px`);
+        }
+      };
 
-    // .solution 表示後のカードの高さ：.solution の下端まで（画面より短い場合は画面の高さ）。
-    // カードの上端は .solution の上端より bleed ぶん上にあるので、その分を足す
-    const frameHeight = () => Math.max(solution.offsetHeight + 1, viewportHeight() + 2);
+      // 拡大後のカード：ステージ（中央カラム）の幅 × 画面の高さ。
+      // 座標は .worries-box を基準にした left / top
+      const expandedRect = () => {
+        const stageRect = stage.getBoundingClientRect();
+        const boxRect = box.getBoundingClientRect();
+        const visibleTop = pinOffset(); // ピン中に画面上端となるステージ内の位置
+        const bleed = 1; // 小数点の丸めで端に隙間が出ないよう 1px ずつはみ出させる
+        return {
+          left: stageRect.left - boxRect.left - bleed,
+          top: visibleTop - (boxRect.top - stageRect.top) - bleed,
+          width: stageRect.width + bleed * 2,
+          height: viewportHeight() + bleed * 2,
+        };
+      };
 
-    root.classList.add('is-animated');
-    setStageHeight();
-    ScrollTrigger.addEventListener('refreshInit', setStageHeight);
+      // カード内の文字の拡大後の font-size
+      //  - 枠と同じ時間・イージングで拡大するが、拡大率はカード本体より控えめにする
+      //    （カードの拡大率に合わせると文字が画面いっぱいに巨大化して圧迫感が出るため、最大 TEXT_MAX_SCALE 倍）
+      //  - 最終状態で左右に side-padding（20px）の余白が残る大きさも上限にする
+      const TEXT_MAX_SCALE = 1.75; // 16px → 28px
+      const textBaseSize = parseFloat(getComputedStyle(lastCardText).fontSize);
+      const cardBaseWidth = lastCard.offsetWidth;
+      const sidePadding = 20;
+      const expandedTextSize = () => {
+        const currentSize = parseFloat(getComputedStyle(lastCardText).fontSize);
+        const textWidthPerPx = lastCardText.offsetWidth / currentSize; // 1px あたりの文字幅（大きさに依存しない）
+        const frameWidth = expandedRect().width;
+        const byRatio = textBaseSize * Math.min(frameWidth / cardBaseWidth, TEXT_MAX_SCALE);
+        const byFit = (frameWidth - sidePadding * 2) / textWidthPerPx;
+        return Math.min(byRatio, byFit);
+      };
 
-    // ---------------------------------------------------------
-    // 初期状態
-    // ---------------------------------------------------------
-    // .solution 自体は透過したまま表示しておき（背景はカードが受け持つ）、中身だけを隠しておく
-    gsap.set(cards, { autoAlpha: 0, y: 48, scale: 0.86 });
-    gsap.set(solution, { '--solution-bg': 0 });
-    gsap.set(solutionHead, { autoAlpha: 0, '--head-line': 0 });
-    gsap.set(solutionItems, { autoAlpha: 0, y: 32 });
+      // .solution 表示後のカードの高さ：.solution の下端まで（画面より短い場合は画面の高さ）。
+      // カードの上端は .solution の上端より bleed ぶん上にあるので、その分を足す
+      const frameHeight = () => Math.max(solution.offsetHeight + 1, viewportHeight() + 2);
 
-    // ---------------------------------------------------------
-    // Timeline（カード表示 → 拡大 → 中身の切り替え → .solution 表示）
-    // ---------------------------------------------------------
-    const tl = gsap.timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: {
-        trigger: stage,
-        start: 'bottom bottom',
-        end: () => `+=${Math.round(viewportHeight() * 5.3)}`,
-        pin: root,
-        scrub: 0.8,
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-      },
-    });
+      root.classList.add('is-animated');
+      root.classList.toggle('is-pc', isPC);
+      setStageHeight();
+      ScrollTrigger.addEventListener('refreshInit', setStageHeight);
 
-    // ① 悩みカードを1枚ずつ表示
-    cards.forEach((card, i) => {
-      tl.to(card, { autoAlpha: 1, y: 0, scale: 1, duration: 0.6, ease: 'power2.out' }, i * 0.75);
-    });
+      // ---------------------------------------------------------
+      // 初期状態
+      // ---------------------------------------------------------
+      // .solution 自体は透過したまま表示しておき（背景はカードが受け持つ）、中身だけを隠しておく
+      gsap.set(cards, { autoAlpha: 0, y: 48, scale: 0.86 });
+      gsap.set(solution, { '--solution-bg': 0 });
+      gsap.set(solutionHead, { autoAlpha: 0, '--head-line': 0 });
+      gsap.set(solutionItems, { autoAlpha: 0, y: 32 });
 
-    // 最後のカードを見せる間
-    tl.to({}, { duration: 0.5 });
-
-    // ② 最後のカードが手前に迫り、枠ごと画面いっぱいに広がる
-    tl.addLabel('expand')
-      .set(box, { zIndex: 10 }, 'expand') // 見出し・女性画像より手前へ
-      .to(otherCards, { autoAlpha: 0, scale: 0.92, duration: 0.6 }, 'expand')
-      .to(
-        lastCard,
-        {
-          left: () => expandedRect().left,
-          top: () => expandedRect().top,
-          width: () => expandedRect().width,
-          height: () => expandedRect().height,
-          rotation: 0, // 付箋の傾きを戻す（CSS の rotate は GSAP が transform に取り込む）
-          '--card-alpha': 1, // 半透明の付箋 → 不透明な面にして背面を隠す
-          boxShadow: '0px 0px 0px rgba(0, 0, 0, 0)', // 画面いっぱいになったら影は不要
-          duration: 1.6,
-          ease: 'power2.inOut',
+      // ---------------------------------------------------------
+      // Timeline（カード表示 → 拡大 → 中身の切り替え → .solution 表示）
+      // ---------------------------------------------------------
+      const tl = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: {
+          trigger: stage,
+          // SP：ステージ下端＝画面下端（従来どおり） / PC：カードのエリアの中心＝画面の中央
+          start: isPC ? () => `top+=${pinOffset()} top` : 'bottom bottom',
+          end: () => `+=${Math.round(viewportHeight() * 5.3)}`,
+          pin: root,
+          scrub: 0.8,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
         },
-        'expand'
-      )
-      // カード内の文字も、枠と同じ時間・同じイージングで拡大（＝枠の拡大と同期）
-      .to(
-        lastCardText,
-        { fontSize: () => expandedTextSize(), duration: 1.6, ease: 'power2.inOut' },
-        'expand'
-      );
+      });
 
-    // ③ 画面いっぱいに広がった状態で文字を少し見せてから、カードの内側でフェードアウト（カード自体は消さない）
-    tl.addLabel('switch', 'expand+=1.75')
-      .to(lastCardText, { autoAlpha: 0, y: -16, duration: 0.5 }, 'switch');
+      // ① 悩みカードを1枚ずつ表示
+      cards.forEach((card, i) => {
+        tl.to(card, { autoAlpha: 1, y: 0, scale: 1, duration: 0.6, ease: 'power2.out' }, i * 0.75);
+      });
 
-    // ④ カードを .solution の枠として残したまま、その内側に .solution を展開
-    //    カードの下端は画面の外で .solution の下端まで伸ばす（見えている枠は画面いっぱいのまま）
-    tl.addLabel('reveal', 'switch+=0.4')
-      .to(lastCard, { height: () => frameHeight(), duration: 0.8 }, 'reveal')
-      // .solution の背景（Figma：上部ピンク＋白い波形 / 白）をカードの上にフェードイン
-      .to(solution, { '--solution-bg': 1, duration: 0.7 }, 'reveal')
-      .fromTo(solutionHead, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.7 }, 'reveal')
-      .from(solutionHeading, { y: 32, duration: 0.7, ease: 'power2.out' }, 'reveal')
-      .to(solutionHead, { '--head-line': 1, duration: 0.5, ease: 'power1.inOut' }, 'reveal+=0.5')
-      .to(
-        solutionItems,
-        { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power2.out', stagger: 0.25 },
-        'reveal+=0.8'
-      )
-      .to({}, { duration: 0.4 }); // 読ませる間 → ピン解除して通常スクロールへ
+      // 最後のカードを見せる間
+      tl.to({}, { duration: 0.5 });
 
-    return () => {
-      ScrollTrigger.removeEventListener('refreshInit', setStageHeight);
-      root.classList.remove('is-animated');
-      root.style.removeProperty('--stage-vh');
-    };
-  });
+      // ② 最後のカードが手前に迫り、枠ごと画面いっぱいに広がる
+      tl.addLabel('expand')
+        .set(box, { zIndex: 10 }, 'expand') // 見出し・女性画像より手前へ
+        .to(otherCards, { autoAlpha: 0, scale: 0.92, duration: 0.6 }, 'expand')
+        .to(
+          lastCard,
+          {
+            left: () => expandedRect().left,
+            top: () => expandedRect().top,
+            width: () => expandedRect().width,
+            height: () => expandedRect().height,
+            rotation: 0, // 付箋の傾きを戻す（CSS の rotate は GSAP が transform に取り込む）
+            '--card-alpha': 1, // 半透明の付箋 → 不透明な面にして背面を隠す
+            boxShadow: '0px 0px 0px rgba(0, 0, 0, 0)', // 画面いっぱいになったら影は不要
+            duration: 1.6,
+            ease: 'power2.inOut',
+          },
+          'expand'
+        )
+        // カード内の文字も、枠と同じ時間・同じイージングで拡大（＝枠の拡大と同期）
+        .to(
+          lastCardText,
+          { fontSize: () => expandedTextSize(), duration: 1.6, ease: 'power2.inOut' },
+          'expand'
+        );
+
+      // ③ 画面いっぱいに広がった状態で文字を少し見せてから、カードの内側でフェードアウト（カード自体は消さない）
+      tl.addLabel('switch', 'expand+=1.75')
+        .to(lastCardText, { autoAlpha: 0, y: -16, duration: 0.5 }, 'switch');
+
+      // ④ カードを .solution の枠として残したまま、その内側に .solution を展開
+      //    カードの下端は画面の外で .solution の下端まで伸ばす（見えている枠は画面いっぱいのまま）
+      tl.addLabel('reveal', 'switch+=0.4')
+        .to(lastCard, { height: () => frameHeight(), duration: 0.8 }, 'reveal')
+        // .solution の背景（Figma：上部ピンク＋白い波形 / 白）をカードの上にフェードイン
+        .to(solution, { '--solution-bg': 1, duration: 0.7 }, 'reveal')
+        .fromTo(solutionHead, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.7 }, 'reveal')
+        .from(solutionHeading, { y: 32, duration: 0.7, ease: 'power2.out' }, 'reveal')
+        .to(solutionHead, { '--head-line': 1, duration: 0.5, ease: 'power1.inOut' }, 'reveal+=0.5')
+        .to(
+          solutionItems,
+          { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power2.out', stagger: 0.25 },
+          'reveal+=0.8'
+        )
+        .to({}, { duration: 0.4 }); // 読ませる間 → ピン解除して通常スクロールへ
+
+      return () => {
+        ScrollTrigger.removeEventListener('refreshInit', setStageHeight);
+        root.classList.remove('is-animated', 'is-pc');
+        root.style.removeProperty('--stage-vh');
+        root.style.removeProperty('--solution-shift');
+      };
+    }
+  );
 
   // 画像・Web フォントの読み込みで高さが変わるため、読み込み完了後に再計算
   window.addEventListener('load', () => ScrollTrigger.refresh());
@@ -254,7 +281,7 @@
 })();
 
 /**
- * .area__en / .support__title：画面に入ったら、左から1文字ずつふわっと表示
+ * .area__en / .support__title / .reason__title：画面に入ったら、左から1文字ずつふわっと表示
  *  - 文字を <span class="u-char" aria-hidden="true"> に分割し、読み上げ用に元の文を
  *    .u-visually-hidden で1つだけ持たせる（文字ごとに区切って読まれないようにする）
  *  - opacity + transform（＋わずかなぼかし）を、文字ごとに少しずつずらして変化させる（参考動画のテンポに合わせる）
@@ -267,7 +294,7 @@
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
 
-  const targets = gsap.utils.toArray('.area__en, .support__title');
+  const targets = gsap.utils.toArray('.area__en, .support__title, .reason__title');
   if (targets.length === 0) return;
 
   // 要素内のテキストを1文字ずつの span に分割（<br> や行ごとの span などの構造はそのまま残す）
@@ -350,4 +377,96 @@
       Array.from(originals.keys()).forEach(restore);
     };
   });
+})();
+
+/**
+ * 入会の流れ（.flow__slider）：前後のカードを小さく表示
+ *  - スライダーの移動・切り替え（横スクロール + scroll-snap）はそのまま
+ *  - スナップ位置の基準はスライドの枠（li.flow__slide）。縮小・移動は中のカード（.flow__item）にだけかける
+ *    （枠ごと変形すると、ブラウザが変形後の位置でスナップしてしまうため）
+ *  - 各スライドの中心と、スライダーの中心との距離に応じて縮小（中央：等倍 / 隣：NEXT_SCALE 倍）
+ *  - 縮小したカードは中央のカードに少し寄せ、画面の端から一部がのぞくようにする
+ */
+(() => {
+  'use strict';
+
+  const slider = document.querySelector('.flow__slider');
+  if (!slider) return;
+  const slides = Array.from(slider.children);
+  if (slides.length === 0) return;
+
+  const NEXT_SCALE = 0.8; // 隣のカードの大きさ
+  const VISUAL_GAP = 20; // 中央のカードと、縮小した隣のカードとの見た目の間隔（px）
+
+  let ticking = false;
+
+  const update = () => {
+    ticking = false;
+    const sliderRect = slider.getBoundingClientRect();
+    const center = sliderRect.left + sliderRect.width / 2;
+    const width = slides[0].offsetWidth;
+    const step = width + (parseFloat(getComputedStyle(slider).columnGap) || 0); // スライド1枚ぶんの移動量
+    // 縮小した隣のカードを、中央のカードから VISUAL_GAP の位置まで寄せる量
+    const pull = step - (width / 2 + VISUAL_GAP + (width * NEXT_SCALE) / 2);
+
+    slides.forEach((slide) => {
+      const card = slide.firstElementChild;
+      if (!card) return;
+      const rect = slide.getBoundingClientRect(); // 枠は変形していないので、そのままの位置
+      const distance = rect.left + rect.width / 2 - center;
+      const t = Math.min(Math.abs(distance) / step, 1); // 0：中央 〜 1：隣以降
+      card.style.scale = String(1 - (1 - NEXT_SCALE) * t);
+      card.style.translate = `${-Math.sign(distance) * pull * t}px 0`;
+    });
+  };
+
+  const requestUpdate = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  };
+
+  slider.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', requestUpdate);
+  window.addEventListener('load', requestUpdate);
+  update();
+})();
+
+/**
+ * SP：固定ヘッダーのメニューボタン
+ *  - 右カラムのナビゲーション（#side-menu）を SP ではメニューとして開閉する
+ *  - aria-expanded / aria-label を切り替え、アイコンは CSS で ≡ ↔ × に切り替わる
+ *  - メニュー内のリンクを押したとき・Esc キー・PC 幅になったときは閉じる
+ */
+(() => {
+  'use strict';
+
+  const button = document.querySelector('.js-menu-button');
+  const menu = button && document.getElementById(button.getAttribute('aria-controls'));
+  if (!button || !menu) return;
+
+  const pcQuery = window.matchMedia('(min-width: 1024px)');
+  const isOpen = () => button.getAttribute('aria-expanded') === 'true';
+
+  const setOpen = (open) => {
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+    menu.classList.toggle('is-open', open);
+    document.documentElement.classList.toggle('is-menu-open', open);
+  };
+
+  button.addEventListener('click', () => setOpen(!isOpen()));
+
+  menu.addEventListener('click', (event) => {
+    if (isOpen() && event.target.closest('a')) setOpen(false);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isOpen()) {
+      setOpen(false);
+      button.focus();
+    }
+  });
+
+  pcQuery.addEventListener('change', () => setOpen(false));
 })();

@@ -12,6 +12,18 @@
 </head>
 <body>
 
+  <!-- SP：固定ヘッダー（ロゴ + メニューボタン）。メニューは右カラムのナビゲーション（#side-menu）を開閉する -->
+  <header class="sp-header">
+    <a class="sp-header__logo" href="#top">
+      <img class="sp-header__logo-image" src="img/logo.svg" alt="BEAUTY+ Smil 24 WOMEN'S FITNESS" width="94" height="62">
+    </a>
+    <button class="sp-header__menu-button js-menu-button" type="button" aria-expanded="false" aria-controls="side-menu" aria-label="メニューを開く">
+      <span class="sp-header__menu-line"></span>
+      <span class="sp-header__menu-line"></span>
+      <span class="sp-header__menu-line"></span>
+    </button>
+  </header>
+
   <!-- 左カラム：ロゴ（固定） -->
   <header class="side-logo">
     <a class="side-logo__link" href="#top">
@@ -380,34 +392,44 @@
     <section class="flow" id="flow">
       <h2 class="flow__heading">入会の<span class="flow__heading-accent">流れ</span></h2>
       <ol class="flow__slider">
-        <li class="flow__item">
-          <p class="flow__num">01</p>
-          <h3 class="flow__title">最新情報を確認</h3>
-          <img class="flow__image" src="img/flow-01.svg" alt="" width="108" height="180">
+        <li class="flow__slide">
+          <div class="flow__item">
+            <p class="flow__num">01</p>
+            <h3 class="flow__title">最新情報を確認</h3>
+            <img class="flow__image" src="img/flow-01.svg" alt="" width="108" height="180">
+          </div>
         </li>
-        <li class="flow__item">
-          <p class="flow__num">02</p>
-          <h3 class="flow__title">スマホでカンタン<br>事前入会</h3>
-          <img class="flow__image" src="img/flow-02.svg" alt="" width="94" height="171">
+        <li class="flow__slide">
+          <div class="flow__item">
+            <p class="flow__num">02</p>
+            <h3 class="flow__title">スマホでカンタン<br>事前入会</h3>
+            <img class="flow__image" src="img/flow-02.svg" alt="" width="94" height="171">
+          </div>
         </li>
-        <li class="flow__item">
-          <p class="flow__num">03</p>
-          <h3 class="flow__title">オープン案内を<br>受け取る</h3>
-          <img class="flow__image" src="img/flow-03.svg" alt="" width="93" height="170">
+        <li class="flow__slide">
+          <div class="flow__item">
+            <p class="flow__num">03</p>
+            <h3 class="flow__title">オープン案内を<br>受け取る</h3>
+            <img class="flow__image" src="img/flow-03.svg" alt="" width="93" height="170">
+          </div>
         </li>
-        <li class="flow__item">
-          <p class="flow__num">04</p>
-          <h3 class="flow__title">利用開始</h3>
-          <img class="flow__image" src="img/flow-04.svg" alt="" width="145" height="172">
+        <li class="flow__slide">
+          <div class="flow__item">
+            <p class="flow__num">04</p>
+            <h3 class="flow__title">利用開始</h3>
+            <img class="flow__image" src="img/flow-04.svg" alt="" width="145" height="172">
+          </div>
         </li>
-        <li class="flow__item flow__item--qa">
-          <a class="flow__qa" href="#faq">
-            <span class="flow__qa-q">Q</span><span class="flow__qa-and">&amp;</span><span class="flow__qa-a">A</span>
-            <span class="flow__qa-mark flow__qa-mark--01" aria-hidden="true">？</span>
-            <span class="flow__qa-mark flow__qa-mark--02" aria-hidden="true">？</span>
-            <span class="flow__qa-mark flow__qa-mark--03" aria-hidden="true">？</span>
-            <span class="flow__qa-mark flow__qa-mark--04" aria-hidden="true">？</span>
-          </a>
+        <li class="flow__slide">
+          <div class="flow__item flow__item--qa">
+            <a class="flow__qa" href="#faq">
+              <span class="flow__qa-q">Q</span><span class="flow__qa-and">&amp;</span><span class="flow__qa-a">A</span>
+              <span class="flow__qa-mark flow__qa-mark--01" aria-hidden="true">？</span>
+              <span class="flow__qa-mark flow__qa-mark--02" aria-hidden="true">？</span>
+              <span class="flow__qa-mark flow__qa-mark--03" aria-hidden="true">？</span>
+              <span class="flow__qa-mark flow__qa-mark--04" aria-hidden="true">？</span>
+            </a>
+          </div>
         </li>
       </ol>
       <ul class="cta">
@@ -488,7 +510,7 @@
   </main>
 
   <!-- 右カラム：ナビゲーション・CTA（固定） -->
-  <aside class="side-menu">
+  <aside class="side-menu" id="side-menu">
     <nav class="side-menu__nav" aria-label="ページ内メニュー">
       <ul class="side-menu__list">
         <li class="side-menu__item"><a class="side-menu__link" href="#campaign">3大キャンペーン</a></li>
@@ -515,6 +537,12 @@
       </li>
     </ul>
   </aside>
+
+  <!-- 画面右下：スクロールを促す表示（装飾） -->
+  <div class="scroll-guide" aria-hidden="true">
+    <span class="scroll-guide__text">SCROLL</span>
+    <span class="scroll-guide__line"></span>
+  </div>
 
   <script src="js/vendor/gsap.min.js"></script>
   <script src="js/vendor/ScrollTrigger.min.js"></script>

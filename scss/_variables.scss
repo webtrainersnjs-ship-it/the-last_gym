@@ -71,11 +71,16 @@ $column-width: 430px; // 中央カラム最大幅（max-width はこの値のみ
 $space-side: 2rem; // 中央カラム左右余白（padding: 0 20px）
 $space-section: 5rem; // セクション上下余白（50px）
 $z-side-column: 100;
+$z-scroll-guide: 90; // 右下の「SCROLL」（固定カラム・メニューより下）
+$z-sp-menu: 190; // SP：メニュー（ヘッダーの下に開く）
+$z-sp-header: 200; // SP：固定ヘッダー
+$sp-header-height: 6rem; // SP：固定ヘッダーの高さ（60px）
 
 // -------------------------------------------------------------
 // Breakpoint
 // -------------------------------------------------------------
 $breakpoints: (
   "pc": "(min-width: 1024px)", // 左右の固定カラムを表示
+  "sp": "not all and (min-width: 1024px)", // PC 以外（固定ヘッダーを表示）
   "sp-s": "not all and (min-width: 400px)", // 幅 399px 以下の小さいスマートフォン
 );
