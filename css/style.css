@@ -251,8 +251,8 @@ a img {
   flex: 1 1 50%;
   flex-direction: column;
   align-items: center;
-  padding-top: calc(8 * var(--u));
-  font-size: calc(15 * var(--u));
+  padding-top: calc(5.73 * var(--u));
+  font-size: calc(17.2 * var(--u));
 }
 
 .ba__data-before {
@@ -269,13 +269,13 @@ a img {
 
 .ba__data-num {
   display: block;
-  margin-top: calc(-1 * var(--u));
+  margin-top: 0;
   white-space: nowrap;
 }
 
 .ba__data-big {
   font-family: "Roboto", sans-serif;
-  font-size: calc(36 * var(--u));
+  font-size: calc(37.3 * var(--u));
 }
 
 .ba__diff {
@@ -292,7 +292,7 @@ a img {
   background: linear-gradient(to right, #ff931e, #ff6825);
   border-radius: 50%;
   color: #fff;
-  font-size: calc(16 * var(--u));
+  font-size: calc(18.35 * var(--u));
   font-weight: 700;
   line-height: 1;
 }
@@ -304,7 +304,7 @@ a img {
 
 .ba__diff-big {
   font-family: "Roboto", sans-serif;
-  font-size: calc(38 * var(--u));
+  font-size: calc(37.3 * var(--u));
 }
 
 .ba__dots {
