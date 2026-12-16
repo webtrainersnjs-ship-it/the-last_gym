@@ -2,10 +2,10 @@
 
 /* ==========================================================================
    Base
-   デザイン幅 430px。--u = デザイン上の 1px（430px 未満の画面では比率で縮小）
+   デザイン幅 430px を基準に、最大幅 750px まで画面幅に合わせて比率で拡大縮小。--u = デザイン上の 1px
    ========================================================================== */
 :root {
-  --u: min(1px, calc(100vw / 430));
+  --u: calc(min(750px, 100vw) / 430);
 }
 
 *,
@@ -61,7 +61,7 @@ a img {
 .lp {
   position: relative;
   width: 100%;
-  max-width: 430px;
+  max-width: 750px;
   margin: 0 auto;
   overflow: hidden;
   background: #fff;
@@ -760,7 +760,7 @@ a img {
 .footer {
   position: relative;
   width: 100%;
-  max-width: 430px;
+  max-width: 750px;
   height: calc(225.81 * var(--u));
   margin: 0 auto;
   background: linear-gradient(to bottom, #24a7af, #217aab);
@@ -817,7 +817,7 @@ a img {
   display: flex;
   justify-content: space-between;
   width: 100%;
-  max-width: 430px;
+  max-width: 750px;
   height: calc(60.36 * var(--u));
   transform: translateX(-50%);
 }
