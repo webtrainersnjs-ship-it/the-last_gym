@@ -175,7 +175,7 @@ a img {
    成功者続出中（ビフォーアフター）
    ========================================================================== */
 .result {
-  padding-bottom: calc(54.3 * var(--u));
+  padding-bottom: calc(34 * var(--u));
   background: #efede2;
 }
 
@@ -191,6 +191,7 @@ a img {
 
 .ba__track {
   display: flex;
+  margin-top: calc(-80 * var(--u)); /* 注意書き非表示で空いたカード上部の余白を詰める */
   transition: transform 0.5s ease;
 }
 
@@ -309,26 +310,25 @@ a img {
 .ba__dots {
   display: flex;
   justify-content: center;
-  height: calc(27 * var(--u));
-  margin-top: calc(-2 * var(--u));
+  margin-top: calc(20 * var(--u));
 }
 
 .ba__dot {
-  width: calc(30 * var(--u));
-  height: 100%;
-  padding: calc(7 * var(--u)) 0 0;
-  border: 0;
-  background: none;
-  color: #000;
-  font-family: sans-serif;
-  font-size: calc(6 * var(--u));
-  line-height: calc(20 * var(--u));
-  opacity: 0.25;
+  width: calc(22 * var(--u));
+  height: calc(22 * var(--u));
+  padding: 0;
+  border: calc(6 * var(--u)) solid transparent; /* タップ領域を確保 */
+  border-radius: 50%;
+  background: #24a7af;
+  background-clip: content-box;
+  font-size: 0;
+  opacity: 0.3;
   cursor: pointer;
+  transition: opacity 0.3s;
 }
 
 .ba__dot.is-active {
-  opacity: 0.75;
+  opacity: 1;
 }
 
 /* ==========================================================================
@@ -547,48 +547,99 @@ a img {
   padding-top: calc(28.89 * var(--u));
 }
 
-.faq__item {
+.faq__head {
   position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
+  width: 100%;
   height: calc(65 * var(--u));
   padding: 0 calc(48 * var(--u)) calc(0.5 * var(--u)) calc(66.34 * var(--u));
+  border: 0;
   background: #fff;
   border-radius: calc(30 * var(--u));
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
 .faq__item + .faq__item {
   margin-top: calc(28.89 * var(--u));
 }
 
-/* ＋アイコン */
-.faq__item::before,
-.faq__item::after {
+/* ＋アイコン（開いている間は縦棒を寝かせて－にする） */
+.faq__head::before,
+.faq__head::after {
   content: "";
   position: absolute;
   top: calc(50% - 1.5 * var(--u));
   background: #24a7af;
 }
 
-.faq__item::before {
+.faq__head::before {
   left: 88.35%;
   width: calc(26.75 * var(--u));
   height: calc(3 * var(--u));
   transform: translateY(-50%);
 }
 
-.faq__item::after {
+.faq__head::after {
   left: calc(88.35% + 11.875 * var(--u));
   width: calc(3 * var(--u));
   height: calc(26.75 * var(--u));
   transform: translateY(-50%);
+  transition: transform 0.3s ease;
+}
+
+.faq__item.is-open .faq__head::after {
+  transform: translateY(-50%) rotate(90deg);
 }
 
 .faq__q {
+  display: block;
   font-size: calc(18 * var(--u));
   font-weight: 700;
   line-height: 1.25;
   white-space: nowrap;
+}
+
+/* 回答 */
+.faq__a {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-top: 0;
+  transition: grid-template-rows 0.3s ease, margin-top 0.3s ease;
+}
+
+.faq__item.is-open .faq__a {
+  grid-template-rows: 1fr;
+  margin-top: calc(-23.55 * var(--u));
+}
+
+.faq__a-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.faq__a-body {
+  display: flex;
+  gap: calc(15 * var(--u));
+  padding: calc(47.08 * var(--u)) calc(13.38 * var(--u)) calc(21.4 * var(--u)) calc(10.7 * var(--u));
+  background: #efede2;
+}
+
+.faq__a-ico {
+  flex: 0 0 calc(35.3 * var(--u));
+  font-family: "Roboto", sans-serif;
+  font-size: calc(35 * var(--u));
+  font-weight: 700;
+  line-height: 1;
+}
+
+.faq__a-text {
+  font-size: calc(14 * var(--u));
+  line-height: 1.625;
 }
 
 .faq + .campaign--2 {
@@ -627,7 +678,8 @@ a img {
 .shop__badge,
 .shop__baby,
 .shop__address,
-.shop__map {
+.shop__map,
+.shop iframe {
   position: absolute;
   left: 0;
   right: 0;
@@ -662,7 +714,8 @@ a img {
   white-space: nowrap;
 }
 
-.shop__map {
+.shop__map,
+.shop iframe {
   top: calc(174.4 * var(--u));
   width: 100%;
   height: calc(135.67 * var(--u));

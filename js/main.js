@@ -124,6 +124,15 @@
     play();
   }
 
+  /* FAQアコーディオン（各質問を個別に開閉） */
+  document.querySelectorAll('.faq__head').forEach(function (head) {
+    head.addEventListener('click', function () {
+      var item = head.closest('.faq__item');
+      var open = item.classList.toggle('is-open');
+      head.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
   document.querySelectorAll('[data-ba-slider]').forEach(initBaSlider);
   document.querySelectorAll('[data-shop-slider]').forEach(initShopSlider);
 })();
