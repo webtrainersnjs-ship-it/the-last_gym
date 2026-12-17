@@ -87,7 +87,7 @@ a img {
   position: relative;
   z-index: 1;
   margin-top: calc(-53 * var(--u));
-  padding: 130px 0 0 0;
+  padding: 120px 0 50px 0;
   background: linear-gradient(to top, #f29438, #ff6825);
 }
 
