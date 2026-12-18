@@ -705,10 +705,9 @@ strong {
 }
 
 .campaign__list {
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  padding: 0 $space-side;
-  border-radius: rem(10);
-  background-color: $color-white;
 }
 
 .campaign__item {
@@ -717,11 +716,45 @@ strong {
   align-items: center;
   gap: rem(5);
   padding: rem(25) 0;
-  border-bottom: 1px solid $color-pink-border;
+  border-radius: rem(10);
+  background-color: $color-white;
   text-align: center;
 
-  &:last-child {
-    border-bottom: 0;
+  // カードの間の記号（Figma：カード → 10px → 記号 → 10px → カード）
+  &--plus,
+  &--result {
+    position: relative;
+
+    &::before {
+      content: "";
+      position: absolute;
+      bottom: calc(100% + #{rem(10)});
+      left: 50%;
+      background: no-repeat center / contain;
+      translate: -50% 0;
+    }
+  }
+
+  // ＋
+  &--plus {
+    margin-top: rem(10 + 31 + 10);
+
+    &::before {
+      width: rem(31);
+      height: rem(31);
+      background-image: url("../img/campaign-plus.svg");
+    }
+  }
+
+  // ↓↓（合計）
+  &--result {
+    margin-top: rem(10 + 30 + 10);
+
+    &::before {
+      width: rem(28);
+      height: rem(30);
+      background-image: url("../img/campaign-arrow-double.svg");
+    }
   }
 }
 
@@ -730,8 +763,99 @@ strong {
 }
 
 .campaign__benefit {
-  @include font($fz-50);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   color: $color-primary;
+}
+
+// 「永年」「3ヶ月間」
+.campaign__term {
+  @include font($fz-30);
+}
+
+.campaign__term-num {
+  @include font-en;
+  letter-spacing: rem(-1.12);
+}
+
+.campaign__term-small {
+  letter-spacing: rem(-3.04);
+}
+
+// 金額 + 右肩に「円 / OFF」
+.campaign__price {
+  display: flex;
+  align-items: flex-start;
+}
+
+.campaign__price-num {
+  @include font-en;
+  @include font($fz-50, $font-weight-medium, rem(66));
+}
+
+.campaign__price-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: rem(2);
+  padding-top: rem(11.5);
+  @include font($fz-20, $font-weight-medium, 1);
+}
+
+.campaign__price-off {
+  font-weight: $font-weight-bold;
+}
+
+// 通常価格（斜線）→ ▼ → 適用後の価格
+.campaign__total {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: rem(10);
+
+  &::before {
+    content: "";
+    order: 1;
+    width: rem(28);
+    height: rem(15);
+    background: url("../img/campaign-arrow.svg") no-repeat center bottom #{rem(0.36)} / #{rem(21.16)} #{rem(10.89)};
+  }
+}
+
+.campaign__total-before {
+  position: relative;
+  order: 0;
+  @include font($fz-30);
+  text-decoration: none;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: rem(118.7);
+    height: rem(2);
+    border-radius: rem(1);
+    background-color: $color-primary;
+    translate: -50% -50%;
+    rotate: 9.7deg;
+  }
+}
+
+.campaign__total-after {
+  order: 2;
+  @include font($fz-30, $font-weight-medium, rem(66));
+  color: $color-primary;
+}
+
+.campaign__total-num {
+  @include font-en;
+  font-size: $fz-50;
+}
+
+.campaign__note {
+  @include font($fz-14);
 }
 
 .campaign__tag {

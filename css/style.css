@@ -727,10 +727,9 @@ strong {
 }
 
 .campaign__list {
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  padding: 0 2rem;
-  border-radius: 1rem;
-  background-color: #fff;
 }
 
 .campaign__item {
@@ -739,11 +738,36 @@ strong {
   align-items: center;
   gap: 0.5rem;
   padding: 2.5rem 0;
-  border-bottom: 1px solid #eedae1;
+  border-radius: 1rem;
+  background-color: #fff;
   text-align: center;
 }
-.campaign__item:last-child {
-  border-bottom: 0;
+.campaign__item--plus, .campaign__item--result {
+  position: relative;
+}
+.campaign__item--plus::before, .campaign__item--result::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 1rem);
+  left: 50%;
+  background: no-repeat center / contain;
+  translate: -50% 0;
+}
+.campaign__item--plus {
+  margin-top: 5.1rem;
+}
+.campaign__item--plus::before {
+  width: 3.1rem;
+  height: 3.1rem;
+  background-image: url("../img/campaign-plus.svg");
+}
+.campaign__item--result {
+  margin-top: 5rem;
+}
+.campaign__item--result::before {
+  width: 2.8rem;
+  height: 3rem;
+  background-image: url("../img/campaign-arrow-double.svg");
 }
 
 .campaign__label {
@@ -753,10 +777,109 @@ strong {
 }
 
 .campaign__benefit {
-  font-size: 5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #ae526d;
+}
+
+.campaign__term {
+  font-size: 3rem;
   font-weight: 500;
   line-height: normal;
+}
+
+.campaign__term-num {
+  font-family: "Futura", "Jost", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.112rem;
+}
+
+.campaign__term-small {
+  letter-spacing: -0.304rem;
+}
+
+.campaign__price {
+  display: flex;
+  align-items: flex-start;
+}
+
+.campaign__price-num {
+  font-family: "Futura", "Jost", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-weight: 500;
+  font-size: 5rem;
+  font-weight: 500;
+  line-height: 6.6rem;
+}
+
+.campaign__price-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  padding-top: 1.15rem;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.campaign__price-off {
+  font-weight: 700;
+}
+
+.campaign__total {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+.campaign__total::before {
+  content: "";
+  order: 1;
+  width: 2.8rem;
+  height: 1.5rem;
+  background: url("../img/campaign-arrow.svg") no-repeat center bottom 0.036rem / 2.116rem 1.089rem;
+}
+
+.campaign__total-before {
+  position: relative;
+  order: 0;
+  font-size: 3rem;
+  font-weight: 500;
+  line-height: normal;
+  text-decoration: none;
+}
+.campaign__total-before::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 11.87rem;
+  height: 0.2rem;
+  border-radius: 0.1rem;
+  background-color: #ae526d;
+  translate: -50% -50%;
+  rotate: 9.7deg;
+}
+
+.campaign__total-after {
+  order: 2;
+  font-size: 3rem;
+  font-weight: 500;
+  line-height: 6.6rem;
   color: #ae526d;
+}
+
+.campaign__total-num {
+  font-family: "Futura", "Jost", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-weight: 500;
+  font-size: 5rem;
+}
+
+.campaign__note {
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: normal;
 }
 
 .campaign__tag {

@@ -383,8 +383,8 @@
  * FV：読み込み時に順番に表示（スクロール連動なし・1回だけ）
  *  1. 「女性専用×24時間ジム」と smil のロゴ：ふわっとフェードイン + 軽く浮き上がる
  *  2. 「キレイも健康も。わたしのペースで」：.area__en と同じ文字アニメーションで1文字ずつ表示
- *  3. 「忙しい毎日に、続けられる場所を。」：同上（2 が終わってから）
- *  4. 下部の4つの丸：同時にふわっとフェードイン（3 が終わってから）
+ *  3. 「忙しい毎日に、続けられる場所を。」：同上（2 がほぼ表示し終わってから）
+ *  4. 下部の4つの丸：同時にふわっとフェードイン（3 がほぼ表示し終わってから）
  *  - 文字アニメーションの値（初期状態・時間・イージング・間隔）は .area__en の処理と同じ
  *    （既存の処理は共通化のために書き換えず、FV 専用にここで同じ値を使う）
  *  - 読み上げ用の文を .u-visually-hidden で1つだけ持たせ、完了後は元のテキスト（HTML）に戻す
@@ -467,8 +467,16 @@
     gsap.set(features, { autoAlpha: 0, y: 10 });
     root.classList.remove('is-fv-pending');
 
-    // 各ステップは前のステップが終わってから始める（タイムラインの既定の並び順）
-    const tl = gsap.timeline({ delay: 0.3 });
+    // 順番は 1 → 2 → 3 → 4 のまま。各演出の速さ・動きは変えず、待ち時間だけを詰める
+    //  - 再生開始までの待ち：0.3 秒 → 0.1 秒
+    //  - 次の演出は、前の演出が見た目上ほぼ表示し終わった時点（イージングの最後のゆるやかな部分）で始める
+    const START_DELAY = 0.1;
+    const OVERLAP = {
+      title: 0.35, // ロゴ表示の終わりの 0.35 秒と重ねる
+      lead: 0.2, // メインテキストの最後の文字の終わりの 0.2 秒と重ねる
+      features: 0.3, // リード文の最後の文字の終わりの 0.3 秒と重ねる
+    };
+    const tl = gsap.timeline({ delay: START_DELAY });
 
     // 1. キャッチ + ロゴ
     tl.to(brand, {
@@ -481,7 +489,7 @@
     });
 
     // 2・3. メインテキスト → リード文（.area__en と同じ動き・速さ）
-    charGroups.forEach(({ element, chars }) => {
+    charGroups.forEach(({ element, chars }, index) => {
       tl.to(chars, {
         autoAlpha: 1,
         x: 0,
@@ -492,7 +500,7 @@
         stagger: 0.04,
         clearProps: 'all',
         onComplete: () => restore(element),
-      });
+      }, `-=${index === 0 ? OVERLAP.title : OVERLAP.lead}`);
     });
 
     // 4. 4つの丸（同時に）
@@ -502,7 +510,7 @@
       duration: 0.9,
       ease: 'power2.out',
       clearProps: 'all',
-    });
+    }, `-=${OVERLAP.features}`);
 
     return () => {
       tl.kill();
