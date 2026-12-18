@@ -276,11 +276,11 @@ strong {
   width: 100%;
 }
 
-// 画面右下：スクロールを促す表示（参考動画：縦書きの文字 + 下へ伸びて消える縦線、2 秒周期）
+// 画面左下：スクロールを促す表示（参考動画：縦書きの文字 + 下へ伸びて消える縦線、2 秒周期）
 .scroll-guide {
   position: fixed;
-  right: rem(4);
   bottom: 0;
+  left: 0;
   z-index: $z-scroll-guide;
   display: flex;
   flex-direction: column;
@@ -289,17 +289,18 @@ strong {
   color: $color-primary;
   pointer-events: none;
 
-  // PC：右カラムの CTA ボタン（最大 310px・中央寄せ）と重ならないよう、
-  // ボタン右端〜画面右端の余白の中央に置く（広い画面では右から 30px）
+  // PC：左カラム（ロゴ・中央寄せ）の左下に置く。
+  // ロゴ・中央カラムと重ならないよう、画面左端から 30px 内側に寄せる
   @include mq(pc) {
-    left: clamp(#{rem(500.4)}, calc(max((100% - #{$column-width}) / 2 - #{rem(310)}, #{$space-side * 2}) / 4 - #{rem(6.5)}), #{rem(30)});
+    left: rem(30);
   }
 }
 
 .scroll-guide__text {
   @include font-en;
-  @include font($fz-13, $font-weight-medium, 1);
+  @include font(rem(20), $font-weight-medium, 1);
   letter-spacing: $letter-spacing-wide;
+  color: #38b572;
   writing-mode: vertical-rl;
 }
 

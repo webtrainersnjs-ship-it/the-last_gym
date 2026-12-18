@@ -303,8 +303,8 @@ strong {
 
 .scroll-guide {
   position: fixed;
-  right: 0.4rem;
   bottom: 0;
+  left: 0;
   z-index: 90;
   display: flex;
   flex-direction: column;
@@ -315,17 +315,18 @@ strong {
 }
 @media (min-width: 1024px) {
   .scroll-guide {
-    left: clamp(50.04rem, max((100% - 430px) / 2 - 31rem, 4rem) / 4 - 0.65rem, 3rem);
+    left: 3rem;
   }
 }
 
 .scroll-guide__text {
   font-family: "Futura", "Jost", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
   font-weight: 500;
-  font-size: 1.3rem;
+  font-size: 2rem;
   font-weight: 500;
   line-height: 1;
   letter-spacing: 0.07em;
+  color: #38b572;
   writing-mode: vertical-rl;
 }
 

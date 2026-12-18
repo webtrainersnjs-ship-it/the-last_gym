@@ -129,15 +129,19 @@
       // ---------------------------------------------------------
       // Timeline（カード表示 → 拡大 → 中身の切り替え → .solution 表示）
       // ---------------------------------------------------------
+      // スクロールへの追従：
+      //  - scrub は「スクロール位置に追いつくまでの秒数」。大きいほど遅れて動き、小さいほどホイールの刻みが出やすい。
+      //    0.8 → 0.6 秒にして、速いスクロールでの遅れを減らしつつ、ゆっくり（ホイールの刻み）でも段差なく追従させる
+      //  - イージング指定のない tween（フェード等）は sine.inOut にして、動き出し・止まり際の急な変化をなくす
       const tl = gsap.timeline({
-        defaults: { ease: 'none' },
+        defaults: { ease: 'sine.inOut' },
         scrollTrigger: {
           trigger: stage,
           // SP：ステージ下端＝画面下端（従来どおり） / PC：カードのエリアの中心＝画面の中央
           start: isPC ? () => `top+=${pinOffset()} top` : 'bottom bottom',
           end: () => `+=${Math.round(viewportHeight() * 5.3)}`,
           pin: root,
-          scrub: 0.8,
+          scrub: 0.6,
           anticipatePin: 1,
           invalidateOnRefresh: true,
         },
