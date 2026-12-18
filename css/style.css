@@ -1169,7 +1169,7 @@ strong {
 .support {
   position: relative;
   overflow: hidden;
-  padding: 16.05rem 2rem 7.17rem;
+  padding: 16.05rem 2rem 19rem;
 }
 
 .support__bg--wave {
@@ -1236,7 +1236,7 @@ strong {
   display: flex;
   flex-direction: column;
   gap: 12.5rem;
-  margin-bottom: 12.5rem;
+  margin-bottom: 6.5rem;
 }
 
 .support__item {
@@ -1423,15 +1423,6 @@ strong {
   align-self: flex-end;
 }
 
-.reason__num-label {
-  position: absolute;
-  top: 6rem;
-  right: 0.3rem;
-  line-height: 1;
-  white-space: nowrap;
-  writing-mode: vertical-rl;
-}
-
 .reason__num-large {
   font-size: 5rem;
 }
@@ -1585,6 +1576,10 @@ strong {
   letter-spacing: 0.07em;
   text-align: center;
   color: #4d4d4d;
+}
+
+.shop__heading {
+  color: #fff;
 }
 
 .comparison__heading-accent,
@@ -1911,7 +1906,7 @@ strong {
   align-items: center;
   gap: 3rem;
   padding: 5rem 2rem;
-  background-color: #f0f0f0;
+  background-color: #ae526d;
 }
 
 .shop__heading {

@@ -1164,7 +1164,7 @@ strong {
 .support {
   position: relative;
   overflow: hidden;
-  padding: rem(160.5) $space-side rem(71.7);
+  padding: rem(160.5) $space-side rem(190);
 }
 
 .support__bg {
@@ -1208,7 +1208,7 @@ strong {
   display: flex;
   flex-direction: column;
   gap: rem(125);
-  margin-bottom: rem(125);
+  margin-bottom: rem(65);
 }
 
 .support__item {
@@ -1400,14 +1400,14 @@ strong {
 // 「reason」の文字だけ縦向き（数字は横向きのまま）
 //   参考画像どおり、数字の真下・数字の右端に揃えて上から下へ配置。
 //   absolute にして、数字の位置や下の画像などのレイアウトは変えない
-.reason__num-label {
-  position: absolute;
-  top: rem(60);
-  right: rem(3);
-  line-height: 1;
-  white-space: nowrap;
-  writing-mode: vertical-rl;
-}
+// .reason__num-label {
+//   position: absolute;
+//   top: rem(60);
+//   right: rem(3);
+//   line-height: 1;
+//   white-space: nowrap;
+//   writing-mode: vertical-rl;
+// }
 
 .reason__num-large {
   font-size: $fz-50;
@@ -1533,6 +1533,9 @@ strong {
 .faq__heading,
 .shop__heading {
   @include section-title;
+}
+.shop__heading{
+  color: $color-white;
 }
 
 .comparison__heading-accent,
@@ -1859,7 +1862,7 @@ strong {
   align-items: center;
   gap: rem(30);
   padding: $space-section $space-side;
-  background-color: $color-gray-shop;
+  background-color: $color-primary;
 }
 
 .shop__heading {
