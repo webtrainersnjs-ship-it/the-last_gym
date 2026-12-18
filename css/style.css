@@ -123,6 +123,86 @@ strong {
   }
 }
 
+.bg-deco {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+@media not all and (min-width: 431px) {
+  .bg-deco {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 649px) {
+  .bg-deco__item--04, .bg-deco__item--05 {
+    display: none;
+  }
+}
+
+.bg-deco__item {
+  position: absolute;
+  max-width: none;
+  height: auto;
+}
+.bg-deco__item--01 {
+  top: 0;
+  left: 0;
+  width: min(26.0550458716vw, 41.0404624277vh);
+}
+@media (min-width: 1024px) {
+  .bg-deco__item--01 {
+    width: min(min(26.0550458716vw, 41.0404624277vh), ((100vh - 12.4rem) / 2 - 1.6rem) * 1.0881226054);
+  }
+}
+.bg-deco__item--02 {
+  bottom: 0;
+  left: max(min(0.5504587156vw, 0.8670520231vh), 6.2rem);
+  width: min(20.2752293578vw, 31.936416185vh);
+}
+.bg-deco__item--03 {
+  bottom: min(12.1100917431vw, 19.0751445087vh);
+  left: min(16.5137614679vw, 26.0115606936vh);
+  width: min(10.5504587156vw, 16.6184971098vh);
+}
+@media (min-width: 1024px) {
+  .bg-deco__item--03 {
+    width: max(0px, min(min(10.5504587156vw, 16.6184971098vh), (((100vh - 12.4rem) / 2 - 1.6rem) - min(12.1100917431vw, 19.0751445087vh)) * 0.8646616541));
+  }
+}
+.bg-deco__item--04 {
+  right: 0;
+  bottom: 0;
+  width: min(19.5412844037vw, 30.7803468208vh);
+}
+@media (min-width: 1024px) {
+  .bg-deco__item--04 {
+    width: max(0px, min(min(19.5412844037vw, 30.7803468208vh), ((100vh - 53.2rem) / 2 - 1.6rem) * 1.42));
+  }
+}
+.bg-deco__item--05 {
+  top: 0;
+  left: calc(50% + 215px - min(5.6880733945vw, 8.9595375723vh));
+  width: min(23.8532110092vw, 37.5722543353vh);
+}
+@media (min-width: 1024px) {
+  .bg-deco__item--05 {
+    width: max(0px, min(min(23.8532110092vw, 37.5722543353vh), ((100vh - 53.2rem) / 2 - 1.6rem) * 1.3829787234));
+  }
+}
+.bg-deco__item--06 {
+  top: min(13.3944954128vw, 21.098265896vh);
+  right: 0;
+  width: min(7.8899082569vw, 12.4277456647vh);
+}
+@media (min-width: 1024px) {
+  .bg-deco__item--06 {
+    width: max(0px, min(min(7.8899082569vw, 12.4277456647vh), (100% - 430px) / 4 - 9.8rem));
+  }
+}
+
 .sp-header {
   position: fixed;
   top: 0;
