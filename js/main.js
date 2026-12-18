@@ -618,3 +618,34 @@
 
   pcQuery.addEventListener('change', () => setOpen(false));
 })();
+
+/**
+ * スクロールを促す表示（.scroll-guide）
+ *  - .worries の上端が画面に入ったら表示し、それより下へ進んでも表示したままにする
+ *  - スクロールを戻して .worries の上端が画面の下へ外れたら、再び非表示にする
+ *  - 位置の判定は実際の表示位置で行うため、.worries のピン留め中・ページ内リンクでの移動でも正しく切り替わる
+ */
+(() => {
+  'use strict';
+
+  const guide = document.querySelector('.scroll-guide');
+  const worries = document.querySelector('#worries');
+  if (!guide || !worries) return;
+
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const reached = worries.getBoundingClientRect().top < window.innerHeight;
+    guide.classList.toggle('is-visible', reached);
+  };
+  const requestUpdate = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  };
+
+  window.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', requestUpdate);
+  window.addEventListener('load', requestUpdate);
+  update();
+})();

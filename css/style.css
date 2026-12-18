@@ -312,6 +312,13 @@ strong {
   gap: 0.6rem;
   color: #ae526d;
   pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.4s, visibility 0.4s;
+}
+.scroll-guide.is-visible {
+  visibility: visible;
+  opacity: 1;
 }
 @media (min-width: 1024px) {
   .scroll-guide {
@@ -367,6 +374,9 @@ strong {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .scroll-guide {
+    transition: none;
+  }
   .scroll-guide__line::before {
     animation: none;
   }

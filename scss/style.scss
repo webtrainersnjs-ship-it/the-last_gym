@@ -288,6 +288,15 @@ strong {
   gap: rem(6);
   color: $color-primary;
   pointer-events: none;
+  // .worries が画面に入ってから表示する（JS で .is-visible を付与。それより上では非表示）
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.4s, visibility 0.4s;
+
+  &.is-visible {
+    visibility: visible;
+    opacity: 1;
+  }
 
   // PC：左カラム（ロゴ・中央寄せ）の左下に置く。
   // ロゴ・中央カラムと重ならないよう、画面左端から 30px 内側に寄せる
@@ -348,6 +357,10 @@ strong {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .scroll-guide {
+    transition: none;
+  }
+
   .scroll-guide__line::before {
     animation: none;
   }
