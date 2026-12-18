@@ -9,6 +9,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500&family=Noto+Sans+JP:wght@700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script>
+    // FV のアニメーション前に要素が一瞬表示されないよう隠しておく（js/main.js が初期状態を設定してから外す）
+    // 動きを減らす設定のときは隠さない。万一 JS が動かなかった場合も 3 秒後には表示する
+    if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      document.documentElement.classList.add('is-fv-pending');
+      setTimeout(function () { document.documentElement.classList.remove('is-fv-pending'); }, 3000);
+    }
+  </script>
 </head>
 <body>
 
@@ -216,10 +224,10 @@
             </h3>
             <p class="support__en">TRAINING<br>SUPPORT</p>
           </div>
-          <img class="support__image" src="img/support-01.jpg" alt="" width="210" height="271">
+          <img class="support__image" src="img/support-01.png" alt="" width="210" height="271">
         </li>
         <li class="support__item support__item--02">
-          <img class="support__image" src="img/support-02.jpg" alt="" width="210" height="271">
+          <img class="support__image" src="img/support-02.png" alt="" width="210" height="271">
           <div class="support__content">
             <p class="support__num">02</p>
             <p class="support__lead">初めて使うマシンの<br>動かし方や設定方法がわかる</p>
@@ -240,7 +248,7 @@
             </h3>
             <p class="support__en">PERSONAL<br>TRAINING</p>
           </div>
-          <img class="support__image" src="img/support-03.jpg" alt="" width="210" height="271">
+          <img class="support__image" src="img/support-03.png" alt="" width="210" height="271">
         </li>
       </ul>
       <ul class="cta">
@@ -267,25 +275,25 @@
         <ol class="reason__list">
           <li class="reason__item">
             <p class="reason__num"><span class="reason__num-label">reason</span><span class="reason__num-large">01</span></p>
-            <img class="reason__image" src="img/reason-01.jpg" alt="" width="390" height="260">
+            <img class="reason__image" src="img/reason-01.png" alt="" width="390" height="260">
             <h3 class="reason__title">女性専用だから<br>視線を気にせず集中</h3>
             <p class="reason__text">女性専用だから、男性の視線を気にせず、<br>自分のペースでトレーニングに集中できます。</p>
           </li>
           <li class="reason__item reason__item--reverse">
             <p class="reason__num"><span class="reason__num-label">reason</span><span class="reason__num-large">02</span></p>
-            <img class="reason__image" src="img/reason-02.jpg" alt="" width="390" height="260">
+            <img class="reason__image" src="img/reason-02.png" alt="" width="390" height="260">
             <h3 class="reason__title"><span class="u-en">24</span>時間だから<br>予定に合わせて通える</h3>
             <p class="reason__text">仕事前も、家事が落ち着いた夜も。<br>営業時間を気にせず、空いた時間に運動できます。</p>
           </li>
           <li class="reason__item">
             <p class="reason__num"><span class="reason__num-label">reason</span><span class="reason__num-large">03</span></p>
-            <img class="reason__image" src="img/reason-03.jpg" alt="" width="390" height="260">
+            <img class="reason__image" src="img/reason-03.png" alt="" width="390" height="260">
             <h3 class="reason__title">月<span class="u-en">1</span>回<span class="u-en">15</span>分<br>視線を気にせず集中</h3>
             <p class="reason__text">会員の方は毎月15分、トレーニングサポート・パーソナルレッスン・マシンの使い方のご案内から、希望のサポートを選べます。初めての方も、迷わず運動を始められます。</p>
           </li>
           <li class="reason__item reason__item--reverse">
             <p class="reason__num"><span class="reason__num-label">reason</span><span class="reason__num-large">04</span></p>
-            <img class="reason__image" src="img/reason-04.jpg" alt="" width="390" height="260">
+            <img class="reason__image" src="img/reason-04.png" alt="" width="390" height="260">
             <h3 class="reason__title">トレーニングと美容を<br>ひとつの場所で</h3>
             <p class="reason__text">トレーニングの後は、そのまま美容ケアへ。<br>運動も美容も一か所で楽しめるから、通い分ける手間や費用を抑えられます。</p>
           </li>
@@ -305,7 +313,7 @@
           <h3 class="area__title">トレーニングエリア</h3>
           <p class="area__en">TRAINING<br>AREA</p>
           <ul class="area__slider">
-            <li class="area__slide area__slide--main"><img class="area__image" src="img/area-training-01.jpg" alt="" width="390" height="260"></li>
+            <li class="area__slide area__slide--main"><img class="area__image" src="img/area-training-01.png" alt="" width="390" height="260"></li>
             <li class="area__slide"><img class="area__image" src="img/area-training-02.jpg" alt="" width="390" height="220"></li>
             <li class="area__slide"><img class="area__image" src="img/area-training-03.jpg" alt="" width="390" height="220"></li>
           </ul>
@@ -314,7 +322,7 @@
           <h3 class="area__title">美容機器エリア</h3>
           <p class="area__en">BEAUTY<br>CARE</p>
           <ul class="area__slider">
-            <li class="area__slide area__slide--main"><img class="area__image" src="img/area-beauty-01.jpg" alt="" width="390" height="260"></li>
+            <li class="area__slide area__slide--main"><img class="area__image" src="img/area-beauty-01.png" alt="" width="390" height="260"></li>
             <li class="area__slide"><img class="area__image" src="img/area-beauty-02.jpg" alt="" width="390" height="220"></li>
             <li class="area__slide"><img class="area__image" src="img/area-beauty-03.jpg" alt="" width="390" height="220"></li>
           </ul>
@@ -323,7 +331,7 @@
           <h3 class="area__title">サポート・パーソナル</h3>
           <p class="area__en">SAPORT<br>PERSONAL</p>
           <ul class="area__slider">
-            <li class="area__slide area__slide--main"><img class="area__image" src="img/area-support-01.jpg" alt="" width="390" height="260"></li>
+            <li class="area__slide area__slide--main"><img class="area__image" src="img/area-support-01.png" alt="" width="390" height="260"></li>
             <li class="area__slide"><img class="area__image" src="img/area-support-02.jpg" alt="" width="390" height="220"></li>
             <li class="area__slide"><img class="area__image" src="img/area-support-03.jpg" alt="" width="390" height="220"></li>
           </ul>

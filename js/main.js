@@ -380,6 +380,142 @@
 })();
 
 /**
+ * FV：読み込み時に順番に表示（スクロール連動なし・1回だけ）
+ *  1. 「女性専用×24時間ジム」と smil のロゴ：ふわっとフェードイン + 軽く浮き上がる
+ *  2. 「キレイも健康も。わたしのペースで」：.area__en と同じ文字アニメーションで1文字ずつ表示
+ *  3. 「忙しい毎日に、続けられる場所を。」：同上（2 が終わってから）
+ *  4. 下部の4つの丸：同時にふわっとフェードイン（3 が終わってから）
+ *  - 文字アニメーションの値（初期状態・時間・イージング・間隔）は .area__en の処理と同じ
+ *    （既存の処理は共通化のために書き換えず、FV 専用にここで同じ値を使う）
+ *  - 読み上げ用の文を .u-visually-hidden で1つだけ持たせ、完了後は元のテキスト（HTML）に戻す
+ *  - prefers-reduced-motion: reduce のときはアニメーションせず、そのまま表示
+ *  - JS 実行前に一瞬表示されないよう、<head> で html に .is-fv-pending を付けて隠しておき、
+ *    初期状態を設定してから外す
+ */
+(() => {
+  'use strict';
+
+  const root = document.documentElement;
+  const fv = document.querySelector('.fv');
+
+  if (!fv || !window.gsap) {
+    root.classList.remove('is-fv-pending');
+    return;
+  }
+
+  const brand = fv.querySelectorAll('.fv__catch, .fv__logo');
+  const texts = [fv.querySelector('.fv__title'), fv.querySelector('.fv__lead')].filter(Boolean);
+  const features = fv.querySelectorAll('.fv__feature');
+
+  // 要素内のテキストを1文字ずつの span に分割（<br> などの構造はそのまま残す。.area__en の処理と同じ）
+  const splitChars = (element) => {
+    const chars = [];
+    const walk = (node) => {
+      Array.from(node.childNodes).forEach((child) => {
+        if (child.nodeType === Node.TEXT_NODE) {
+          const fragment = document.createDocumentFragment();
+          Array.from(child.textContent).forEach((char) => {
+            if (/\s/.test(char)) {
+              fragment.append(char);
+              return;
+            }
+            const span = document.createElement('span');
+            span.className = 'u-char';
+            span.setAttribute('aria-hidden', 'true');
+            span.textContent = char;
+            fragment.append(span);
+            chars.push(span);
+          });
+          child.replaceWith(fragment);
+        } else if (child.nodeType === Node.ELEMENT_NODE) {
+          walk(child);
+        }
+      });
+    };
+    walk(element);
+    return chars;
+  };
+
+  const mm = gsap.matchMedia();
+
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    const originals = new Map();
+
+    const restore = (element) => {
+      if (!originals.has(element)) return;
+      element.innerHTML = originals.get(element);
+      originals.delete(element);
+    };
+
+    const charGroups = texts.map((element) => {
+      const label = element.innerText.replace(/\s*\n\s*/g, ' ').trim();
+      originals.set(element, element.innerHTML);
+
+      const chars = splitChars(element);
+      const hiddenLabel = document.createElement('span');
+      hiddenLabel.className = 'u-visually-hidden';
+      hiddenLabel.textContent = label;
+      element.append(hiddenLabel);
+      return { element, chars };
+    });
+
+    // 初期状態
+    gsap.set(brand, { autoAlpha: 0, y: 16 });
+    charGroups.forEach(({ chars }) => {
+      gsap.set(chars, { autoAlpha: 0, x: -4, y: 3, filter: 'blur(3px)' });
+    });
+    gsap.set(features, { autoAlpha: 0, y: 10 });
+    root.classList.remove('is-fv-pending');
+
+    // 各ステップは前のステップが終わってから始める（タイムラインの既定の並び順）
+    const tl = gsap.timeline({ delay: 0.3 });
+
+    // 1. キャッチ + ロゴ
+    tl.to(brand, {
+      autoAlpha: 1,
+      y: 0,
+      duration: 0.9,
+      ease: 'power2.out',
+      stagger: 0.15,
+      clearProps: 'all',
+    });
+
+    // 2・3. メインテキスト → リード文（.area__en と同じ動き・速さ）
+    charGroups.forEach(({ element, chars }) => {
+      tl.to(chars, {
+        autoAlpha: 1,
+        x: 0,
+        y: 0,
+        filter: 'blur(0px)',
+        duration: 0.45,
+        ease: 'power2.out',
+        stagger: 0.04,
+        clearProps: 'all',
+        onComplete: () => restore(element),
+      });
+    });
+
+    // 4. 4つの丸（同時に）
+    tl.to(features, {
+      autoAlpha: 1,
+      y: 0,
+      duration: 0.9,
+      ease: 'power2.out',
+      clearProps: 'all',
+    });
+
+    return () => {
+      tl.kill();
+      Array.from(originals.keys()).forEach(restore);
+      gsap.set([...brand, ...features], { clearProps: 'all' });
+    };
+  });
+
+  // 動きを減らす設定のとき（上の処理が動かないとき）も確実に表示する
+  root.classList.remove('is-fv-pending');
+})();
+
+/**
  * 入会の流れ（.flow__slider）：前後のカードを小さく表示
  *  - スライダーの移動・切り替え（横スクロール + scroll-snap）はそのまま
  *  - スナップ位置の基準はスライドの枠（li.flow__slide）。縮小・移動は中のカード（.flow__item）にだけかける

@@ -315,7 +315,7 @@ strong {
 }
 @media (min-width: 1024px) {
   .scroll-guide {
-    right: clamp(0.4rem, max((100% - 430px) / 2 - 31rem, 4rem) / 4 - 0.65rem, 3rem);
+    left: clamp(50.04rem, max((100% - 430px) / 2 - 31rem, 4rem) / 4 - 0.65rem, 3rem);
   }
 }
 
@@ -403,7 +403,7 @@ strong {
   right: 2.5rem;
   width: 0.6rem;
   height: 1rem;
-  background: url("../img/cta-arrow-white.svg") no-repeat center/contain;
+  background: url("../img/cta-arrow-white.svg") no-repeat center / contain;
   translate: 0 -50%;
 }
 .cta__button:hover {
@@ -433,7 +433,7 @@ strong {
   width: 20.6rem;
   height: 3.3rem;
   padding-top: 0.3rem;
-  background: url("../img/cta-balloon-pink.svg") no-repeat center/100% 100%;
+  background: url("../img/cta-balloon-pink.svg") no-repeat center / 100% 100%;
   font-size: 1.4rem;
   font-weight: 500;
   line-height: normal;
@@ -451,6 +451,14 @@ strong {
   height: 66.5rem;
   overflow: hidden;
   background-color: #fff;
+}
+
+.is-fv-pending .fv__catch,
+.is-fv-pending .fv__logo,
+.is-fv-pending .fv__title,
+.is-fv-pending .fv__lead,
+.is-fv-pending .fv__features {
+  visibility: hidden;
 }
 
 .fv__wave-top {
@@ -561,7 +569,7 @@ strong {
   width: 8.34957rem;
   height: 8.34957rem;
   padding-top: 1.722rem;
-  background: url("../img/fv-feature-circle.svg") no-repeat center/contain;
+  background: url("../img/fv-feature-circle.svg") no-repeat center / contain;
   font-size: 2.15rem;
   font-weight: 500;
   line-height: 2.4493rem;
@@ -982,7 +990,7 @@ strong {
   left: -0.4rem;
   width: calc(100% + 0.8rem);
   height: 5.65rem;
-  background: url("../img/solution-wave-bottom.svg") no-repeat center/100% 100%;
+  background: url("../img/solution-wave-bottom.svg") no-repeat center / 100% 100%;
   pointer-events: none;
 }
 
@@ -1308,6 +1316,7 @@ strong {
   height: 27.1rem;
   object-fit: cover;
   background-color: #cecece;
+  border-radius: 1rem;
 }
 .support__item--02 .support__image {
   margin-right: -14.5rem;
@@ -1405,6 +1414,7 @@ strong {
   height: 26rem;
   object-fit: cover;
   background-color: #d9d9d9;
+  border-radius: 1rem;
 }
 
 .reason__title {
@@ -1525,6 +1535,7 @@ strong {
 }
 .area__slide--main .area__image {
   height: 26rem;
+  border-radius: 1rem;
 }
 
 .comparison {
@@ -1840,7 +1851,7 @@ strong {
   flex-shrink: 0;
   width: 1.9rem;
   height: 1.9rem;
-  background: url("../img/faq-icon-plus.svg") no-repeat center/contain;
+  background: url("../img/faq-icon-plus.svg") no-repeat center / contain;
 }
 .faq__question[aria-expanded=true]::after {
   background-image: url("../img/faq-icon-minus.svg");

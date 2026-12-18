@@ -292,7 +292,7 @@ strong {
   // PC：右カラムの CTA ボタン（最大 310px・中央寄せ）と重ならないよう、
   // ボタン右端〜画面右端の余白の中央に置く（広い画面では右から 30px）
   @include mq(pc) {
-    right: clamp(#{rem(4)}, calc(max((100% - #{$column-width}) / 2 - #{rem(310)}, #{$space-side * 2}) / 4 - #{rem(6.5)}), #{rem(30)});
+    left: clamp(#{rem(500.4)}, calc(max((100% - #{$column-width}) / 2 - #{rem(310)}, #{$space-side * 2}) / 4 - #{rem(6.5)}), #{rem(30)});
   }
 }
 
@@ -442,6 +442,17 @@ strong {
   height: rem(665);
   overflow: hidden;
   background-color: $color-white;
+}
+
+// FV アニメーションの開始前（js/main.js が初期状態を設定するまで）は、アニメーションする要素を隠しておく
+.is-fv-pending {
+  .fv__catch,
+  .fv__logo,
+  .fv__title,
+  .fv__lead,
+  .fv__features {
+    visibility: hidden;
+  }
 }
 
 .fv__wave-top {
@@ -1283,6 +1294,7 @@ strong {
   height: rem(271);
   object-fit: cover;
   background-color: $color-gray-image;
+  border-radius: rem(10); // 支給画像の角丸（10px）に合わせる：幅が縮んでトリミングされても角丸を保つ
 
   .support__item--02 & {
     margin-right: rem(-145);
@@ -1376,6 +1388,7 @@ strong {
   height: rem(260);
   object-fit: cover;
   background-color: $color-gray-placeholder;
+  border-radius: rem(10); // 支給画像の角丸（10px）に合わせる
 }
 
 .reason__title {
@@ -1468,6 +1481,7 @@ strong {
 
   .area__slide--main & {
     height: rem(260);
+    border-radius: rem(10); // 支給画像の角丸（10px）に合わせる（支給画像はメイン画像のみ）
   }
 }
 
