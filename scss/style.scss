@@ -1409,7 +1409,9 @@ strong {
   }
 
   // 04：Figma どおりボックスの右端に揃える（数字の欧文フォントの字幅差で幅がわずかに変わっても右端は固定）
-  .support__item--04 & {
+  // 06：画像の幅を固定したため、テキストは 04 と同じくボックスの右端に揃える（従来と同じ位置）
+  .support__item--04 &,
+  .support__item--06 & {
     margin-left: auto;
   }
 
@@ -1487,6 +1489,9 @@ strong {
   color: $color-gray-en;
 }
 
+// サポート画像の幅：01〜03・05 と同じ（最大 210px。狭い画面ではテキスト側の 180px を除いた幅＝ボックス幅 − 180px）
+$support-image-width: min(#{rem(210)}, 100% - #{rem(180)});
+
 .support__image {
   position: relative;
   z-index: 1;
@@ -1501,12 +1506,11 @@ strong {
     margin-right: rem(-145);
   }
 
-  .support__item--04 & {
-    margin-right: rem(-16);
-  }
-
+  // 06：テキストの幅で画像が縮まないよう、01〜03・05 と同じ幅に固定し、テキストは画像の上に重ねる
   .support__item--06 & {
-    margin-right: rem(-80);
+    flex: 0 0 auto;
+    width: $support-image-width;
+    margin-right: calc(#{$support-image-width} * -1);
   }
 }
 
@@ -1528,6 +1532,13 @@ strong {
   .support__image {
     width: 100%;
     height: 100%;
+  }
+
+  // 04：画像（を包むボタン）がテキストの幅で縮まないよう、01〜03・05 と同じ幅に固定し、テキストは画像の上に重ねる
+  .support__item--04 & {
+    flex: 0 0 auto;
+    width: $support-image-width;
+    margin-right: calc(#{$support-image-width} * -1);
   }
 
   &:focus-visible {
