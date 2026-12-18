@@ -649,3 +649,84 @@
   window.addEventListener('load', requestUpdate);
   update();
 })();
+
+/**
+ * 写真の拡大表示（サポート 05）
+ *  - .js-zoom-trigger（写真＋「タップで拡大」）をクリック・タップすると、<dialog> で写真を画面中央に拡大表示
+ *  - 表示する画像は、クリックした写真と同じ元画像（パス・ファイルはそのまま）
+ *  - 閉じる：右上の × ボタン / 写真の外側（黒い背景）のクリック / Escape キー
+ *  - 開閉は GSAP でフェード（prefers-reduced-motion: reduce のときは即時）
+ *  - 表示中は html に .is-zoom-open を付けて背面のスクロールを止める（スクロール位置はそのまま保たれる）
+ */
+(() => {
+  'use strict';
+
+  const triggers = document.querySelectorAll('.js-zoom-trigger');
+  const modal = document.querySelector('.js-zoom-modal');
+  if (triggers.length === 0 || !modal || typeof modal.showModal !== 'function') return;
+
+  const inner = modal.querySelector('.js-zoom-modal-inner');
+  const image = modal.querySelector('.js-zoom-modal-image');
+  const closeButton = modal.querySelector('.js-zoom-modal-close');
+  if (!inner || !image || !closeButton) return;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const canAnimate = () => Boolean(window.gsap) && !reduceMotion.matches;
+  let closing = false;
+
+  const open = (trigger) => {
+    const source = trigger.querySelector('img');
+    if (source) image.src = source.currentSrc || source.src;
+    image.loading = 'eager';
+
+    closing = false;
+    document.documentElement.classList.add('is-zoom-open');
+    modal.showModal();
+
+    if (canAnimate()) {
+      gsap.killTweensOf([modal, inner]);
+      gsap.fromTo(modal, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power1.out' });
+      gsap.fromTo(inner, { scale: 0.94 }, { scale: 1, duration: 0.4, ease: 'power2.out' });
+    }
+  };
+
+  const close = () => {
+    if (!modal.open || closing) return;
+    closing = true;
+
+    if (!canAnimate()) {
+      modal.close();
+      return;
+    }
+    gsap.killTweensOf([modal, inner]);
+    gsap.to(inner, { scale: 0.94, duration: 0.25, ease: 'power1.in' });
+    gsap.to(modal, { opacity: 0, duration: 0.25, ease: 'power1.in', onComplete: () => modal.close() });
+  };
+
+  // 閉じ終わったら（Escape の連打などでブラウザが直接閉じた場合も含む）状態を元に戻す
+  modal.addEventListener('close', () => {
+    closing = false;
+    document.documentElement.classList.remove('is-zoom-open');
+    if (window.gsap) {
+      gsap.killTweensOf([modal, inner]);
+      gsap.set([modal, inner], { clearProps: 'opacity,transform' });
+    }
+  });
+
+  // Escape キー：すぐに閉じず、フェードアウトしてから閉じる
+  modal.addEventListener('cancel', (event) => {
+    if (!event.cancelable) return;
+    event.preventDefault();
+    close();
+  });
+
+  // 写真の外側（<dialog> 自体＝黒い背景）をクリックしたら閉じる
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal) close();
+  });
+
+  closeButton.addEventListener('click', close);
+  triggers.forEach((trigger) => {
+    trigger.addEventListener('click', () => open(trigger));
+  });
+})();

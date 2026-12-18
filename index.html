@@ -323,7 +323,19 @@
             </h3>
             <p class="support__en">TOTAL<br>BODY CARE</p>
           </div>
-          <img class="support__image" src="img/support-05.png" alt="" width="210" height="271">
+          <!-- 05 のみ：写真をクリック・タップで拡大表示（モーダルは body 末尾の .zoom-modal） -->
+          <button class="support__zoom js-zoom-trigger" type="button" aria-label="写真を拡大して表示" aria-haspopup="dialog" aria-controls="zoom-modal">
+            <img class="support__image" src="img/support-05.png" alt="" width="210" height="271">
+            <span class="support__zoom-guide" aria-hidden="true">
+              <span class="support__zoom-text">タップで拡大</span>
+              <span class="support__zoom-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <circle cx="10.5" cy="10.5" r="6.5"/>
+                  <path d="M15.3 15.3 20 20M10.5 7.8v5.4M7.8 10.5h5.4"/>
+                </svg>
+              </span>
+            </span>
+          </button>
         </li>
         <li class="support__item support__item--06">
           <img class="support__image" src="img/support-06.png" alt="" width="210" height="271">
@@ -638,6 +650,14 @@
     <span class="scroll-guide__text">SCROLL</span>
     <span class="scroll-guide__line"></span>
   </div>
+
+  <!-- 写真の拡大表示（サポート 05） -->
+  <dialog class="zoom-modal js-zoom-modal" id="zoom-modal" aria-label="写真の拡大表示">
+    <div class="zoom-modal__inner js-zoom-modal-inner">
+      <img class="zoom-modal__image js-zoom-modal-image" src="img/support-05.png" alt="" width="800" height="1032" loading="lazy">
+      <button class="zoom-modal__close js-zoom-modal-close" type="button" aria-label="拡大表示を閉じる"></button>
+    </div>
+  </dialog>
 
   <script src="js/vendor/gsap.min.js"></script>
   <script src="js/vendor/ScrollTrigger.min.js"></script>

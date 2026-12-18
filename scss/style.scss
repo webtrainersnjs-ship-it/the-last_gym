@@ -24,6 +24,12 @@ html {
   &.is-menu-open {
     overflow: hidden;
   }
+
+  // 写真の拡大表示中も背面をスクロールさせない（PC はスクロールバーの幅を残してレイアウトのずれを防ぐ）
+  &.is-zoom-open {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
 }
 
 body {
@@ -1406,6 +1412,16 @@ strong {
   .support__item--04 & {
     margin-left: auto;
   }
+
+  // 05：テキストのボックスが写真の左側に重なっているため、文字のない部分のクリック・タップは
+  // 下の写真（拡大ボタン）へ通す（文字そのものは従来どおり選択できる）
+  .support__item--05 & {
+    pointer-events: none;
+
+    :where(.support__num, .support__lead, .support__title-line, .support__en) {
+      pointer-events: auto;
+    }
+  }
 }
 
 .support__num {
@@ -1491,6 +1507,178 @@ strong {
 
   .support__item--06 & {
     margin-right: rem(-80);
+  }
+}
+
+// 05 のみ：写真を拡大表示するボタン（写真のサイズ・配置は .support__image と同じ値を引き継ぐ）
+.support__zoom {
+  position: relative;
+  z-index: 1;
+  display: block;
+  flex: 0 1 rem(210);
+  min-width: 0;
+  height: rem(271);
+  padding: 0;
+  border: 0;
+  border-radius: rem(10);
+  background: none;
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+
+  .support__image {
+    width: 100%;
+    height: 100%;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: rem(4);
+  }
+}
+
+// 写真右下の拡大案内（「タップで拡大」＋ 虫眼鏡アイコン）。写真の内容に重なりすぎないよう右下の余白に収める
+.support__zoom-guide {
+  position: absolute;
+  right: rem(6);
+  z-index: 2; // 写真（.support__image：z-index 1）より手前
+  bottom: rem(6);
+  display: flex;
+  align-items: center;
+  gap: rem(5);
+  pointer-events: none;
+
+  // 幅の狭い SP（〜369px）は写真の幅（画面幅 − 220px）が横並びの案内より狭くなるため、
+  // アイコンの下に文字を置いて写真の幅に収める
+  @media not all and (min-width: 370px) {
+    flex-direction: column-reverse;
+    gap: rem(4);
+  }
+}
+
+.support__zoom-text {
+  padding: rem(5) rem(9);
+  @include font(rem(12), $font-weight-bold, 1);
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  color: $color-primary;
+  background-color: rgba($color-white, 0.9);
+  border-radius: rem(999);
+
+  @media not all and (min-width: 370px) {
+    padding: rem(4) rem(7);
+    font-size: rem(11);
+  }
+}
+
+.support__zoom-icon {
+  display: grid;
+  place-items: center;
+  width: rem(36);
+  height: rem(36);
+  color: $color-white;
+  background-color: $color-primary;
+  border-radius: 50%;
+  box-shadow: 0 rem(2) rem(6) rgba(#000, 0.16);
+  transition: scale 0.3s;
+
+  @media not all and (min-width: 370px) {
+    width: rem(32);
+    height: rem(32);
+  }
+
+  svg {
+    width: rem(21);
+    height: rem(21);
+  }
+
+  @media (hover: hover) {
+    .support__zoom:hover & {
+      scale: 1.08;
+    }
+  }
+}
+
+// 写真の拡大表示（<dialog>。半透明の黒い背景の中央に、元画像を縦横比を保って画面内に収める）
+.zoom-modal {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: rem(68) $space-side rem(24);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  border: 0;
+  background-color: rgba(#000, 0.75);
+  color: $color-white;
+
+  &[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &::backdrop {
+    background-color: transparent;
+  }
+}
+
+.zoom-modal__inner {
+  position: relative;
+}
+
+.zoom-modal__image {
+  display: block;
+  width: auto;
+  max-width: calc(100vw - #{$space-side * 2});
+  height: auto;
+  max-height: calc(100vh - #{rem(68 + 24)});
+  max-height: calc(100dvh - #{rem(68 + 24)});
+  border-radius: rem(10);
+}
+
+// 写真の右上（写真の上）に置く閉じるボタン
+.zoom-modal__close {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + #{rem(12)});
+  width: rem(40);
+  height: rem(40);
+  border: 0;
+  border-radius: 50%;
+  background-color: $color-primary;
+  cursor: pointer;
+  transition: opacity 0.3s;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: rem(18);
+    height: 2px;
+    background-color: $color-white;
+    border-radius: 1px;
+    translate: -50% -50%;
+    rotate: 45deg;
+  }
+
+  &::after {
+    rotate: -45deg;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-white;
+    outline-offset: rem(3);
   }
 }
 
