@@ -1345,7 +1345,7 @@ strong {
 
   // サポート 04〜06 の背景（Figma：上の波・楕円と同じ形を左右反転して配置）
   &--wave-reverse {
-    @include deco(calc(100% + #{rem(10)}), rem(1299.15), rem(2089.81), rem(-7.97));
+    @include deco(calc(100% + #{rem(10)}), rem(1211.15), rem(2089.81), rem(-7.97));
     scale: -1 1;
   }
 
@@ -1447,7 +1447,7 @@ strong {
 }
 
 .support__lead {
-  @include font($fz-20, $font-weight-regular);
+  @include font($fz-16, $font-weight-regular);
 }
 
 .support__title {
