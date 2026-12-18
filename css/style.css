@@ -1190,6 +1190,26 @@ strong {
   height: 57.959rem;
   pointer-events: none;
 }
+.support__bg--wave-reverse {
+  position: absolute;
+  top: 208.981rem;
+  left: -0.797rem;
+  width: calc(100% + 1rem);
+  min-width: calc(100% + 1rem);
+  height: 129.915rem;
+  pointer-events: none;
+  scale: -1 1;
+}
+.support__bg--ellipse-reverse {
+  position: absolute;
+  top: 231.3rem;
+  left: -5.793rem;
+  width: calc(100% + 5.709rem);
+  min-width: calc(100% + 5.709rem);
+  height: 57.959rem;
+  pointer-events: none;
+  scale: -1 1;
+}
 .support__bg--top {
   position: absolute;
   top: -0.215rem;
@@ -1236,12 +1256,15 @@ strong {
 .support__item--01 .support__content {
   margin-right: -9.7rem;
 }
-.support__item--02 .support__content {
+.support__item--02 .support__content, .support__item--04 .support__content, .support__item--06 .support__content {
   align-items: flex-end;
   text-align: right;
 }
-.support__item--03 .support__content {
+.support__item--03 .support__content, .support__item--05 .support__content {
   margin-right: -8.2rem;
+}
+.support__item--04 .support__content {
+  margin-left: auto;
 }
 
 .support__num {
@@ -1259,7 +1282,7 @@ strong {
   line-height: normal;
   color: #ae526d;
 }
-.support__item--02 .support__num {
+.support__item--02 .support__num, .support__item--04 .support__num, .support__item--06 .support__num {
   width: 3.9rem;
   height: 3.9rem;
 }
@@ -1278,7 +1301,7 @@ strong {
   margin-top: -1.2rem;
   font-weight: 500;
 }
-.support__item--02 .support__title {
+.support__item--02 .support__title, .support__item--04 .support__title, .support__item--06 .support__title {
   align-items: flex-end;
   gap: 1rem;
 }
@@ -1295,7 +1318,7 @@ strong {
 .support__item--01 .support__title-line:nth-child(2) {
   margin-left: 11.3rem;
 }
-.support__item--03 .support__title-line:nth-child(2) {
+.support__item--03 .support__title-line:nth-child(2), .support__item--05 .support__title-line:nth-child(2) {
   margin-left: 1.8rem;
 }
 
@@ -1320,6 +1343,12 @@ strong {
 }
 .support__item--02 .support__image {
   margin-right: -14.5rem;
+}
+.support__item--04 .support__image {
+  margin-right: -1.6rem;
+}
+.support__item--06 .support__image {
+  margin-right: -8rem;
 }
 
 .reason {

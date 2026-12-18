@@ -1176,6 +1176,17 @@ strong {
     @include deco(calc(100% + #{rem(57.09)}), rem(579.59), rem(1076), rem(-44.98));
   }
 
+  // サポート 04〜06 の背景（Figma：上の波・楕円と同じ形を左右反転して配置）
+  &--wave-reverse {
+    @include deco(calc(100% + #{rem(10)}), rem(1299.15), rem(2089.81), rem(-7.97));
+    scale: -1 1;
+  }
+
+  &--ellipse-reverse {
+    @include deco(calc(100% + #{rem(57.09)}), rem(579.59), rem(2313), rem(-57.93));
+    scale: -1 1;
+  }
+
   &--top {
     @include deco(calc(100% + #{rem(8)}), rem(499.05), rem(-2.15), rem(-3.91));
   }
@@ -1218,13 +1229,21 @@ strong {
     margin-right: rem(-97);
   }
 
-  .support__item--02 & {
+  .support__item--02 &,
+  .support__item--04 &,
+  .support__item--06 & {
     align-items: flex-end;
     text-align: right;
   }
 
-  .support__item--03 & {
+  .support__item--03 &,
+  .support__item--05 & {
     margin-right: rem(-82);
+  }
+
+  // 04：Figma どおりボックスの右端に揃える（数字の欧文フォントの字幅差で幅がわずかに変わっても右端は固定）
+  .support__item--04 & {
+    margin-left: auto;
   }
 }
 
@@ -1240,7 +1259,9 @@ strong {
   @include font($fz-24);
   color: $color-primary;
 
-  .support__item--02 & {
+  .support__item--02 &,
+  .support__item--04 &,
+  .support__item--06 & {
     width: rem(39);
     height: rem(39);
   }
@@ -1258,7 +1279,9 @@ strong {
   margin-top: rem(-12);
   font-weight: $font-weight-medium;
 
-  .support__item--02 & {
+  .support__item--02 &,
+  .support__item--04 &,
+  .support__item--06 & {
     align-items: flex-end;
     gap: rem(10);
   }
@@ -1274,7 +1297,8 @@ strong {
       margin-left: rem(113);
     }
 
-    .support__item--03 & {
+    .support__item--03 &,
+    .support__item--05 & {
       margin-left: rem(18);
     }
   }
@@ -1298,6 +1322,14 @@ strong {
 
   .support__item--02 & {
     margin-right: rem(-145);
+  }
+
+  .support__item--04 & {
+    margin-right: rem(-16);
+  }
+
+  .support__item--06 & {
+    margin-right: rem(-80);
   }
 }
 
