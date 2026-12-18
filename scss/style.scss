@@ -2243,10 +2243,21 @@ strong {
   > * {
     line-height: normal;
   }
-  .map{
-    max-width: 350px;
-    width: 100%;
-    height: auto;
+}
 
-  }
+// 住所の下の地図（Google マップ）：2 列のグリッドをまたいでカードの幅いっぱいに置き、
+// 埋め込みコードのサイズ（350 × 350）の縦横比のまま幅に合わせて伸縮させる
+.shop__map {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  border-radius: rem(10);
+  background-color: $color-gray-image; // 地図の読み込み中
+}
+
+.shop__map-frame {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border: 0;
 }

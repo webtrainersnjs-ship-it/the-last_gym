@@ -2264,8 +2264,18 @@ strong {
 .shop__info > * {
   line-height: normal;
 }
-.shop__info .map {
-  max-width: 350px;
+
+.shop__map {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  border-radius: 1rem;
+  background-color: #cecece;
+}
+
+.shop__map-frame {
+  display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 1;
+  border: 0;
 }
