@@ -335,6 +335,7 @@ strong {
   width: 1px;
   height: 10rem;
   overflow: hidden;
+  color: #38b572;
 }
 .scroll-guide__line::before {
   content: "";
