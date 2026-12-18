@@ -199,7 +199,8 @@
           </li>
           <li class="worries-box__item worries-box__item--05 js-worries-card">
             <p class="worries-box__text worries-box__text--large">
-              <strong>仕事</strong>や<strong>家事</strong>で<br>営業時間に<br>間に合わない</p>
+              <strong>仕事</strong>や<strong>家事</strong>で<br>営業時間に<br>間に合わない
+            </p>
           </li>
         </ul>
         <figure class="worries__ladies">
@@ -320,10 +321,23 @@
           <img class="support__image" src="img/support-03.png" alt="" width="210" height="271">
         </li>
         <li class="support__item support__item--04">
-          <img class="support__image" src="img/support-04.png" alt="" width="210" height="271">
+          <button class="support__zoom js-zoom-trigger" type="button" aria-label="写真を拡大して表示" aria-haspopup="dialog"
+            aria-controls="zoom-modal">
+            <img class="support__image" src="img/support-04.png" alt="" width="210" height="271">
+            <span class="support__zoom-guide" aria-hidden="true">
+              <span class="support__zoom-text">タップで拡大</span>
+              <span class="support__zoom-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round">
+                  <circle cx="10.5" cy="10.5" r="6.5" />
+                  <path d="M15.3 15.3 20 20M10.5 7.8v5.4M7.8 10.5h5.4" />
+                </svg>
+              </span>
+            </span>
+          </button>
           <div class="support__content">
             <p class="support__num">04</p>
-            <p class="support__lead">美肌からボディまで<br>幅広くケア</p>
+            <p class="support__lead">目的/部位に合わせて<br>利用可能</p>
             <h3 class="support__title">
               <span class="support__title-line"><span class="u-en">1</span>台<span class="u-en">13</span>役の</span>
               <span class="support__title-line">美容ケア</span>
@@ -336,35 +350,21 @@
             <p class="support__num">05</p>
             <p class="support__lead">お顔から足裏まで<br>幅広くケア</p>
             <h3 class="support__title">
-              <span class="support__title-line">全身の</span>
-              <span class="support__title-line">トータルケア</span>
+              <span class="support__title-line">エステサロン</span>
+              <span class="support__title-line">要らず</span>
             </h3>
             <p class="support__en">TOTAL<br>BODY CARE</p>
           </div>
-          <!-- 05 のみ：写真をクリック・タップで拡大表示（モーダルは body 末尾の .zoom-modal） -->
-          <button class="support__zoom js-zoom-trigger" type="button" aria-label="写真を拡大して表示" aria-haspopup="dialog"
-            aria-controls="zoom-modal">
-            <img class="support__image" src="img/support-05.png" alt="" width="210" height="271">
-            <span class="support__zoom-guide" aria-hidden="true">
-              <span class="support__zoom-text">タップで拡大</span>
-              <span class="support__zoom-icon">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2"
-                  stroke-linecap="round">
-                  <circle cx="10.5" cy="10.5" r="6.5" />
-                  <path d="M15.3 15.3 20 20M10.5 7.8v5.4M7.8 10.5h5.4" />
-                </svg>
-              </span>
-            </span>
-          </button>
+          <img class="support__image" src="img/support-05.png" alt="" width="210" height="271">
         </li>
         <li class="support__item support__item--06">
           <img class="support__image" src="img/support-06.png" alt="" width="210" height="271">
           <div class="support__content">
             <p class="support__num">06</p>
-            <p class="support__lead">美容ケアまで<br>トータルサポート</p>
+            <p class="support__lead">キレイを楽しみながら<br>運動習慣に</p>
             <h3 class="support__title">
-              <span class="support__title-line">本格美容</span>
-              <span class="support__title-line">マシンを導入</span>
+              <span class="support__title-line">サロンで採用の</span>
+              <span class="support__title-line">本格美容マシン</span>
             </h3>
             <p class="support__en">PROFESSIONAL<br>BEAUTY</p>
           </div>
@@ -412,7 +412,7 @@
             <p class="reason__num"><span class="reason__num-label">reason</span><span
                 class="reason__num-large">03</span></p>
             <img class="reason__image" src="img/reason-03.png" alt="" width="390" height="260">
-            <h3 class="reason__title">月<span class="u-en">1</span>回<span class="u-en">15</span>分<br>視線を気にせず集中</h3>
+            <h3 class="reason__title">月<span class="u-en">1</span>回<span class="u-en">15</span>分<br>サポートが選べる</h3>
             <p class="reason__text">会員の方は毎月15分、トレーニングサポート・パーソナルレッスン・マシンの使い方のご案内から、希望のサポートを選べます。初めての方も、迷わず運動を始められます。</p>
           </li>
           <li class="reason__item reason__item--reverse">

@@ -1538,7 +1538,7 @@ strong {
 
 .support__zoom-guide {
   position: absolute;
-  right: 0.6rem;
+  right: 0;
   z-index: 2;
   bottom: 0.6rem;
   display: flex;

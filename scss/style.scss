@@ -1540,7 +1540,7 @@ strong {
 //（HTML はテキスト → アイコンの順のため、column-reverse でアイコンを上に置く）
 .support__zoom-guide {
   position: absolute;
-  right: rem(6);
+  right: 0;
   z-index: 2; // 写真（.support__image：z-index 1）より手前
   bottom: rem(6);
   display: flex;
