@@ -1536,23 +1536,18 @@ strong {
   }
 }
 
-// 写真右下の拡大案内（「タップで拡大」＋ 虫眼鏡アイコン）。写真の内容に重なりすぎないよう右下の余白に収める
+// 写真右下の拡大案内（虫眼鏡アイコンの下に「タップで拡大」）。写真の内容に重なりすぎないよう右下の余白に収める
+//（HTML はテキスト → アイコンの順のため、column-reverse でアイコンを上に置く）
 .support__zoom-guide {
   position: absolute;
   right: rem(6);
   z-index: 2; // 写真（.support__image：z-index 1）より手前
   bottom: rem(6);
   display: flex;
+  flex-direction: column-reverse;
   align-items: center;
-  gap: rem(5);
+  gap: rem(4);
   pointer-events: none;
-
-  // 幅の狭い SP（〜369px）は写真の幅（画面幅 − 220px）が横並びの案内より狭くなるため、
-  // アイコンの下に文字を置いて写真の幅に収める
-  @media not all and (min-width: 370px) {
-    flex-direction: column-reverse;
-    gap: rem(4);
-  }
 }
 
 .support__zoom-text {
@@ -1560,10 +1555,11 @@ strong {
   @include font(rem(12), $font-weight-bold, 1);
   letter-spacing: 0.05em;
   white-space: nowrap;
-  color: $color-primary;
+  color: $color-text; // #4d4d4d
   background-color: rgba($color-white, 0.9);
   border-radius: rem(999);
 
+  // 幅の狭い SP（〜369px）は写真の幅（画面幅 − 220px）も狭くなるため、少し小さくして写真の幅に収める
   @media not all and (min-width: 370px) {
     padding: rem(4) rem(7);
     font-size: rem(11);
