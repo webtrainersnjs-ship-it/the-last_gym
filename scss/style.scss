@@ -455,6 +455,18 @@ strong {
   }
 }
 
+// 背景写真（Figma「fv 1」の表示範囲を 2 倍の解像度で書き出し、グレー 5% の重ね（Rectangle 36）を合成済み）
+// 左上基準で配置（中央カラムが 430px より狭いときは右側が切れる。FV の他の要素と同じ左基準）
+.fv__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+  pointer-events: none;
+}
+
 .fv__wave-top {
   @include deco(rem(334.94), rem(271.94), rem(-1.72), rem(-1.72));
 }
@@ -483,7 +495,7 @@ strong {
   width: rem(122);
   padding-right: rem(6);
   @include font(rem(23.208));
-  color: $color-primary;
+  color: $color-text;
   white-space: nowrap;
 }
 
@@ -498,30 +510,40 @@ strong {
 }
 
 .fv__logo {
-  width: rem(93.54);
-  height: rem(62);
-  margin: rem(9.54) 0 0 rem(4.62);
+  width: rem(63);
+  height: rem(42);
+  margin: rem(9.54) 0 0 rem(19.62);
 }
 
+// Figma：白い文字 + ピンクのフチ（文字の外側 2.2px）。フチは文字の下に描く（paint-order）
+// 文字アニメーション（1文字ずつ表示）を残すため、画像にせずテキストのまま再現
 .fv__title {
   position: absolute;
-  top: rem(320.78);
-  left: rem(21.5);
+  top: rem(309.9);
+  left: rem(21);
   z-index: 1;
-  @include font(rem(44.276));
+  @include font(rem(48), $font-weight-medium, rem(69.2));
+  letter-spacing: rem(1);
+  color: $color-white;
   white-space: nowrap;
+  -webkit-text-stroke: rem(4.41) $color-primary;
+  paint-order: stroke fill;
 
   @include mq(sp-s) {
-    font-size: rem(38);
+    font-size: rem(41);
   }
 }
 
+// Figma：白い文字 + ピンクの細いフチ（文字の外側 0.5px）
 .fv__lead {
   position: absolute;
   top: rem(448.92);
   left: rem(25.8);
   z-index: 1;
   @include font(rem(16.335));
+  color: $color-white;
+  -webkit-text-stroke: 1px $color-primary;
+  paint-order: stroke fill;
 }
 
 .fv__features {

@@ -461,6 +461,16 @@ strong {
   visibility: hidden;
 }
 
+.fv__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+  pointer-events: none;
+}
+
 .fv__wave-top {
   position: absolute;
   top: -0.172rem;
@@ -509,7 +519,7 @@ strong {
   font-size: 2.3208rem;
   font-weight: 500;
   line-height: normal;
-  color: #ae526d;
+  color: #4d4d4d;
   white-space: nowrap;
 }
 
@@ -524,24 +534,28 @@ strong {
 }
 
 .fv__logo {
-  width: 9.354rem;
-  height: 6.2rem;
-  margin: 0.954rem 0 0 0.462rem;
+  width: 6.3rem;
+  height: 4.2rem;
+  margin: 0.954rem 0 0 1.962rem;
 }
 
 .fv__title {
   position: absolute;
-  top: 32.078rem;
-  left: 2.15rem;
+  top: 30.99rem;
+  left: 2.1rem;
   z-index: 1;
-  font-size: 4.4276rem;
+  font-size: 4.8rem;
   font-weight: 500;
-  line-height: normal;
+  line-height: 6.92rem;
+  letter-spacing: 0.1rem;
+  color: #fff;
   white-space: nowrap;
+  -webkit-text-stroke: 0.441rem #ae526d;
+  paint-order: stroke fill;
 }
 @media not all and (min-width: 400px) {
   .fv__title {
-    font-size: 3.8rem;
+    font-size: 4.1rem;
   }
 }
 
@@ -553,6 +567,9 @@ strong {
   font-size: 1.6335rem;
   font-weight: 500;
   line-height: normal;
+  color: #fff;
+  -webkit-text-stroke: 1px #ae526d;
+  paint-order: stroke fill;
 }
 
 .fv__features {
