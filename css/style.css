@@ -1550,13 +1550,13 @@ strong {
 
 .support__zoom-text {
   padding: 0.5rem 0.9rem;
-  font-size: 1.2rem;
+  font-size: 1.6rem;
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0.05em;
   white-space: nowrap;
-  color: #4d4d4d;
-  background-color: rgba(255, 255, 255, 0.9);
+  color: #fff;
+  background-color: #ae526d;
   border-radius: 99.9rem;
 }
 @media not all and (min-width: 370px) {
@@ -2263,4 +2263,9 @@ strong {
 }
 .shop__info > * {
   line-height: normal;
+}
+.shop__info .map {
+  max-width: 350px;
+  width: 100%;
+  height: auto;
 }

@@ -1552,11 +1552,11 @@ strong {
 
 .support__zoom-text {
   padding: rem(5) rem(9);
-  @include font(rem(12), $font-weight-bold, 1);
+  @include font(rem(16), $font-weight-bold, 1);
   letter-spacing: 0.05em;
   white-space: nowrap;
-  color: $color-text; // #4d4d4d
-  background-color: rgba($color-white, 0.9);
+  color: $color-white;
+  background-color: $color-primary;
   border-radius: rem(999);
 
   // 幅の狭い SP（〜369px）は写真の幅（画面幅 − 220px）も狭くなるため、少し小さくして写真の幅に収める
@@ -2242,5 +2242,11 @@ strong {
 
   > * {
     line-height: normal;
+  }
+  .map{
+    max-width: 350px;
+    width: 100%;
+    height: auto;
+
   }
 }
