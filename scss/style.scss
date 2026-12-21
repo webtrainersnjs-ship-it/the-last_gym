@@ -1949,7 +1949,7 @@ $machine-lh-16: rem(23);
   align-items: center;
   gap: rem(20);
   // 下余白：CASE スライダーの下端（1079.5px）から弧の下端（1137.7px）まで
-  padding: rem(61) $space-side rem(58.2);
+  padding: 100px 0;
 
   // Line 3（弧の下端から上に 40px・下に 40px）
   &::after {
@@ -2161,7 +2161,7 @@ $machine-lh-16: rem(23);
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: rem(73);
+  margin-top: 10px;
 }
 
 .machine__care-heading {

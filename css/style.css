@@ -1868,7 +1868,7 @@ strong {
   flex-direction: column;
   align-items: center;
   gap: 2rem;
-  padding: 6.1rem 2rem 5.82rem;
+  padding: 100px 0;
 }
 .machine__intro::after {
   content: "";
@@ -2113,7 +2113,7 @@ strong {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: 7.3rem;
+  margin-top: 10px;
 }
 
 .machine__care-heading {
