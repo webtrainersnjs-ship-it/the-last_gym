@@ -581,6 +581,56 @@
 })();
 
 /**
+ * CASE スライダー（.case-slider）：入会の流れ（.flow__slider）と同じ動き
+ *  - 移動・切り替え（横スクロール + scroll-snap）・前後のカードの縮小／寄せ方は .flow__slider の処理と同じ値
+ *  - .flow__slider の処理とは別に動かす（互いに干渉しない）
+ */
+(() => {
+  'use strict';
+
+  const slider = document.querySelector('.case-slider');
+  if (!slider) return;
+  const slides = Array.from(slider.children);
+  if (slides.length === 0) return;
+
+  const NEXT_SCALE = 0.8; // 隣のカードの大きさ（.flow__slider と同じ）
+  const VISUAL_GAP = 20; // 中央のカードと、縮小した隣のカードとの見た目の間隔（px）（.flow__slider と同じ）
+
+  let ticking = false;
+
+  const update = () => {
+    ticking = false;
+    const sliderRect = slider.getBoundingClientRect();
+    const center = sliderRect.left + sliderRect.width / 2;
+    const width = slides[0].offsetWidth;
+    const step = width + (parseFloat(getComputedStyle(slider).columnGap) || 0); // スライド1枚ぶんの移動量
+    // 縮小した隣のカードを、中央のカードから VISUAL_GAP の位置まで寄せる量
+    const pull = step - (width / 2 + VISUAL_GAP + (width * NEXT_SCALE) / 2);
+
+    slides.forEach((slide) => {
+      const card = slide.firstElementChild;
+      if (!card) return;
+      const rect = slide.getBoundingClientRect(); // 枠は変形していないので、そのままの位置
+      const distance = rect.left + rect.width / 2 - center;
+      const t = Math.min(Math.abs(distance) / step, 1); // 0：中央 〜 1：隣以降
+      card.style.scale = String(1 - (1 - NEXT_SCALE) * t);
+      card.style.translate = `${-Math.sign(distance) * pull * t}px 0`;
+    });
+  };
+
+  const requestUpdate = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  };
+
+  slider.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', requestUpdate);
+  window.addEventListener('load', requestUpdate);
+  update();
+})();
+
+/**
  * SP：固定ヘッダーのメニューボタン
  *  - 右カラムのナビゲーション（#side-menu）を SP ではメニューとして開閉する
  *  - aria-expanded / aria-label を切り替え、アイコンは CSS で ≡ ↔ × に切り替わる
@@ -728,5 +778,102 @@
   closeButton.addEventListener('click', close);
   triggers.forEach((trigger) => {
     trigger.addEventListener('click', () => open(trigger));
+  });
+})();
+
+/**
+ * 機能スライダー（.machine-slider）：左右の矢印で1枚ずつ横にスライド
+ *  - 横スクロール + scroll-snap（SP はそのままスワイプで切り替え）。矢印はスクロール位置を1枚ぶん動かす
+ *  - 最初のカードでは「前へ」、最後のカードでは「次へ」の矢印を隠す（端で空白が出ないよう、スライドは端で止める）
+ *  - prefers-reduced-motion: reduce のときは、矢印での移動をなめらかにせず即時に切り替える
+ */
+(() => {
+  'use strict';
+
+  const root = document.querySelector('.js-machine-slider');
+  if (!root) return;
+  const list = root.querySelector('.js-machine-slider-list');
+  const prev = root.querySelector('.js-machine-slider-prev');
+  const next = root.querySelector('.js-machine-slider-next');
+  if (!list || !prev || !next) return;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const EDGE = 2; // 端と判定する誤差（px）
+
+  const go = (direction) => {
+    const width = list.clientWidth;
+    const index = Math.round(list.scrollLeft / width) + direction;
+    list.scrollTo({ left: index * width, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+  };
+
+  let ticking = false;
+
+  const update = () => {
+    ticking = false;
+    const max = list.scrollWidth - list.clientWidth;
+    const atStart = list.scrollLeft <= EDGE;
+    const atEnd = list.scrollLeft >= max - EDGE;
+    // 押した矢印が隠れるときは、もう一方の矢印にフォーカスを移す（キーボード操作でフォーカスが消えないように）
+    if (atStart && document.activeElement === prev) next.focus();
+    if (atEnd && document.activeElement === next) prev.focus();
+    prev.disabled = atStart;
+    next.disabled = atEnd;
+  };
+
+  const requestUpdate = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  };
+
+  prev.addEventListener('click', () => go(-1));
+  next.addEventListener('click', () => go(1));
+  list.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', requestUpdate);
+  window.addEventListener('load', requestUpdate);
+  update();
+})();
+
+/**
+ * 習慣化のテキスト（.habit__text）：画面に入ったら下からふわっと表示（1回だけ）
+ *  - opacity + transform（下から上へ）。同時に画面に入ったテキストは、少しずつ時間をずらして順番に表示
+ *  - ScrollTrigger（once）で1回だけ発火し、表示後に消えたり繰り返したりしない
+ *  - prefers-reduced-motion: reduce のときはアニメーションせず、そのまま表示
+ */
+(() => {
+  'use strict';
+
+  if (!window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  const texts = gsap.utils.toArray('.habit__text');
+  if (texts.length === 0) return;
+
+  const mm = gsap.matchMedia();
+
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    gsap.set(texts, { autoAlpha: 0, y: 30 });
+
+    const triggers = ScrollTrigger.batch(texts, {
+      start: 'top 85%',
+      once: true,
+      onEnter: (batch) => {
+        gsap.to(batch, {
+          autoAlpha: 1,
+          y: 0,
+          duration: 1,
+          ease: 'power2.out',
+          stagger: 0.25,
+          overwrite: true,
+          clearProps: 'opacity,visibility,transform',
+        });
+      },
+    });
+
+    // 設定の切り替えなどで途中解除されたときは、そのまま表示
+    return () => {
+      triggers.forEach((trigger) => trigger.kill());
+      gsap.set(texts, { clearProps: 'opacity,visibility,transform' });
+    };
   });
 })();

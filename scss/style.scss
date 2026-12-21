@@ -1902,6 +1902,501 @@ $support-image-width: min(#{rem(210)}, 100% - #{rem(180)});
 }
 
 // =============================================================
+// 本格美容マシン「シークレットメス」（Figma: choose > machine 282:4316）
+//   値は Figma（幅 430px）の実寸。上から
+//   1. .machine__intro   ：見出し・マシン写真・0円・CASE スライダー（白い背景＋下の弧：Rectangle 4）
+//   2. .machine__message ：ピンクの背景（Group 76）＋縦線（Line 3）
+//   3. .machine__care    ：機能の見出し・機能スライダー（machine-slider）＋下の弧（Rectangle 5）
+//   4. .machine__habit   ：縦線（Line 4）・見出し・画像枠・テキスト（habit）＋下の弧（Rectangle 5）
+// =============================================================
+// 16px の文字の行の高さ（Figma：2行で 46px）
+$machine-lh-16: rem(23);
+
+// Figma で改行位置が決まっている行（1行の長さ：$em 文字ぶん）は、
+// 画面が狭いとき（中央カラムの幅 430px 未満）だけ文字を少し小さくして、同じ位置で改行させる
+@mixin machine-fit($size, $em, $space: $space-side * 2) {
+  font-size: min(#{$size}, calc((100vw - #{$space}) / #{$em}));
+}
+
+// 縦線（Line 3 / Line 4：太さ 4px・角丸・メインのピンク）
+@mixin machine-line($height) {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: rem(4);
+  height: rem($height);
+  border-radius: rem(2);
+  background-color: $color-primary;
+  translate: -50% 0;
+}
+
+.machine {
+  position: relative;
+  isolation: isolate;
+  // Figma：選ばれる理由の下の弧から 30px 下で始まる（.reason の下余白 50px に 20px 重ねる）
+  margin-top: rem(-20);
+  // Figma：最後の弧（下端 2953px）から施設紹介まで 63px
+  padding-bottom: rem(63);
+  background-color: $color-white;
+}
+
+// 1. 見出し〜CASE スライダー -------------------------------------------
+.machine__intro {
+  position: relative;
+  z-index: 2; // 下の弧をピンクの背景（.machine__message）に重ねる
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: rem(20);
+  // 下余白：CASE スライダーの下端（1079.5px）から弧の下端（1137.7px）まで
+  padding: rem(61) $space-side rem(58.2);
+
+  // Line 3（弧の下端から上に 40px・下に 40px）
+  &::after {
+    @include machine-line(80);
+    bottom: rem(-40);
+  }
+}
+
+// 白い背景と下の弧（Rectangle 4：ドロップシャドウ分の余白を含む SVG）
+.machine__intro-bg {
+  position: absolute;
+  top: rem(2.68);
+  left: rem(-4);
+  width: calc(100% + #{rem(8)});
+  min-width: calc(100% + #{rem(8)});
+  height: calc(100% - #{rem(2.68)} + #{rem(8)});
+  pointer-events: none;
+}
+
+// 上の波線（Vector：ドロップシャドウ分の余白を含む SVG）
+.machine__wave-top {
+  @include deco(calc(100% + #{rem(8)}), rem(91), rem(2), rem(-4));
+}
+
+.machine__heading {
+  position: relative;
+  @include font($fz-24);
+  @include machine-fit($fz-24, 14.1);
+  text-align: center;
+}
+
+.machine__photo {
+  position: relative;
+  width: rem(146);
+  height: auto;
+}
+
+.machine__lead {
+  position: relative;
+  @include font($fz-16, $font-weight-medium, $machine-lh-16);
+  @include machine-fit($fz-16, 21.1);
+}
+
+// 会員様は 追加料金 0円 利用し放題！（Group 73：310 × 193px）
+//   中の文字は Figma の位置どおり（ボックスの中央からの距離で指定し、幅が狭い画面でも中央に揃える）
+.machine__price {
+  position: relative;
+  flex-shrink: 0;
+  width: min(#{rem(310)}, 100%);
+  height: rem(193);
+  border-radius: rem(10);
+  background-color: $color-primary;
+  color: $color-white;
+
+  > span {
+    position: absolute;
+    white-space: nowrap;
+  }
+}
+
+.machine__price-member {
+  top: rem(6);
+  left: calc(50% - #{rem(44)});
+  @include font($fz-20);
+}
+
+.machine__price-badge {
+  top: rem(39);
+  left: calc(50% - #{rem(107)});
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: rem(66);
+  height: rem(66);
+  border-radius: 50%;
+  background-color: $color-white;
+  @include font($fz-16, $font-weight-medium, $machine-lh-16);
+  text-align: center;
+  color: $color-text;
+}
+
+.machine__price-zero {
+  top: rem(29);
+  left: calc(50% - #{rem(33)});
+  @include font-en;
+  @include font(rem(100), $font-weight-medium, rem(133));
+}
+
+.machine__price-yen {
+  top: rem(102);
+  left: calc(50% + #{rem(33)});
+  @include font($fz-24);
+}
+
+.machine__price-free {
+  top: rem(157);
+  left: calc(50% - #{rem(59)});
+  @include font($fz-20);
+}
+
+// CASE スライダー（case-slider）
+//   見た目・動き（横スクロール + scroll-snap、前後のカードを小さく表示）は .flow__slider と同じ設定
+.case-slider {
+  @include snap-slider(rem(45));
+  position: relative;
+  flex-shrink: 0;
+  width: calc(100% + #{$space-side * 2});
+  margin-inline: calc(#{$space-side} * -1);
+  padding-inline: calc(50% + #{$space-side} - #{rem(120)});
+
+  > * {
+    flex-basis: rem(240);
+  }
+}
+
+// スライドの枠（スナップ位置の基準）。縮小・移動は中の .case-slider__item にだけかける
+.case-slider__slide {
+  display: flex;
+}
+
+.case-slider__item {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: rem(15);
+  height: rem(375);
+  padding: rem(30) 0;
+  border-radius: rem(130);
+  background-color: $color-pink-bg;
+}
+
+.case-slider__num {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  @include font-en;
+  @include font($fz-50, $font-weight-medium, rem(46));
+  color: $color-primary;
+}
+
+.case-slider__num-label {
+  @include font($fz-16, $font-weight-medium);
+}
+
+.case-slider__title {
+  @include font($fz-20);
+  letter-spacing: $letter-spacing-wide;
+  text-align: center;
+}
+
+.case-slider__image {
+  height: auto;
+
+  .case-slider__slide:nth-child(1) & {
+    width: rem(92.46);
+  }
+
+  .case-slider__slide:nth-child(2) & {
+    width: rem(99.84);
+  }
+
+  .case-slider__slide:nth-child(3) & {
+    width: rem(104.76);
+  }
+
+  .case-slider__slide:nth-child(4) & {
+    width: rem(71.471);
+  }
+
+  .case-slider__slide:nth-child(5) & {
+    width: rem(75.148);
+  }
+}
+
+// 2. ピンクの背景（Group 76：上端は .machine__intro の弧の下に 56px 重なる）----------
+.machine__message {
+  position: relative;
+  z-index: 1;
+  margin-top: rem(-56);
+  padding: rem(132) $space-side rem(171);
+}
+
+.machine__message-bg {
+  position: absolute;
+  top: rem(-2.15);
+  left: rem(-2.15);
+  width: calc(100% + #{rem(4.3)});
+  min-width: calc(100% + #{rem(4.3)});
+  height: calc(100% + #{rem(3.8)});
+  pointer-events: none;
+}
+
+.machine__message-text {
+  position: relative;
+  @include font($fz-24);
+  @include machine-fit($fz-24, 15);
+  text-align: center;
+}
+
+.machine__message-accent {
+  color: $color-primary;
+}
+
+// 3. 機能の見出し・機能スライダー（Frame 99）-------------------------------------
+.machine__care {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: rem(73);
+}
+
+.machine__care-heading {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: rem(8);
+  margin-bottom: rem(30);
+}
+
+// 「温める・刺激する・もみ出す」（文字のアウトライン SVG。上下左右の余白は Figma の書き出し範囲）
+.machine__care-title {
+  width: min(#{rem(374.113)}, 100% - #{rem(16)});
+  height: auto;
+  margin: rem(-1.37) rem(-1.34) rem(-1.67) rem(-1.78);
+}
+
+.machine__care-sub {
+  @include font($fz-24);
+  text-align: center;
+  color: $color-primary;
+}
+
+// 機能スライダー（machine-slider）
+//   1枚ずつ横に並べ、左右の矢印（または SP のスワイプ）で横にスライド。最初・最後のカードでは矢印を隠す
+.machine-slider {
+  position: relative;
+  width: 100%;
+  background-color: $color-pink-bg;
+}
+
+.machine-slider__list {
+  @include snap-slider(0);
+  min-height: rem(436);
+}
+
+.machine-slider__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: rem(25);
+  padding: rem(22) 0;
+}
+
+.machine-slider__title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-inline: $space-side;
+  @include font($fz-24);
+  letter-spacing: $letter-spacing-wide;
+  text-align: center;
+  color: $color-primary;
+}
+
+.machine-slider__target {
+  @include machine-fit($fz-16, 22.4);
+  letter-spacing: $letter-spacing-wide; // 文字サイズに合わせた字間（親の値を引き継がない）
+  line-height: $machine-lh-16;
+  color: $color-text;
+}
+
+.machine-slider__image {
+  height: auto;
+
+  .machine-slider__item:nth-child(1) & {
+    width: rem(132.332);
+  }
+
+  .machine-slider__item:nth-child(2) & {
+    width: rem(130.294);
+  }
+
+  .machine-slider__item:nth-child(3) & {
+    width: rem(112.354);
+  }
+
+  .machine-slider__item:nth-child(4) & {
+    width: rem(128);
+  }
+
+  .machine-slider__item:nth-child(5) & {
+    width: rem(83.102);
+  }
+}
+
+.machine-slider__text {
+  width: rem(350);
+  max-width: calc(100% - #{$space-side * 2});
+  @include font($fz-16, $font-weight-medium, $machine-lh-16);
+  @include machine-fit($fz-16, 21.5);
+  letter-spacing: $letter-spacing-wide;
+}
+
+// 左右の矢印：メインのピンクの丸＋白い円の枠線＋白い矢印
+//   イラストの高さ（スライダーの上下中央）に置き、カードのテキスト・イラストには重ねない
+.machine-slider__arrow {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: rem(44);
+  height: rem(44);
+  border-radius: 50%;
+  background-color: $color-primary;
+  box-shadow:
+    inset 0 0 0 rem(3) $color-primary,
+    inset 0 0 0 rem(4.5) $color-white,
+    0 rem(2) rem(6) rgba(174, 82, 109, 0.3);
+  translate: 0 -50%;
+  cursor: pointer;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+
+  // 矢印（く の字）
+  &::before {
+    content: "";
+    width: rem(10);
+    height: rem(10);
+    border-top: rem(2) solid $color-white;
+    border-right: rem(2) solid $color-white;
+  }
+
+  &--prev {
+    left: rem(12);
+
+    &::before {
+      margin-left: rem(4);
+      rotate: -135deg;
+    }
+  }
+
+  &--next {
+    right: rem(12);
+
+    &::before {
+      margin-right: rem(4);
+      rotate: 45deg;
+    }
+  }
+
+  &:disabled {
+    opacity: 0;
+    visibility: hidden;
+    cursor: default;
+  }
+
+  &:focus-visible {
+    outline: rem(2) solid $color-primary;
+    outline-offset: rem(2);
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+}
+
+// 下の弧（Rectangle 5：白い面＋ドロップシャドウ。分の余白を含む SVG）
+.machine__wave-bottom {
+  display: block;
+  flex-shrink: 0;
+  width: calc(100% + #{rem(8)});
+  min-width: calc(100% + #{rem(8)});
+  height: rem(87);
+  margin: 0 rem(-4) rem(-8);
+}
+
+// 4. 習慣化（Group 77）--------------------------------------------------------
+.machine__habit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  // 機能スライダーの下の弧の下端（2143.6px）から見出し（2221px）まで
+  padding-top: rem(77.4);
+
+  // Line 4（上の弧に重ねる：2092px〜 長さ 103px）
+  &::before {
+    @include machine-line(103);
+    top: rem(-51.6);
+  }
+}
+
+.machine__habit-title {
+  padding-inline: $space-side;
+  @include font($fz-20);
+  @include machine-fit($fz-20, 17.1);
+  letter-spacing: $letter-spacing-wide;
+  text-align: center;
+  color: $color-black;
+}
+
+// 画像枠（Rectangle 39：画像未支給のため Figma どおりグレーの枠）
+.machine__habit-image {
+  width: rem(350);
+  max-width: calc(100% - #{$space-side * 2});
+  aspect-ratio: 350 / 233;
+  margin-top: rem(30);
+  border-radius: rem(10);
+  background-color: $color-gray-placeholder;
+}
+
+// テキスト（habit：画面に入ったら下からふわっと表示。JS）
+.habit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: rem(20);
+  margin-top: rem(30);
+  padding-inline: rem(12); // Figma：幅 406px（中央カラムの左右余白より狭い 12px）
+  text-align: center;
+}
+
+.habit__text {
+  @include font($fz-16, $font-weight-medium, $machine-lh-16);
+  @include machine-fit($fz-16, 21.5, rem(24));
+  letter-spacing: $letter-spacing-wide;
+
+  &--lead {
+    @include font($fz-20);
+    @include machine-fit($fz-20, 20.4, rem(24));
+  }
+}
+
+.habit__accent {
+  color: $color-primary;
+}
+
+// =============================================================
 // Smil の施設紹介
 // =============================================================
 .area {
