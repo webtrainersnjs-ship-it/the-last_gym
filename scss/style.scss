@@ -716,7 +716,7 @@ $bg-deco-menu-space: "((100vh - #{rem(532)}) / 2 - #{rem(16)})";
 }
 
 // =============================================================
-// 3大キャンペーン
+// 4大キャンペーン
 // =============================================================
 .campaign {
   display: flex;
@@ -908,6 +908,15 @@ $bg-deco-menu-space: "((100vh - #{rem(532)}) / 2 - #{rem(16)})";
       width: rem(28);
       height: rem(30);
       background-image: url("../img/campaign-arrow-double.svg");
+    }
+  }
+  &--personal{
+
+    margin-top: rem(50);
+    &::before {
+      width: rem(31);
+      height: rem(31);
+      background-image: url("../img/campaign-plus.svg");
     }
   }
 }
@@ -2362,12 +2371,7 @@ $machine-lh-16: rem(23);
 
 // 画像枠（Rectangle 39：画像未支給のため Figma どおりグレーの枠）
 .machine__habit-image {
-  width: rem(350);
-  max-width: calc(100% - #{$space-side * 2});
-  aspect-ratio: 350 / 233;
-  margin-top: rem(30);
-  border-radius: rem(10);
-  background-color: $color-gray-placeholder;
+  padding: 20px;
 }
 
 // テキスト（habit：画面に入ったら下からふわっと表示。JS）
