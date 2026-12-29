@@ -2800,6 +2800,10 @@ strong {
   letter-spacing: 0.07em;
 }
 
+.tap {
+  color: #0011ff;
+}
+
 .shop {
   display: flex;
   flex-direction: column;

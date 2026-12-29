@@ -1,32 +1,20 @@
 @charset "UTF-8";
-// =============================================================
-// smil様 LP  メインスタイル
-//   reset.scss     : 添付ファイル（内容変更なし）
-//   _variables.scss: 色・フォント・余白などの共通変数
-//   mixin.scss     : 共通 mixin / function
-// =============================================================
 @use "sass:math";
 @use "reset";
 @use "variables" as *;
 @use "mixin" as *;
 
-// =============================================================
-// Base
-// =============================================================
 html {
   font-size: 62.5%; // 1rem = 10px
 
-  // SP：ページ内リンクの移動先が固定ヘッダーに隠れないようにする
   @include mq(sp) {
     scroll-padding-top: $sp-header-height;
   }
 
-  // SP：メニューを開いている間は背面をスクロールさせない
   &.is-menu-open {
     overflow: hidden;
   }
 
-  // 写真の拡大表示中も背面をスクロールさせない（PC はスクロールバーの幅を残してレイアウトのずれを防ぐ）
   &.is-zoom-open {
     overflow: hidden;
     scrollbar-gutter: stable;
@@ -2817,6 +2805,9 @@ $machine-lh-16: rem(23);
   background-color: $color-pink-bg;
   @include font($fz-16);
   letter-spacing: $letter-spacing-wide;
+}
+.tap{
+  color: #0011ff;
 }
 
 // =============================================================
