@@ -41,6 +41,7 @@ $font-weight-bold: 700;
 $fz-10: 1rem;
 $fz-13: 1.3rem;
 $fz-14: 1.4rem;
+$fz-15: 1.5rem;
 $fz-16: 1.6rem;
 $fz-18: 1.8rem;
 $fz-20: 2rem;
@@ -59,10 +60,12 @@ $column-width: 430px;
 $space-side: 2rem;
 $space-section: 5rem;
 $z-side-column: 100;
+$z-follow-cta: 80;
 $z-scroll-guide: 90;
 $z-sp-menu: 190;
 $z-sp-header: 200; 
 $sp-header-height: 6rem; 
+$follow-cta-height: 7rem; // SP：追従 CTA の高さ（ボタン 50px + 上下余白 10px。セーフエリアは別に加える）
 
 // -------------------------------------------------------------
 // Breakpoint

@@ -73,8 +73,10 @@ strong {
   background-color: $color-white;
 
   // SP：固定ヘッダーの高さぶん、コンテンツを下げて重ならないようにする
+  // 下は追従 CTA（.follow-cta）の高さぶん余白をとり、ページ最下部のコンテンツが隠れないようにする
   @include mq(sp) {
     padding-top: $sp-header-height;
+    padding-bottom: calc(#{$follow-cta-height} + env(safe-area-inset-bottom));
   }
 }
 
@@ -551,6 +553,87 @@ $bg-deco-menu-space: "((100vh - #{rem(532)}) / 2 - #{rem(16)})";
   &--line {
     color: $color-line-dark;
     background-image: url("../img/cta-balloon-green.svg");
+  }
+}
+
+// SP：画面下部に追従する CTA（入会 / LINE）
+//   - 色・角丸・矢印・文字の太さは既存の CTA（.cta__button）と同じ
+//   - 固定ヘッダーと同じく中央カラムの幅で下端に固定。iPhone のホームバーに隠れないよう、セーフエリアぶん下の余白を広げる
+//   - PC は右カラムに CTA があるため表示しない
+.follow-cta {
+  display: none;
+
+  @include mq(sp) {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    z-index: $z-follow-cta;
+    display: block;
+    width: min(100%, #{$column-width});
+    padding: rem(10) $space-side calc(#{rem(10)} + env(safe-area-inset-bottom));
+    background-color: $color-white;
+    translate: -50% 0;
+  }
+}
+
+.follow-cta__list {
+  display: flex;
+  gap: rem(10);
+}
+
+.follow-cta__item {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.follow-cta__button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: rem(50);
+  padding: 0 rem(24) 0 rem(10);
+  border: 1px solid transparent;
+  border-radius: rem(12);
+  @include font($fz-15, $font-weight-medium, 1.3);
+  color: $color-white;
+  text-align: center;
+  word-break: keep-all; // 「先行入会を｜チェック」のように、文の区切り（<wbr>）で折り返す
+  transition: opacity 0.3s;
+
+  // 幅 399px 以下：2 行に収まるよう、文字と左右の余白を少し小さくする
+  @include mq(sp-s) {
+    padding: 0 rem(20) 0 rem(6);
+    font-size: $fz-13;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: rem(12);
+    width: rem(6);
+    height: rem(10);
+    background: url("../img/cta-arrow-white.svg") no-repeat center / contain;
+    translate: 0 -50%;
+
+    @include mq(sp-s) {
+      right: rem(9);
+    }
+  }
+
+  &:hover {
+    opacity: 0.8;
+  }
+
+  &--primary {
+    border-color: $color-primary;
+    background-color: $color-primary;
+  }
+
+  &--line {
+    border-color: $color-line;
+    background-color: $color-line;
   }
 }
 
@@ -1107,13 +1190,18 @@ $bg-deco-menu-space: "((100vh - #{rem(532)}) / 2 - #{rem(16)})";
   }
 }
 
+$worries-ladies-mask: url("data:image/svg+xml,%3Csvg preserveAspectRatio=%22none%22 overflow=%22visible%22 style=%22display: block;%22 width=%22438%22 height=%22231.5%22 viewBox=%220 0 438 231.5%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%0A%3Cg id=%22Rectangle 5%22 filter=%22url(%23filter0_d_0_32)%22%3E%0A%3Cpath d=%22M176.5 0H239.5L434 170.788C434 170.788 382 223.5 219 223.5C56 223.5 4 170.742 4 170.742L176.5 0Z%22 fill=%22white%22/%3E%0A%3C/g%3E%0A%3Cdefs%3E%0A%3Cfilter id=%22filter0_d_0_32%22 x=%220%22 y=%220%22 width=%22438%22 height=%22231.5%22 filterUnits=%22userSpaceOnUse%22 color-interpolation-filters=%22sRGB%22%3E%0A%3CfeFlood flood-opacity=%220%22 result=%22BackgroundImageFix%22/%3E%0A%3CfeColorMatrix in=%22SourceAlpha%22 type=%22matrix%22 values=%220 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0%22 result=%22hardAlpha%22/%3E%0A%3CfeOffset dy=%224%22/%3E%0A%3CfeGaussianBlur stdDeviation=%222%22/%3E%0A%3CfeComposite in2=%22hardAlpha%22 operator=%22out%22/%3E%0A%3CfeColorMatrix type=%22matrix%22 values=%220 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0%22/%3E%0A%3CfeBlend mode=%22normal%22 in2=%22BackgroundImageFix%22 result=%22effect1_dropShadow_0_32%22/%3E%0A%3CfeBlend mode=%22normal%22 in=%22SourceGraphic%22 in2=%22effect1_dropShadow_0_32%22 result=%22shape%22/%3E%0A%3C/filter%3E%0A%3C/defs%3E%0A%3C/svg%3E%0A");
+
 .worries__ladies {
   position: relative;
   width: rem(238);
   height: rem(221);
   margin: rem(-63.87) 0 0 calc(50% - #{rem(110)});
-  -webkit-mask-image: url("../img/worries-ladies-mask.svg");
-  mask-image: url("../img/worries-ladies-mask.svg");
+  // マスクの SVG（img/worries-ladies-mask.svg と同じ内容）はデータ URI で指定する。
+  // CSS の mask-image で外部ファイルを指定すると、ローカルで index.html を直接開いた（file://）ときに
+  // ブラウザのセキュリティ制限（CORS）で読み込めず、写真ごと表示されなくなるため
+  -webkit-mask-image: $worries-ladies-mask;
+  mask-image: $worries-ladies-mask;
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
   -webkit-mask-position: rem(-109) rem(3.569);
@@ -2457,6 +2545,12 @@ $machine-lh-16: rem(23);
   @include snap-slider(rem(28));
   align-items: flex-start;
   margin-top: rem(-32);
+}
+
+// 2・3 枚目は支給写真がない仮画像（グレー）のため表示しない。メイン写真 1 枚のみで横スクロールしない
+// （写真が揃ったら、この指定を外すと横スクロールのスライダーに戻る）
+.area__slide:not(.area__slide--main) {
+  display: none;
 }
 
 .area__image {
